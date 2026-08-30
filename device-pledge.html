@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>機器販売に関する誓約書｜そっと</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --primary:      #ff751f;
+    --primary-light:#ff8c42;
+    --primary-pale: #ffe9d6;
+    --primary-mid:  #d9e2c8;
+    --accent:       #556b2f;
+    --text:         #211e1a;
+    --muted:        #6b6357;
+    --bg:           #fdfbf6;
+    --white:        #ffffff;
+    --radius:       20px;
+    --font-display: 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+  }
+
+  body {
+    font-family: 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', sans-serif;
+    background: #f8f4eb; color: var(--text); line-height: 1.9;
+    padding: 24px;
+  }
+  h1, h2, h3 { font-family: var(--font-display); }
+
+  .sheet {
+    max-width: 800px; margin: 0 auto; background: var(--white);
+    padding: 56px 60px; border-radius: var(--radius);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  }
+
+  .doc-head { text-align: center; margin-bottom: 40px; }
+  .doc-logo { height: 26px; margin: 0 auto 14px; display: block; }
+  .doc-brand { font-size: 0.85rem; color: var(--primary); font-weight: 700; letter-spacing: 0.08em; margin-bottom: 8px; }
+  .doc-title { font-size: 1.6rem; font-weight: 900; letter-spacing: 0.04em; }
+  .doc-sub { font-size: 0.85rem; color: var(--muted); margin-top: 8px; }
+
+  .lead { font-size: 0.92rem; margin-bottom: 28px; }
+
+  .section { margin-bottom: 26px; }
+  .section h2 {
+    font-size: 1rem; font-weight: 800; color: var(--primary);
+    padding-bottom: 6px; border-bottom: 2px solid var(--primary-mid); margin-bottom: 12px;
+  }
+  .section p { font-size: 0.9rem; margin-bottom: 8px; }
+  .section ul { padding-left: 22px; margin: 8px 0; }
+  .section li { font-size: 0.9rem; margin-bottom: 6px; }
+
+  table.info { width: 100%; border-collapse: collapse; margin: 8px 0; }
+  table.info th {
+    background: var(--primary-pale); color: var(--text);
+    text-align: left; padding: 10px 14px; font-size: 0.85rem;
+    width: 190px; border: 1px solid var(--primary-mid); vertical-align: top;
+  }
+  table.info td { padding: 10px 14px; font-size: 0.88rem; border: 1px solid var(--primary-mid); }
+  .fill-line { color: var(--muted); }
+
+  .callout {
+    background: var(--primary-pale); border-radius: var(--radius);
+    padding: 16px 20px; margin-bottom: 16px; font-size: 0.9rem;
+  }
+
+  .example-table { width: 100%; border-collapse: collapse; margin: 8px 0; }
+  .example-table th {
+    background: var(--primary); color: #fff; padding: 8px 12px; font-size: 0.8rem; text-align: left;
+  }
+  .example-table td { padding: 8px 12px; border-bottom: 1px solid var(--primary-mid); font-size: 0.82rem; }
+
+  .sign-area { margin-top: 40px; border-top: 2px solid var(--primary-mid); padding-top: 28px; }
+  .sign-intro { font-size: 0.9rem; margin-bottom: 24px; }
+  .sign-block { margin-bottom: 28px; }
+  .sign-label { font-size: 0.82rem; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+  .sign-row { display: flex; gap: 24px; flex-wrap: wrap; }
+  .sign-field { flex: 1; min-width: 200px; }
+  .sign-field-label { font-size: 0.78rem; color: var(--muted); margin-bottom: 24px; }
+  .sign-underline { border-bottom: 1px solid #9ca3af; height: 1px; }
+  .sign-date { display: flex; gap: 6px; align-items: flex-end; font-size: 0.85rem; color: var(--muted); }
+  .sign-date .u { display: inline-block; border-bottom: 1px solid #9ca3af; min-width: 48px; text-align: center; }
+
+  .footer-note { margin-top: 36px; font-size: 0.75rem; color: var(--muted); text-align: center; }
+
+  .toolbar { max-width: 800px; margin: 0 auto 16px; text-align: right; }
+  .print-btn {
+    background: var(--primary); color: #fff; border: none; cursor: pointer;
+    font-family: inherit; font-size: 0.85rem; font-weight: 700;
+    padding: 10px 22px; border-radius: 40px;
+  }
+
+  @media print {
+    @page { size: A4; margin: 12mm 14mm; }
+    body { background: #fff; padding: 0; line-height: 1.5; font-size: 10.5px; }
+    .sheet { box-shadow: none; border-radius: 0; padding: 0; max-width: 100%; }
+    .toolbar { display: none; }
+    .doc-head { margin-bottom: 16px; }
+    .doc-brand { font-size: 0.78rem; margin-bottom: 4px; }
+    .doc-title { font-size: 1.25rem; }
+    .doc-sub { font-size: 0.72rem; margin-top: 4px; }
+    .lead { font-size: 0.8rem; margin-bottom: 14px; }
+    .section { margin-bottom: 12px; }
+    .section h2 { font-size: 0.88rem; padding-bottom: 3px; margin-bottom: 6px; }
+    .section p { font-size: 0.78rem; margin-bottom: 5px; }
+    .section ul { padding-left: 18px; margin: 5px 0; }
+    .section li { font-size: 0.78rem; margin-bottom: 3px; }
+    table.info th, table.info td { padding: 5px 10px; font-size: 0.75rem; }
+    table.info th { width: 160px; }
+    .example-table th, .example-table td { padding: 5px 10px; font-size: 0.72rem; }
+    .callout { padding: 8px 14px; font-size: 0.76rem; margin-bottom: 8px; }
+    .sign-area { margin-top: 16px; padding-top: 12px; page-break-inside: avoid; }
+    .sign-intro { font-size: 0.78rem; margin-bottom: 12px; }
+    .sign-block { margin-bottom: 14px; }
+    .sign-label { font-size: 0.76rem; margin-bottom: 2px; }
+    .sign-field-label { font-size: 0.7rem; margin-bottom: 16px; }
+    .sign-date { font-size: 0.76rem; }
+    .footer-note { margin-top: 14px; font-size: 0.65rem; }
+    .section, .callout, table.info, .example-table, .doc-head { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button class="print-btn" onclick="window.print()">🖨 印刷 / PDF保存</button>
+</div>
+
+<div class="sheet">
+
+  <div class="doc-head">
+    <img class="doc-logo" src="assets/sotto-logo.png" alt="そっと">
+    <div class="doc-brand">一人暮らし見守りサービス そっと（SOTTO）</div>
+    <div class="doc-title">機器販売に関する誓約書</div>
+    <div class="doc-sub">利用規約第5条・第6条の補足として、機器の所有権・負担区分を個別に明記するものです</div>
+  </div>
+
+  <p class="lead">
+    本書は、一人暮らし見守りサービス「そっと」（以下「本サービス」）でご利用いただく機器（以下「機器」）の販売条件について、<a href="terms.html" style="color:var(--primary);">利用規約</a>第5条（機器の販売・所有権）・第6条（初期不良・故障対応）の内容を、契約者にあらためて個別確認いただくための書類です。内容にご同意のうえ、末尾にご署名ください。
+  </p>
+
+  <div class="section">
+    <h2>1. 対象となる機器</h2>
+    <table class="info">
+      <tr><th>契約者（ご家族）</th><td class="fill-line">お名前：　　　　　　　　　　　　　　　　　　　　</td></tr>
+      <tr><th>基本セット</th><td>Hub Mini × 1、人感センサー × 2、ドア開閉センサー × 1、温湿度計 × 1</td></tr>
+      <tr><th>追加センサー</th><td class="fill-line">種類・個数：　　　　　　　　　　　　　　　　　　</td></tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>2. 所有権の移転時期</h2>
+    <div class="callout">
+      機器の所有権は、<strong>初期費用の決済が完了した時点</strong>で、当事業者から契約者に移転します。以後、機器は契約者の所有物となります。
+    </div>
+    <p>ご契約を解約された場合も、機器の返却は不要です。ただし、本サービスの管理システムとの接続は解約をもって終了し、見守り機能はご利用いただけなくなります。</p>
+  </div>
+
+  <div class="section">
+    <h2>3. 破損・紛失時の負担区分</h2>
+    <table class="example-table">
+      <tr><th>状況</th><th>負担・対応</th></tr>
+      <tr><td>初期不良（到着後7日以内に連絡、連絡後7日以内に返送）</td><td>当事業者負担で同等品に無償交換（返送料も当事業者負担）</td></tr>
+      <tr><td>通常使用による経年劣化・故障</td><td>SwitchBot社の保証規定（購入日から1年間）に準じる</td></tr>
+      <tr><td>契約者の過失による故障（落下・水濡れ・分解等）</td><td>契約者負担（修理・交換費用）</td></tr>
+      <tr><td>紛失</td><td>契約者負担</td></tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>4. 通常使用の範囲</h2>
+    <p>機器は、以下のような通常のご家庭内での使用を前提としています。</p>
+    <ul>
+      <li>取扱説明書に記載の設置方法・環境（屋内・常温）での使用</li>
+      <li>分解・改造を行わないこと</li>
+      <li>本サービスの見守り目的以外（監視・ストーキング等）に使用しないこと</li>
+    </ul>
+    <p>上記の範囲を超える使用によって生じた破損・不具合は、契約者の過失による故障として取り扱います。</p>
+  </div>
+
+  <div class="section">
+    <h2>5. ご確認・同意事項</h2>
+    <ul>
+      <li>機器の所有権移転時期、破損・紛失時の負担区分、通常使用の範囲について、上記内容を理解し同意します。</li>
+      <li>本書に定めのない事項は、利用規約の定めによります。</li>
+    </ul>
+  </div>
+
+  <div class="sign-area">
+    <p class="sign-intro">上記の内容を確認し、同意します。</p>
+
+    <div class="sign-block">
+      <div class="sign-label">■ 契約者</div>
+      <div class="sign-row">
+        <div class="sign-field">
+          <div class="sign-field-label">お名前（署名）</div>
+          <div class="sign-underline"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sign-date">
+      同意日：<span class="u">　　　</span> 年 <span class="u">　　</span> 月 <span class="u">　　</span> 日
+    </div>
+  </div>
+
+  <p class="footer-note">一人暮らし見守りサービス そっと（SOTTO）｜機器販売に関する誓約書</p>
+
+</div>
+
+</body>
+</html>

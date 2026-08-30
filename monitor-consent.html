@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>モニターテスト参加同意書｜そっと</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --purple: #ff751f;
+    --purple-pale: #ffe9d6;
+    --navy: #211e1a;
+    --gray: #6b6357;
+    --gray-light: #f8f4eb;
+    --border: #d9e2c8;
+    --bg: #fdfbf6;
+    --white: #ffffff;
+    --radius: 20px;
+    --font-display: 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+  }
+
+  body {
+    font-family: 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', sans-serif;
+    background: var(--gray-light); color: var(--navy); line-height: 1.9;
+    padding: 24px;
+  }
+  h1, h2, h3 { font-family: var(--font-display); }
+
+  .sheet {
+    max-width: 800px; margin: 0 auto; background: var(--white);
+    padding: 56px 60px; border-radius: var(--radius);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  }
+
+  .doc-head { text-align: center; margin-bottom: 40px; }
+  .doc-logo { height: 26px; margin: 0 auto 14px; display: block; }
+  .doc-brand { font-size: 0.85rem; color: var(--purple); font-weight: 700; letter-spacing: 0.08em; margin-bottom: 8px; }
+  .doc-title { font-size: 1.6rem; font-weight: 900; letter-spacing: 0.04em; }
+  .doc-sub { font-size: 0.85rem; color: var(--gray); margin-top: 8px; }
+
+  .lead { font-size: 0.92rem; margin-bottom: 28px; }
+
+  .section { margin-bottom: 26px; }
+  .section h2 {
+    font-size: 1rem; font-weight: 800; color: var(--purple);
+    padding-bottom: 6px; border-bottom: 2px solid var(--border); margin-bottom: 12px;
+  }
+  .section p { font-size: 0.9rem; margin-bottom: 8px; }
+  .section ul { padding-left: 22px; margin: 8px 0; }
+  .section li { font-size: 0.9rem; margin-bottom: 6px; }
+
+  table.info { width: 100%; border-collapse: collapse; margin: 8px 0; }
+  table.info th {
+    background: var(--purple-pale); color: var(--navy);
+    text-align: left; padding: 10px 14px; font-size: 0.85rem;
+    width: 170px; border: 1px solid var(--border); vertical-align: top;
+  }
+  table.info td { padding: 10px 14px; font-size: 0.88rem; border: 1px solid var(--border); }
+  .fill-line { color: var(--gray); }
+
+  .agree-box {
+    background: var(--purple-pale); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px 24px; margin: 8px 0 4px;
+  }
+  .agree-box ul { padding-left: 22px; }
+  .agree-box li { font-size: 0.88rem; margin-bottom: 8px; }
+
+  .important {
+    background: #ffe9d6; border: 1px solid #f0c9a0; border-radius: var(--radius);
+    padding: 16px 20px; font-size: 0.88rem; color: #7c3d0a; margin: 8px 0;
+  }
+
+  .sign-area { margin-top: 40px; border-top: 2px solid var(--border); padding-top: 28px; }
+  .sign-intro { font-size: 0.9rem; margin-bottom: 24px; }
+  .sign-block { margin-bottom: 28px; }
+  .sign-label { font-size: 0.82rem; font-weight: 700; color: var(--purple); margin-bottom: 4px; }
+  .sign-note { font-size: 0.78rem; color: var(--gray); margin-bottom: 12px; }
+  .sign-row { display: flex; gap: 24px; flex-wrap: wrap; }
+  .sign-field { flex: 1; min-width: 200px; }
+  .sign-field-label { font-size: 0.78rem; color: var(--gray); margin-bottom: 24px; }
+  .sign-underline { border-bottom: 1px solid #9ca3af; height: 1px; }
+  .sign-date { display: flex; gap: 6px; align-items: flex-end; font-size: 0.85rem; color: var(--gray); }
+  .sign-date .u { display: inline-block; border-bottom: 1px solid #9ca3af; min-width: 48px; text-align: center; }
+
+  .footer-note { margin-top: 36px; font-size: 0.75rem; color: var(--gray); text-align: center; }
+
+  .toolbar { max-width: 800px; margin: 0 auto 16px; text-align: right; }
+  .print-btn {
+    background: var(--purple); color: #fff; border: none; cursor: pointer;
+    font-family: inherit; font-size: 0.85rem; font-weight: 700;
+    padding: 10px 22px; border-radius: 40px;
+  }
+
+  @media print {
+    @page { size: A4; margin: 12mm 14mm; }
+
+    body { background: #fff; padding: 0; line-height: 1.5; font-size: 10.5px; }
+    .sheet { box-shadow: none; border-radius: 0; padding: 0; max-width: 100%; }
+    .toolbar { display: none; }
+
+    .doc-head { margin-bottom: 16px; }
+    .doc-brand { font-size: 0.78rem; margin-bottom: 4px; }
+    .doc-title { font-size: 1.25rem; }
+    .doc-sub { font-size: 0.72rem; margin-top: 4px; }
+
+    .lead { font-size: 0.8rem; margin-bottom: 14px; }
+
+    .section { margin-bottom: 12px; }
+    .section h2 { font-size: 0.88rem; padding-bottom: 3px; margin-bottom: 6px; }
+    .section p { font-size: 0.78rem; margin-bottom: 5px; }
+    .section ul { padding-left: 18px; margin: 5px 0; }
+    .section li { font-size: 0.78rem; margin-bottom: 3px; }
+
+    table.info th, table.info td { padding: 5px 10px; font-size: 0.75rem; }
+    table.info th { width: 150px; }
+
+    .agree-box { padding: 10px 16px; margin: 5px 0 3px; }
+    .agree-box li { font-size: 0.76rem; margin-bottom: 4px; }
+
+    .important { padding: 8px 14px; font-size: 0.76rem; margin: 5px 0; }
+
+    .sign-area { margin-top: 16px; padding-top: 12px; page-break-inside: avoid; }
+    .sign-intro { font-size: 0.78rem; margin-bottom: 12px; }
+    .sign-block { margin-bottom: 14px; }
+    .sign-label { font-size: 0.76rem; margin-bottom: 2px; }
+    .sign-note { font-size: 0.68rem; margin-bottom: 6px; }
+    .sign-row { gap: 20px; }
+    .sign-field-label { font-size: 0.7rem; margin-bottom: 16px; }
+    .sign-date { font-size: 0.76rem; }
+
+    .footer-note { margin-top: 14px; font-size: 0.65rem; }
+
+    .section, .agree-box, .important, table.info, .doc-head { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button class="print-btn" onclick="window.print()">🖨 印刷 / PDF保存</button>
+</div>
+
+<div class="sheet">
+
+  <div class="doc-head">
+    <img class="doc-logo" src="assets/sotto-logo.png" alt="そっと">
+    <div class="doc-brand">一人暮らし見守りサービス そっと（SOTTO）</div>
+    <div class="doc-title">モニターテスト参加同意書</div>
+    <div class="doc-sub">本書は正式提供前のモニターテストにご参加いただく方向けの同意書です</div>
+  </div>
+
+  <p class="lead">
+    このたびは、一人暮らし見守りサービス「そっと」（以下「本サービス」）のモニターテストにご協力いただき、ありがとうございます。本テストは正式提供前の試験運用であり、機能・料金・運用体制が今後変更される可能性があります。以下の内容をご確認のうえ、ご同意いただける場合は末尾にご署名ください。
+  </p>
+
+  <div class="section">
+    <h2>1. テストの概要</h2>
+    <table class="info">
+      <tr><th>サービス名</th><td>一人暮らし見守りサービス そっと（SOTTO）</td></tr>
+      <tr><th>テスト期間</th><td class="fill-line">　　　　年　　月　　日 〜 　　　　年　　月　　日（予定）</td></tr>
+      <tr><th>使用機器</th><td>SwitchBot製センサー（Hub Mini・人感センサー・ドア開閉センサー・温湿度計）</td></tr>
+      <tr><th>設置場所（ご住所）</th><td class="fill-line">見守り対象者のご自宅：〒　　　－　　　　　　　　　　　　　　　　　　　</td></tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>2. 取得するデータと利用目的</h2>
+    <p>本テストでは、以下のデータを取得します。<strong>カメラ・マイクは一切使用せず、映像・音声は取得しません。</strong></p>
+    <ul>
+      <li>人感センサーによる動きの検知・非検知の履歴</li>
+      <li>ドアの開閉履歴</li>
+      <li>室内の温度・湿度</li>
+    </ul>
+    <p>取得したデータは、以下の目的で利用します。</p>
+    <ul>
+      <li>本サービスの動作確認・不具合の発見・機能改善</li>
+      <li>在宅／外出の判定精度やアラート通知の検証</li>
+    </ul>
+    <p>データは開発関係者のみが取り扱い、第三者へ提供することはありません。テスト終了後、ご希望に応じてデータを削除します。</p>
+  </div>
+
+  <div class="section">
+    <h2>3. ご同意いただきたい事項</h2>
+    <div class="agree-box">
+      <ul>
+        <li>見守り対象者ご本人が、自宅へのセンサー設置とデータ取得に同意していること。</li>
+        <li>本テストで取得したデータを、本サービスの開発・改善に利用することに同意すること。</li>
+        <li>本テストで気づいた点・不具合等について、フィードバックにご協力いただくこと。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>4. 免責事項（重要）</h2>
+    <div class="important">
+      本サービスは「異常の可能性をお知らせする補助ツール」であり、緊急時の救助・駆けつけ・医療対応を行うものではありません。とくにテスト版のため、以下の場合に通知が行われない、または遅延することがあります。当事業者・プロジェクトメンバーは、これらに起因する損害について責任を負いかねます。
+    </div>
+    <ul>
+      <li>センサーの検知漏れ・誤検知</li>
+      <li>LINE通知の遅延・未達</li>
+      <li>Wi-Fi・通信障害、停電、センサーの電池切れ</li>
+      <li>サーバー障害やテスト中の仕様変更</li>
+    </ul>
+    <p>本テストは通常の見守り手段（電話・訪問等）に代わるものではありません。従来の連絡手段も併用してください。</p>
+  </div>
+
+  <div class="section">
+    <h2>5. その他</h2>
+    <ul>
+      <li>本テストへの参加はいつでも取りやめることができます。</li>
+      <li>取りやめの際は、機器を取り外し、取得済みデータの削除をご依頼いただけます。</li>
+      <li>本同意書の内容は、正式サービス開始時の契約条件とは異なる場合があります。</li>
+    </ul>
+  </div>
+
+  <div class="sign-area">
+    <p class="sign-intro">上記の内容を確認し、モニターテストへの参加に同意します。</p>
+
+    <div class="sign-block">
+      <div class="sign-label">■ モニター参加者（お申し込みされるご家族の方）</div>
+      <div class="sign-row">
+        <div class="sign-field">
+          <div class="sign-field-label">お名前（署名）</div>
+          <div class="sign-underline"></div>
+        </div>
+        <div class="sign-field">
+          <div class="sign-field-label">見守り対象者との関係（続柄）</div>
+          <div class="sign-underline"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sign-block">
+      <div class="sign-label">■ 見守り対象者ご本人（センサーを設置されるご本人）</div>
+      <div class="sign-note">※ご本人の同意が難しい場合は、ご家族が代筆し、ご本人へ説明した状況を余白にご記入ください。</div>
+      <div class="sign-row">
+        <div class="sign-field">
+          <div class="sign-field-label">お名前（署名）</div>
+          <div class="sign-underline"></div>
+        </div>
+        <div class="sign-field">
+          <div class="sign-field-label">（代筆の場合）代筆者名・続柄</div>
+          <div class="sign-underline"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sign-date">
+      同意日：<span class="u">　　　</span> 年 <span class="u">　　</span> 月 <span class="u">　　</span> 日
+    </div>
+  </div>
+
+  <p class="footer-note">一人暮らし見守りサービス そっと（SOTTO）｜モニターテスト参加同意書</p>
+
+</div>
+
+</body>
+</html>

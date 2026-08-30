@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>見守り対象者ご本人の同意記録（Web入力版）｜そっと</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --primary:      #ff751f;
+    --primary-light:#ff8c42;
+    --primary-pale: #ffe9d6;
+    --primary-mid:  #d9e2c8;
+    --accent:       #556b2f;
+    --text:         #211e1a;
+    --muted:        #6b6357;
+    --bg:           #fdfbf6;
+    --white:        #ffffff;
+    --border:       #eae4d6;
+    --radius:       20px;
+    --radius-lg:    32px;
+    --shadow:       0 4px 24px rgba(51,47,41,0.08);
+    --error:        #dc2626;
+    --font-display: 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+  }
+
+  body {
+    font-family: 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.7;
+  }
+  h1, h2, h3 { font-family: var(--font-display); }
+
+  /* ── NAV ── */
+  nav {
+    background: rgba(250,250,248,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top: 0; z-index: 100;
+  }
+  .nav-logo { text-decoration: none; display: flex; align-items: center; }
+  .nav-logo img { height: 28px; display: block; }
+  .nav-logo-text { font-size: 1.3rem; font-weight: 800; color: var(--primary); }
+  .nav-tagline { font-size: 0.75rem; color: var(--muted); }
+  .nav-back { color: var(--primary); text-decoration: none; font-size: 0.9rem; font-weight: 600; }
+  .nav-back:hover { text-decoration: underline; }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(145deg, var(--primary-pale) 0%, #f0f9f4 100%);
+    padding: 56px 40px 44px; text-align: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-badge {
+    display: inline-block; background: var(--white); color: var(--primary);
+    border: 1.5px solid var(--primary-mid);
+    font-size: 0.8rem; font-weight: 700; padding: 6px 16px; border-radius: 40px; margin-bottom: 16px;
+  }
+  .hero h1 { font-size: clamp(1.5rem, 4vw, 2.1rem); font-weight: 900; margin-bottom: 10px; }
+  .hero p { color: var(--muted); font-size: 0.9rem; max-width: 560px; margin: 0 auto; }
+
+  main { max-width: 720px; margin: 0 auto; padding: 48px 20px 90px; }
+
+  /* ── NOTICE ── */
+  .notice {
+    background: #ffe9d6; border: 1px solid #f0c9a0; border-radius: var(--radius);
+    padding: 18px 22px; margin-bottom: 36px;
+    font-size: 0.85rem; color: #7c3d0a; display: flex; gap: 10px; align-items: flex-start;
+  }
+
+  .info-box {
+    background: var(--primary-pale); border-radius: var(--radius);
+    padding: 20px 24px; margin-bottom: 36px; font-size: 0.88rem;
+  }
+  .info-box h2 { font-size: 0.95rem; font-weight: 800; color: var(--primary); margin-bottom: 8px; }
+  .info-box ul { padding-left: 20px; }
+  .info-box li { margin-bottom: 4px; }
+
+  /* ── FORM ── */
+  .form-card { background: var(--white); border-radius: var(--radius-lg); padding: 40px 36px; box-shadow: var(--shadow); }
+  form { display: flex; flex-direction: column; gap: 24px; }
+
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  label {
+    font-size: 0.85rem; font-weight: 700; color: var(--text);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .required {
+    background: var(--primary); color: #fff;
+    font-size: 0.65rem; font-weight: 700;
+    padding: 2px 7px; border-radius: 4px;
+  }
+  .optional {
+    background: var(--border); color: var(--muted);
+    font-size: 0.65rem; font-weight: 600;
+    padding: 2px 7px; border-radius: 4px;
+  }
+
+  input[type="text"], input[type="date"], select, textarea {
+    width: 100%; padding: 12px 14px; border: 1.5px solid var(--border);
+    border-radius: 8px; font-size: 0.95rem; font-family: inherit;
+    color: var(--text); background: var(--bg);
+    transition: border-color 0.2s, box-shadow 0.2s; outline: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(51,47,41,0.12);
+    background: #fff;
+  }
+  textarea { min-height: 96px; resize: vertical; line-height: 1.7; }
+  ::placeholder { color: #9ca3af; }
+  .form-hint { font-size: 0.78rem; color: var(--muted); }
+
+  /* ── RADIO CARD ── */
+  .method-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .method-item input[type="radio"] { display: none; }
+  .method-item label {
+    display: flex; align-items: center; gap: 10px;
+    border: 1.5px solid var(--border); border-radius: 8px;
+    padding: 12px 14px; cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    font-weight: 500; font-size: 0.88rem;
+  }
+  .method-item input[type="radio"]:checked + label {
+    border-color: var(--primary); background: var(--primary-pale);
+    color: var(--primary); font-weight: 700;
+  }
+
+  hr.divider { border: none; border-top: 1px solid var(--border); margin: 4px 0; }
+
+  /* ── CHECKBOX DECLARATION ── */
+  .declare-check {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 20px; border-radius: var(--radius);
+    background: var(--primary-pale); border: 1px solid var(--primary-mid);
+  }
+  .declare-check input[type="checkbox"] {
+    width: 20px; height: 20px; flex-shrink: 0;
+    accent-color: var(--primary); cursor: pointer; margin-top: 2px;
+  }
+  .declare-check-text { font-size: 0.85rem; color: var(--text); line-height: 1.6; }
+
+  /* ── SUBMIT ── */
+  .submit-area { text-align: center; }
+  .submit-btn {
+    background: var(--primary); color: #fff; border: none; cursor: pointer;
+    font-family: inherit; font-size: 1.05rem; font-weight: 800;
+    padding: 16px 56px; border-radius: 50px;
+    box-shadow: 0 8px 28px rgba(51,47,41,0.35);
+    transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+  }
+  .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(51,47,41,0.45); }
+  .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+  .submit-note { margin-top: 12px; font-size: 0.78rem; color: var(--muted); }
+
+  /* ── SUCCESS ── */
+  .success-screen { display: none; text-align: center; padding: 60px 20px; }
+  .success-icon { font-size: 4rem; margin-bottom: 20px; }
+  .success-screen h2 { font-size: 1.5rem; margin-bottom: 12px; color: var(--primary); }
+  .success-screen p { color: var(--muted); margin-bottom: 32px; }
+  .success-btn {
+    display: inline-block; background: var(--primary); color: #fff;
+    padding: 14px 36px; border-radius: 40px; text-decoration: none; font-weight: 700;
+  }
+
+  footer { background: #1e2a24; color: #9ca3af; padding: 32px 40px; text-align: center; font-size: 0.85rem; }
+  footer .footer-logo { font-size: 1.2rem; font-weight: 900; color: #fff; margin-bottom: 6px; }
+  footer .footer-links { margin-top: 14px; display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
+  footer .footer-links a { color: #9ca3af; text-decoration: none; font-size: 0.8rem; }
+  footer .footer-links a:hover { color: #fff; }
+  footer p.copyright { margin-top: 14px; color: var(--primary-light); font-size: 0.75rem; }
+
+  @media (max-width: 600px) {
+    nav { padding: 12px 20px; }
+    .hero { padding: 40px 20px; }
+    main { padding: 36px 16px 60px; }
+    .form-card { padding: 28px 20px; }
+    .form-row, .method-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="lp.html" class="nav-logo">
+    <img src="assets/sotto-logo.png" alt="そっと ひとり暮らし見守りサービス">
+  </a>
+  <a href="lp.html" class="nav-back">← サービス紹介に戻る</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-badge">社内・担当者用</div>
+  <h1>見守り対象者ご本人の同意記録</h1>
+  <p>ご契約者（ご家族）が、見守り対象者ご本人へ説明し同意を得た内容を記録するフォームです。</p>
+</div>
+
+<main>
+
+  <div class="notice">
+    <span>⚠️</span>
+    <div>このフォームは、契約者（ご家族）が見守り対象者ご本人へ説明を行い、同意を得た事実を記録するためのものです。虚偽の申告は行わないでください。</div>
+  </div>
+
+  <div class="info-box">
+    <h2>記入前にご確認ください</h2>
+    <ul>
+      <li>見守り対象者ご本人に対し、センサー設置・取得するデータの種類・利用目的をご説明いただいたうえでご記入ください。</li>
+      <li>カメラ・マイクは使用せず、取得するのは「動きの有無」「ドアの開閉」「室内の温度・湿度」のみである旨も、あわせてご説明ください。</li>
+      <li>ご本人が説明を理解し、同意されたことを確認してから送信してください。</li>
+    </ul>
+  </div>
+
+  <!-- FORM -->
+  <div id="form-area">
+    <div class="form-card">
+      <form id="consent-form" onsubmit="handleSubmit(event)" novalidate>
+
+        <!-- 契約者・対象者情報 -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="contractor-name">契約者（ご家族）のお名前<span class="required">必須</span></label>
+            <input type="text" id="contractor-name" name="contractor_name" placeholder="山田 太郎" required>
+          </div>
+          <div class="form-group">
+            <label for="relation">見守り対象者との続柄<span class="required">必須</span></label>
+            <input type="text" id="relation" name="relation" placeholder="母" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="subject-name">見守り対象者ご本人のお名前<span class="required">必須</span></label>
+          <input type="text" id="subject-name" name="subject_name" placeholder="山田 花子" required>
+        </div>
+
+        <hr class="divider">
+
+        <!-- 同意日 -->
+        <div class="form-group">
+          <label for="consent-date">ご本人が同意された日<span class="required">必須</span></label>
+          <input type="date" id="consent-date" name="consent_date" required>
+        </div>
+
+        <!-- 同意取得方法 -->
+        <div class="form-group">
+          <label>同意を取得した方法<span class="required">必須</span></label>
+          <div class="method-grid">
+            <div class="method-item">
+              <input type="radio" name="method" id="method-visit" value="訪問して口頭で説明" required>
+              <label for="method-visit">🏠 訪問して口頭で説明</label>
+            </div>
+            <div class="method-item">
+              <input type="radio" name="method" id="method-phone" value="電話で説明">
+              <label for="method-phone">📞 電話で説明</label>
+            </div>
+            <div class="method-item">
+              <input type="radio" name="method" id="method-video" value="ビデオ通話で説明">
+              <label for="method-video">💻 ビデオ通話で説明</label>
+            </div>
+            <div class="method-item">
+              <input type="radio" name="method" id="method-other" value="その他">
+              <label for="method-other">✉️ その他</label>
+            </div>
+          </div>
+        </div>
+
+        <hr class="divider">
+
+        <!-- 説明内容 -->
+        <div class="form-group">
+          <label for="explanation">説明した内容<span class="required">必須</span></label>
+          <textarea id="explanation" name="explanation" placeholder="例：センサーを玄関とリビングに設置すること、動き・ドアの開閉・室温のみを取得しカメラやマイクは使わないこと、家族が見守り目的で確認することを説明した。" required></textarea>
+          <span class="form-hint">設置場所・取得するデータの種類・利用目的について、実際に説明した内容を具体的にご記入ください。</span>
+        </div>
+
+        <!-- ご本人の様子・反応 -->
+        <div class="form-group">
+          <label for="reaction">ご本人の様子・反応<span class="required">必須</span></label>
+          <textarea id="reaction" name="reaction" placeholder="例：説明にうなずき、「見てもらえるなら安心」と話していた。特に拒否や不安な様子はなかった。" required></textarea>
+          <span class="form-hint">同意・拒否の別だけでなく、実際の様子を事実ベースでご記入ください。</span>
+        </div>
+
+        <!-- 申告チェック -->
+        <div class="declare-check">
+          <input type="checkbox" id="declare" name="declare" required>
+          <div class="declare-check-text">
+            上記の説明を見守り対象者ご本人に行い、ご本人からセンサー設置・データ取得についての同意を得たことを申告します。内容に虚偽がないことを確認しました。
+          </div>
+        </div>
+
+        <!-- SUBMIT -->
+        <div class="submit-area">
+          <button type="submit" class="submit-btn" id="submit-btn">記録を送信する</button>
+          <p class="submit-note">送信内容は同意取得の記録として保管されます</p>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- SUCCESS -->
+  <div class="success-screen" id="success-screen">
+    <div class="success-icon">✅</div>
+    <h2>記録を受け付けました</h2>
+    <p>ご本人の同意記録として保管いたします。<br>ご協力ありがとうございました。</p>
+    <a href="lp.html" class="success-btn">サービス紹介ページに戻る</a>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-logo">そっと</div>
+  <div>一人暮らし見守りサービス｜SOTTO</div>
+  <div class="footer-links">
+    <a href="lp.html">サービス紹介</a>
+    <a href="contact.html">お問い合わせ</a>
+    <a href="privacy.html">プライバシーポリシー</a>
+    <a href="tokusho.html">特定商取引法に基づく表記</a>
+    <a href="terms.html">利用規約</a>
+  </div>
+  <p class="copyright">© 2026 そっと（SOTTO） All rights reserved.</p>
+</footer>
+
+<script>
+  function handleSubmit(e) {
+    e.preventDefault();
+    const form = e.target;
+
+    const required = form.querySelectorAll('[required]');
+    let valid = true;
+    required.forEach(el => {
+      if (el.type === 'checkbox' && !el.checked) valid = false;
+      if (el.type === 'radio') {
+        if (!form.querySelector('input[name="' + el.name + '"]:checked')) valid = false;
+      } else if (el.type !== 'checkbox' && el.type !== 'radio' && !el.value.trim()) {
+        valid = false;
+      }
+    });
+
+    if (!valid) {
+      alert('必須項目をすべて入力・選択してください。');
+      return;
+    }
+
+    const btn = document.getElementById('submit-btn');
+    btn.disabled = true;
+    btn.textContent = '送信中...';
+
+    setTimeout(() => {
+      document.getElementById('form-area').style.display = 'none';
+      document.getElementById('success-screen').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, 800);
+  }
+</script>
+
+</body>
+</html>

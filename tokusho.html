@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>特定商取引法に基づく表記｜そっと</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --purple: #ff751f;
+    --purple-light: #ff8c42;
+    --purple-pale: #ffe9d6;
+    --green: #556b2f;
+    --green-pale: #e3e9d3;
+    --navy: #211e1a;
+    --gray: #6b6357;
+    --gray-light: #f8f4eb;
+    --border: #d9e2c8;
+    --bg: #fdfbf6;
+    --white: #ffffff;
+    --radius: 20px;
+    --shadow: 0 4px 24px rgba(51,47,41,0.08);
+    --amber: #b8500f;
+    --amber-bg: #ffe9d6;
+    --amber-border: #f0c9a0;
+    --font-display: 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+  }
+
+  body {
+    font-family: 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', sans-serif;
+    background: var(--bg); color: var(--navy); line-height: 1.8;
+  }
+  h1, h2, h3 { font-family: var(--font-display); }
+
+  nav {
+    background: rgba(250,250,248,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top: 0; z-index: 100;
+  }
+  .nav-logo { text-decoration: none; display: flex; align-items: center; }
+  .nav-logo img { height: 28px; display: block; }
+  .nav-logo-text { font-size: 1.3rem; font-weight: 800; color: var(--purple); }
+  .nav-tagline { font-size: 0.75rem; color: var(--gray); }
+  .nav-back { color: var(--purple); text-decoration: none; font-size: 0.9rem; font-weight: 600; }
+  .nav-back:hover { text-decoration: underline; }
+
+  .hero {
+    background: linear-gradient(145deg, #faf5ff 0%, #f0fdf4 100%);
+    padding: 56px 40px 44px; text-align: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-badge {
+    display: inline-block; background: var(--purple-pale); color: var(--purple);
+    font-size: 0.8rem; font-weight: 700; padding: 6px 16px; border-radius: 40px; margin-bottom: 16px;
+  }
+  .hero h1 { font-size: clamp(1.5rem, 4vw, 2.2rem); font-weight: 900; margin-bottom: 10px; }
+  .hero p { color: var(--gray); font-size: 0.9rem; }
+
+  main { max-width: 820px; margin: 0 auto; padding: 56px 20px 90px; }
+
+  .notice {
+    background: var(--amber-bg); border: 1px solid var(--amber-border);
+    border-radius: var(--radius); padding: 18px 22px; margin-bottom: 40px;
+    font-size: 0.85rem; color: #7c3d0a; display: flex; gap: 10px; align-items: flex-start;
+  }
+
+  h2.section-title {
+    font-size: 1.1rem; font-weight: 800; color: var(--purple);
+    padding-bottom: 10px; border-bottom: 2px solid var(--border);
+    margin: 44px 0 20px;
+  }
+  h2.section-title:first-of-type { margin-top: 0; }
+
+  table { width: 100%; border-collapse: collapse; margin-bottom: 8px; }
+  th {
+    background: var(--purple); color: #fff;
+    padding: 12px 18px; text-align: left; font-size: 0.85rem;
+    width: 190px; vertical-align: top;
+  }
+  td { padding: 14px 18px; border-bottom: 1px solid var(--border); font-size: 0.88rem; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: var(--purple-pale); }
+  .note { font-size: 0.78rem; color: var(--gray); margin-top: 6px; }
+
+  .fill { background: var(--gray-light); border: 1px dashed #d1d5db; border-radius: 6px; padding: 2px 10px; font-size: 0.85rem; color: var(--gray); display: inline-block; }
+  .pending { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); border-radius: 6px; padding: 2px 10px; font-size: 0.78rem; font-weight: 700; display: inline-block; margin-bottom: 4px; }
+  .pending-line { display: block; margin-top: 6px; }
+
+  footer { background: #211e1a; color: #cdd6bd; padding: 36px 0; font-size: 13px; }
+  footer .wrap { max-width: 820px; margin: 0 auto; padding: 0 24px; }
+  .foot-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 24px; }
+  .foot-brand p { margin-top: 10px; font-size: 12.5px; color: #a39c8c; max-width: 280px; }
+  .foot-cols { display: flex; gap: 56px; flex-wrap: wrap; }
+  .foot-col h4 { font-size: 12px; font-weight: 700; color: #fff; margin-bottom: 12px; letter-spacing: 0.04em; }
+  .foot-col a { display: block; font-size: 12.5px; color: #cdd6bd; padding: 4px 0; text-decoration: none; }
+  .foot-col a:hover { color: #fff; }
+  .foot-bottom { margin-top: 28px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.12); font-size: 11.5px; color: #a39c8c; }
+
+  @media (max-width: 600px) {
+    nav { padding: 12px 20px; }
+    .nav-back { display: none; }
+    .hero { padding: 40px 20px; }
+    main { padding: 40px 16px 60px; }
+    table, thead, tbody, th, td, tr { display: block; }
+    th { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="lp.html" class="nav-logo">
+    <img src="assets/sotto-logo.png" alt="そっと ひとり暮らし見守りサービス">
+  </a>
+  <a href="lp.html" class="nav-back">← サービス紹介に戻る</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-badge">特定商取引法に基づく表記</div>
+  <h1>特定商取引法に基づく表記</h1>
+  <p>特定商取引に関する法律第11条に基づき、以下のとおり表記します。</p>
+</div>
+
+<main>
+
+  <div class="notice">
+    <span>⚠️</span>
+    <div><span class="pending">確認中</span> の項目は現在検討・精査中のため、確定次第このページを更新します。</div>
+  </div>
+
+  <h2 class="section-title">事業者情報</h2>
+  <table>
+    <tr>
+      <th>販売事業者名</th>
+      <td>LAGUNOVA（サービス名：一人暮らし見守りサービス そっと／SOTTO）</td>
+    </tr>
+    <tr>
+      <th>運営責任者</th>
+      <td>森野弘樹</td>
+    </tr>
+    <tr>
+      <th>所在地</th>
+      <td>
+        〒760-0054　香川県高松市常磐町1-6-2 2F
+      </td>
+    </tr>
+    <tr>
+      <th>電話番号</th>
+      <td>
+        お問い合わせはメールにて受け付けております。電話番号につきましては、お客様からご請求があった場合に遅滞なく開示いたします。
+      </td>
+    </tr>
+    <tr>
+      <th>メールアドレス</th>
+      <td>hiroki.morino@lagunova.net</td>
+    </tr>
+  </table>
+
+  <h2 class="section-title">サービス・料金について</h2>
+  <table>
+    <tr>
+      <th>サービス名</th>
+      <td>一人暮らし見守りサービス そっと（SOTTO）</td>
+    </tr>
+    <tr>
+      <th>販売価格</th>
+      <td>
+        <strong>【初期費用】</strong><br>
+        ・センサー機器代：17,900円（税込）<br>
+        　- 内訳（各センサー定価の合計）：Hub Mini 5,480円 ＋ 人感センサー 3,480円×2 ＋ ドア開閉センサー 3,480円 ＋ 温湿度計 1,980円<br>
+        　- 基本セット：Hub Mini × 1、人感センサー × 2、ドア開閉センサー × 1、温湿度計 × 1<br>
+        ・初回登録手数料：2,980円（税込）<br>
+        ・送料：1,000円（税込）<br>
+        　- 初期費用合計：21,880円（税込）（追加センサーを選択しない場合）<br>
+        ・初回お申し込み時に追加センサーを選択された場合：追加センサー本体代3,480円（税込）／個を上記に加算<br>
+        ・設置環境上の理由（2階建てで居室が分かれている等）によりHub Miniをもう1台追加される場合：Hub Mini本体代5,480円（税込）を上記に加算<br><br>
+        <strong>【月額費用】</strong><br>
+        ・基本プラン：1,480円（税込）/ 月<br>
+        ・センサー追加：1個につき +300円（税込）/ 月<br>
+        ・<strong>お申し込み日から起算して最初の1か月分は無料</strong>、2か月目より発生します<br><br>
+        <strong>【センサー追加時】</strong>（ご契約後に追加する場合。初回のお申し込み時に選択したセンサーには発生しません）<br>
+        ・センサー追加登録料：2,980円（税込）/ 回（1回の追加申し込みにつき2,980円。複数個を同時に追加する場合も金額は変わりません）
+      </td>
+    </tr>
+    <tr>
+      <th>支払方法</th>
+      <td>
+        クレジットカードのみ（Visa・Mastercard・American Express・JCB）<br>
+        <div class="note">※決済はStripe, Inc.を通じて処理されます。</div>
+      </td>
+    </tr>
+    <tr>
+      <th>支払時期</th>
+      <td>
+        ・初期費用：お申し込み時に即時決済<br>
+        ・月額費用：お申し込み日を「利用開始日」とし、最初の1か月分は無料、2か月目以降、毎月この日にクレジットカードへ自動で請求（発送・設置に要する期間を考慮し、初月を無料としています）
+      </td>
+    </tr>
+    <tr>
+      <th>サービス提供時期</th>
+      <td>
+        お申し込みから<strong>2〜3週間程度</strong>で機器を発送します。
+      </td>
+    </tr>
+  </table>
+
+  <h2 class="section-title">解約・返品・返金について</h2>
+  <table>
+    <tr>
+      <th>解約について</th>
+      <td>
+        月額サービスはいつでも解約できます。日割り返金は行いません。<br><br>
+        ・<strong>ご利用いただける最終日：</strong>解約時点で決済済みの利用期間の最終日まで（例：利用開始日が毎月15日の場合、7月15日にお支払い済みの分は8月14日まで）<br>
+        ・<strong>次回請求を止めるためのお申し出期限：</strong>次回の請求日の<strong>3日前まで</strong>（例：次回の請求日が8月15日の場合、8月12日まで）<br>
+        <div class="note">※「ご利用いただける最終日」と「お申し出の期限」は異なります。お申し出期限を過ぎた場合、次回分の料金が発生しますのでご注意ください。</div>
+      </td>
+    </tr>
+    <tr>
+      <th>機器の返却</th>
+      <td>センサー機器はお客様への販売品のため、解約後の返却は不要です。機器の所有権はお客様に帰属します。</td>
+    </tr>
+    <tr>
+      <th>初期不良（返品・交換）</th>
+      <td>
+        機器到着後<strong>7日以内</strong>にメールにてご連絡いただき、ご連絡後<strong>7日以内</strong>に以下の条件をすべて満たす形で機器一式をご返送いただいた場合、同等品への交換を承ります。返送料は当方が負担します。
+        <ul style="padding-left:20px; margin-top:8px;">
+          <li>付属品を含む同梱物一式を当方指定の住所へご返送いただけること</li>
+          <li>人為的な破損（落下・水濡れ・分解跡等）の形跡がないこと</li>
+          <li>機能異常・品質上の問題が実際に確認できること</li>
+        </ul>
+      </td>
+    </tr>
+    <tr>
+      <th>お客様都合の返品</th>
+      <td>機器の性質上、初期不良以外の返品・返金はお受けできません。過失による故障・紛失の場合の修理・交換費用はお客様負担となります。</td>
+    </tr>
+    <tr>
+      <th>月額費用の返金</th>
+      <td>決済済みの月額費用の返金はいたしません。</td>
+    </tr>
+  </table>
+
+  <h2 class="section-title">その他</h2>
+  <table>
+    <tr>
+      <th>動作環境</th>
+      <td>
+        ・インターネット接続環境（Wi-Fi）が必要です<br>
+        ・LINEアカウント（通知受信用）が必要です<br>
+        ・スマートフォン（iOS / Android）またはPCのWebブラウザ
+      </td>
+    </tr>
+    <tr>
+      <th>個人情報の取り扱い</th>
+      <td><a href="privacy.html" style="color:var(--purple);">プライバシーポリシー</a>をご確認ください。</td>
+    </tr>
+  </table>
+
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div class="foot-brand">
+      <img src="assets/lagunova-logo.png" alt="LAGUNOVA" style="height:20px;">
+      <p>ひとり暮らし見守りサービス「そっと」を運営しています。</p>
+    </div>
+    <div class="foot-cols">
+      <div class="foot-col">
+        <h4>サービス</h4>
+        <a href="lp.html#why">そっとについて</a>
+        <a href="lp.html#pricing">料金プラン</a>
+      </div>
+      <div class="foot-col">
+        <h4>規約・表記</h4>
+        <a href="terms.html">利用規約</a>
+        <a href="privacy.html">プライバシーポリシー</a>
+        <a href="tokusho.html">特定商取引法に基づく表記</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">© 2026 LAGUNOVA</div>
+</footer>
+
+</body>
+</html>

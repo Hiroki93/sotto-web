@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>利用規約｜そっと</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --purple: #ff751f;
+    --purple-light: #ff8c42;
+    --purple-pale: #ffe9d6;
+    --green: #556b2f;
+    --green-pale: #e3e9d3;
+    --navy: #211e1a;
+    --gray: #6b6357;
+    --gray-light: #f8f4eb;
+    --border: #d9e2c8;
+    --bg: #fdfbf6;
+    --white: #ffffff;
+    --radius: 20px;
+    --shadow: 0 4px 24px rgba(51,47,41,0.08);
+    --amber: #b8500f;
+    --amber-bg: #ffe9d6;
+    --amber-border: #f0c9a0;
+    --font-display: 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+  }
+
+  body {
+    font-family: 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', sans-serif;
+    background: var(--bg); color: var(--navy); line-height: 1.8;
+  }
+  h1, h2, h3 { font-family: var(--font-display); }
+
+  nav {
+    background: rgba(250,250,248,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top: 0; z-index: 100;
+  }
+  .nav-logo { text-decoration: none; display: flex; align-items: center; }
+  .nav-logo img { height: 28px; display: block; }
+  .nav-logo-text { font-size: 1.3rem; font-weight: 800; color: var(--purple); }
+  .nav-tagline { font-size: 0.75rem; color: var(--gray); }
+  .nav-back { color: var(--purple); text-decoration: none; font-size: 0.9rem; font-weight: 600; }
+  .nav-back:hover { text-decoration: underline; }
+
+  .hero {
+    background: linear-gradient(145deg, #faf5ff 0%, #f0fdf4 100%);
+    padding: 56px 40px 44px; text-align: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-badge {
+    display: inline-block; background: var(--purple-pale); color: var(--purple);
+    font-size: 0.8rem; font-weight: 700; padding: 6px 16px; border-radius: 40px; margin-bottom: 16px;
+  }
+  .hero h1 { font-size: clamp(1.5rem, 4vw, 2.2rem); font-weight: 900; margin-bottom: 10px; }
+  .hero p { color: var(--gray); font-size: 0.9rem; }
+
+  main { max-width: 820px; margin: 0 auto; padding: 56px 20px 90px; }
+
+  .toc {
+    background: var(--purple-pale); border-radius: var(--radius);
+    padding: 24px 28px; margin-bottom: 44px;
+  }
+  .toc h2 { font-size: 0.95rem; font-weight: 800; color: var(--purple); margin-bottom: 12px; }
+  .toc ol { padding-left: 20px; columns: 2; }
+  .toc li { font-size: 0.85rem; margin-bottom: 6px; break-inside: avoid; }
+  .toc a { color: var(--purple); text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+
+  .intro { font-size: 0.92rem; margin-bottom: 44px; }
+
+  section.block { margin-bottom: 44px; }
+  section.block h2 {
+    font-size: 1.1rem; font-weight: 800; color: var(--purple);
+    padding-bottom: 10px; border-bottom: 2px solid var(--border); margin-bottom: 18px;
+  }
+  section.block p { font-size: 0.9rem; margin-bottom: 12px; }
+  section.block ul, section.block ol { padding-left: 20px; margin-bottom: 12px; }
+  section.block li { font-size: 0.9rem; margin-bottom: 6px; }
+
+  .callout {
+    background: var(--purple-pale); border-radius: var(--radius);
+    padding: 16px 20px; margin-bottom: 16px; font-size: 0.9rem;
+  }
+
+  .fill { background: var(--gray-light); border: 1px dashed #d1d5db; border-radius: 6px; padding: 2px 10px; font-size: 0.85rem; color: var(--gray); display: inline-block; }
+  .pending { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); border-radius: 6px; padding: 2px 10px; font-size: 0.78rem; font-weight: 700; display: inline-block; }
+  .pending-box {
+    background: var(--amber-bg); border: 1px solid var(--amber-border);
+    border-radius: var(--radius); padding: 16px 20px; margin-top: 10px;
+    font-size: 0.85rem; color: #7c3d0a; display: flex; gap: 10px; align-items: flex-start;
+  }
+  .pending-box .icon { flex-shrink: 0; }
+
+  footer { background: #211e1a; color: #cdd6bd; padding: 36px 0; font-size: 13px; }
+  footer .wrap { max-width: 820px; margin: 0 auto; padding: 0 24px; }
+  .foot-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 24px; }
+  .foot-brand p { margin-top: 10px; font-size: 12.5px; color: #a39c8c; max-width: 280px; }
+  .foot-cols { display: flex; gap: 56px; flex-wrap: wrap; }
+  .foot-col h4 { font-size: 12px; font-weight: 700; color: #fff; margin-bottom: 12px; letter-spacing: 0.04em; }
+  .foot-col a { display: block; font-size: 12.5px; color: #cdd6bd; padding: 4px 0; text-decoration: none; }
+  .foot-col a:hover { color: #fff; }
+  .foot-bottom { margin-top: 28px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.12); font-size: 11.5px; color: #a39c8c; }
+
+  @media (max-width: 600px) {
+    nav { padding: 12px 20px; }
+    .nav-back { display: none; }
+    .hero { padding: 40px 20px; }
+    main { padding: 40px 16px 60px; }
+    .toc ol { columns: 1; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="lp.html" class="nav-logo">
+    <img src="assets/sotto-logo.png" alt="そっと ひとり暮らし見守りサービス">
+  </a>
+  <a href="lp.html" class="nav-back">← サービス紹介に戻る</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-badge">利用規約</div>
+  <h1>利用規約</h1>
+  <p>制定日：<span class="fill">確定次第記載</span>　最終更新：<span class="fill">確定次第記載</span></p>
+</div>
+
+<main>
+
+  <div class="toc">
+    <h2>目次</h2>
+    <ol>
+      <li><a href="#s1">定義</a></li>
+      <li><a href="#s2">サービスの内容</a></li>
+      <li><a href="#s3">申し込みと契約の成立</a></li>
+      <li><a href="#s4">料金・支払い</a></li>
+      <li><a href="#s5">機器の販売・所有権</a></li>
+      <li><a href="#s6">初期不良・故障対応</a></li>
+      <li><a href="#s7">解約</a></li>
+      <li><a href="#s8">禁止事項</a></li>
+      <li><a href="#s9">免責事項</a></li>
+      <li><a href="#s10">サービスの変更・停止</a></li>
+      <li><a href="#s11">個人情報の取り扱い</a></li>
+      <li><a href="#s12">規約の変更</a></li>
+      <li><a href="#s13">準拠法・管轄裁判所</a></li>
+      <li><a href="#s14">お問い合わせ</a></li>
+    </ol>
+  </div>
+
+  <p class="intro">
+    本利用規約（以下「本規約」）は、LAGUNOVA（以下「当事業者」）が提供する一人暮らし見守りサービス「そっと」（英語表記：SOTTO、以下「本サービス」）の利用条件を定めるものです。お申し込みの完了をもって、本規約に同意いただいたものとみなします。
+  </p>
+
+  <section class="block" id="s1">
+    <h2>第1条（定義）</h2>
+    <ul>
+      <li>「本サービス」：当事業者が提供する一人暮らし見守りサービス「そっと」</li>
+      <li>「契約者」：本サービスの利用契約を締結した方（見守る側のご家族等）</li>
+      <li>「見守り対象者」：センサーが設置される一人暮らしの方</li>
+      <li>「機器」：本サービスで使用するSwitchBot製センサー類（Hub Mini・人感センサー・ドア開閉センサー・温湿度計等）</li>
+      <li>「家族向けWeb」：本サービスの見守り状況確認用ダッシュボード</li>
+      <li>「利用開始日」：契約者がお申し込みを行った日（毎月、この日を基準に月額費用が請求されます。ただし、お申し込み日から起算して最初の1か月分は無料とし、2か月目以降に月額費用が発生します）</li>
+    </ul>
+  </section>
+
+  <section class="block" id="s2">
+    <h2>第2条（サービスの内容）</h2>
+    <p>本サービスは、見守り対象者の自宅に設置したセンサーを通じて、以下の機能を提供します。</p>
+    <ul>
+      <li>センサーデータに基づく在宅・外出の自動判定</li>
+      <li>一定時間、人感センサーの反応がない場合のLINEアラート通知</li>
+      <li>室内温度が基準値を超えた際の熱中症リスク通知（在宅時のみ）</li>
+      <li>家族向けWebによるリアルタイム状況確認（直近90日分のデータを表示）</li>
+    </ul>
+    <p>本サービスは、異常の可能性をお知らせする補助的な見守りツールであり、緊急時の救助・介護・医療行為の提供を保証するものではありません。</p>
+  </section>
+
+  <section class="block" id="s3">
+    <h2>第3条（申し込みと契約の成立）</h2>
+    <p>契約者は、当事業者所定の申し込みフォームより申し込みを行うものとします。当事業者が申し込みを承諾し、確認メールを送信した時点で契約が成立し、この日が「利用開始日」となります。機器は、お申し込みから<strong>2〜3週間程度</strong>で発送しますので、契約者ご自身にて設置いただきます。設置後、家族向けWebにて「見守りを開始する」を選択すると、見守り機能をご利用いただけます（この操作自体は月額料金の発生・課金開始とは連動しません）。月額費用は、お申し込み日（利用開始日）から起算して<strong>最初の1か月分は無料</strong>とし、2か月目以降に発生します（発送・設置に要する期間を考慮した措置です）。</p>
+  </section>
+
+  <section class="block" id="s4">
+    <h2>第4条（料金・支払い）</h2>
+    <p>契約者は以下の料金を支払うものとします。</p>
+    <ul>
+      <li><strong>初期費用：</strong>機器代17,900円（税込、基本セット4点の定価合計）・初回登録手数料2,980円（税込）・送料1,000円（税込）（お申し込み時に一括払い、合計21,880円）。お申し込み時に追加センサーを選択された場合は、追加センサー本体代3,480円（税込）／個を初期費用に加算します。設置環境上の理由（2階建てで居室が分かれている等）によりHub Miniをもう1台追加する場合は、Hub Mini本体代5,480円（税込）を初期費用に加算します</li>
+      <li><strong>月額費用：</strong>基本プラン 1,480円（税込）/ 月。センサー追加の場合、1個につき300円（税込）を加算。<strong>お申し込み日から起算して最初の1か月分は無料</strong>とし、2か月目より発生します</li>
+      <li><strong>センサー追加登録料：</strong>契約後にセンサーを追加する場合、1回の追加申し込みにつき2,980円（税込）。1回の申し込みで複数個のセンサーを追加する場合も金額は2,980円（税込）のままで、センサーの個数に応じて加算されるものではありません。初回のお申し込み時に選択したセンサーには発生しません</li>
+    </ul>
+    <p>支払いはクレジットカード（Stripe経由）にて行います。月額費用は、お申し込み日（利用開始日）を起算日として、最初の1か月分は無料、2か月目以降、毎月この日にクレジットカードへ自動で請求されます。決済が失敗した場合、当事業者はサービスを一時停止する場合があります。</p>
+  </section>
+
+  <section class="block" id="s5">
+    <h2>第5条（機器の販売・所有権）</h2>
+    <p>機器は初期費用に含まれる形で契約者に販売します。機器の所有権は、初期費用の決済完了をもって契約者に移転します。</p>
+    <p>解約後も機器の返却は不要です。ただし、本サービスの管理システムとの接続は解約をもって終了します。</p>
+  </section>
+
+  <section class="block" id="s6">
+    <h2>第6条（初期不良・故障対応）</h2>
+    <p><strong>初期不良：</strong>機器到着後<strong>7日以内</strong>にメールにてご連絡いただき、ご連絡後<strong>7日以内</strong>に以下の条件をすべて満たす形でご返送いただいた場合、当事業者は同等品への無償交換に応じます。返送料は当事業者が負担します。</p>
+    <ul>
+      <li>付属品を含む同梱物一式を当事業者指定の住所へご返送いただけること</li>
+      <li>人為的な破損（落下・水濡れ・分解跡等）の形跡がないこと</li>
+      <li>機能異常または品質上の問題が実際に確認できること</li>
+    </ul>
+    <p><strong>通常使用による故障：</strong>販売品のため、通常使用による故障・経年劣化は保証対象外です。SwitchBot社の保証規定（購入日から1年間のメーカー保証）に準じます。</p>
+    <p><strong>お客様の過失による故障・紛失：</strong>修理・交換費用はお客様負担となります。</p>
+  </section>
+
+  <section class="block" id="s7">
+    <h2>第7条（解約）</h2>
+    <p>契約者はいつでも本サービスを解約できます。日割り返金は行いません。解約後の機器の返却は不要です。</p>
+    <p>解約にあたっては、「サービスをご利用いただける最終日」と「次回請求を止めるためのお申し出期限」が異なりますので、以下をご確認ください。</p>
+    <ul>
+      <li><strong>ご利用いただける最終日：</strong>解約時点で決済済みの利用期間の最終日まで（例：利用開始日が毎月15日の場合、7月15日にお支払い済みの分は8月14日までご利用いただけます）</li>
+      <li><strong>次回請求を止めるためのお申し出期限：</strong>次回の利用開始日（毎月の応当日）の<strong>3日前まで</strong>（例：次回の請求日が8月15日の場合、8月12日までにお申し出ください）</li>
+    </ul>
+    <p>上記の例のとおり、「ご利用いただける最終日（8月14日）」と「お申し出の期限（8月12日）」は異なります。8月12日を過ぎてお申し出いただいた場合、8月15日の請求は止められず、その分の料金が発生しますのでご注意ください。</p>
+    <p>当事業者は、契約者が以下に該当する場合、事前通知なく契約を解除できるものとします。</p>
+    <ul>
+      <li>月額料金の支払いを2ヶ月以上滞納した場合</li>
+      <li>本規約の禁止事項に違反した場合</li>
+      <li>その他、当事業者との信頼関係を著しく損なう行為があった場合</li>
+    </ul>
+  </section>
+
+  <section class="block" id="s8">
+    <h2>第8条（禁止事項）</h2>
+    <p>契約者は以下の行為を行ってはなりません。</p>
+    <ul>
+      <li>本サービスを第三者に転売・転貸・譲渡すること</li>
+      <li>本サービスを見守り目的以外（監視・ストーキング等）に使用すること</li>
+      <li>見守り対象者の同意を得ずにセンサーを設置すること</li>
+      <li>当事業者のシステムへの不正アクセス・改ざんを試みること</li>
+      <li>当事業者の信用を毀損する行為</li>
+      <li>その他、法令または公序良俗に違反する行為</li>
+    </ul>
+  </section>
+
+  <section class="block" id="s9">
+    <h2>第9条（免責事項）</h2>
+    <div class="callout">
+      本サービスは「異常の可能性をお知らせする補助ツール」です。緊急時の救助・対応を保証するものではありません。
+    </div>
+    <p>当事業者は以下の事象について責任を負いません。</p>
+    <ul>
+      <li><strong>センサーの検知漏れ：</strong>設置場所・角度・障害物等により、動きを検知できない場合があります。</li>
+      <li><strong>通知の遅延・未達：</strong>LINEのシステム障害・インターネット回線の不通・スマートフォンの設定等により通知が届かない場合があります。</li>
+      <li><strong>Wi-Fi・通信障害：</strong>インターネット接続の途絶によりセンサーが動作しない場合があります。</li>
+      <li><strong>停電：</strong>停電により機器が一時的に動作を停止する場合があります。</li>
+      <li><strong>電池切れ：</strong>センサーの電池残量不足により検知が行われない場合があります。</li>
+      <li><strong>センサーの誤検知：</strong>ペット・換気・その他の要因により誤った判定が発生する場合があります。</li>
+      <li><strong>サーバー障害：</strong>当事業者は障害発生時に速やかな復旧に努めますが、サービス停止による損害について責任を負いません。</li>
+      <li><strong>間接損害：</strong>本サービスの利用または利用不能に起因する間接損害・逸失利益。</li>
+    </ul>
+    <p>万が一、当事業者に損害賠償責任が生じる場合でも、その責任範囲は当該月の月額料金を上限とします。</p>
+    <div class="pending-box">
+      <span class="icon">🕒</span>
+      <div>上記の免責範囲は現時点の想定であり、今後実施するモニターテストの中で新たに必要と判断した事象については、随時追加していく方針です。</div>
+    </div>
+  </section>
+
+  <section class="block" id="s10">
+    <h2>第10条（サービスの変更・停止）</h2>
+    <p>当事業者は、以下の場合にサービスの内容変更・一時停止・終了を行う場合があります。</p>
+    <ul>
+      <li>システムのメンテナンス・障害対応</li>
+      <li>SwitchBot API等、外部サービスの仕様変更・終了</li>
+      <li>天災・法令の改正・その他やむを得ない事情</li>
+    </ul>
+    <p>サービスを終了する場合は、事前に契約者へ通知します。</p>
+  </section>
+
+  <section class="block" id="s11">
+    <h2>第11条（個人情報の取り扱い）</h2>
+    <p>当事業者は、契約者および見守り対象者の個人情報を<a href="privacy.html" style="color:var(--purple);">プライバシーポリシー</a>に従い適切に取り扱います。</p>
+  </section>
+
+  <section class="block" id="s12">
+    <h2>第12条（規約の変更）</h2>
+    <p>当事業者は、必要に応じて本規約を変更できるものとします。重要な変更がある場合は、Webサイト上での告知またはメールにて事前にお知らせします。変更後も本サービスをご利用いただいた場合、変更後の規約に同意したものとみなします。</p>
+  </section>
+
+  <section class="block" id="s13">
+    <h2>第13条（準拠法・管轄裁判所）</h2>
+    <p>本規約の解釈および適用は日本法に準拠します。本サービスに関する紛争については、当事業者の所在地を管轄する裁判所を専属的合意管轄裁判所とします。</p>
+  </section>
+
+  <section class="block" id="s14">
+    <h2>第14条（お問い合わせ）</h2>
+    <ul>
+      <li>屋号：LAGUNOVA</li>
+      <li>メールアドレス：hiroki.morino@lagunova.net</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div class="foot-brand">
+      <img src="assets/lagunova-logo.png" alt="LAGUNOVA" style="height:20px;">
+      <p>ひとり暮らし見守りサービス「そっと」を運営しています。</p>
+    </div>
+    <div class="foot-cols">
+      <div class="foot-col">
+        <h4>サービス</h4>
+        <a href="lp.html#why">そっとについて</a>
+        <a href="lp.html#pricing">料金プラン</a>
+      </div>
+      <div class="foot-col">
+        <h4>規約・表記</h4>
+        <a href="terms.html">利用規約</a>
+        <a href="privacy.html">プライバシーポリシー</a>
+        <a href="tokusho.html">特定商取引法に基づく表記</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">© 2026 LAGUNOVA</div>
+</footer>
+
+</body>
+</html>

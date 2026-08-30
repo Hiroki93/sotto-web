@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>見守り対象者ご本人の同意書｜そっと</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --primary:      #ff751f;
+    --primary-light:#ff8c42;
+    --primary-pale: #ffe9d6;
+    --primary-mid:  #d9e2c8;
+    --accent:       #556b2f;
+    --text:         #211e1a;
+    --muted:        #6b6357;
+    --bg:           #fdfbf6;
+    --white:        #ffffff;
+    --border:       #eae4d6;
+    --radius:       20px;
+    --radius-lg:    32px;
+    --font-display: 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+  }
+
+  body {
+    font-family: 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', sans-serif;
+    background: var(--gray-light, #f8f4eb); color: var(--text); line-height: 1.9;
+    padding: 24px;
+  }
+  h1, h2, h3 { font-family: var(--font-display); }
+
+  .sheet {
+    max-width: 800px; margin: 0 auto; background: var(--white);
+    padding: 56px 60px; border-radius: var(--radius);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  }
+
+  .doc-head { text-align: center; margin-bottom: 40px; }
+  .doc-logo { height: 26px; margin: 0 auto 14px; display: block; }
+  .doc-brand { font-size: 0.85rem; color: var(--primary); font-weight: 700; letter-spacing: 0.08em; margin-bottom: 8px; }
+  .doc-title { font-size: 1.6rem; font-weight: 900; letter-spacing: 0.04em; }
+  .doc-sub { font-size: 0.85rem; color: var(--muted); margin-top: 8px; }
+
+  .lead { font-size: 0.92rem; margin-bottom: 28px; }
+
+  .section { margin-bottom: 26px; }
+  .section h2 {
+    font-size: 1rem; font-weight: 800; color: var(--primary);
+    padding-bottom: 6px; border-bottom: 2px solid var(--primary-mid); margin-bottom: 12px;
+  }
+  .section p { font-size: 0.9rem; margin-bottom: 8px; }
+  .section ul { padding-left: 22px; margin: 8px 0; }
+  .section li { font-size: 0.9rem; margin-bottom: 6px; }
+
+  table.info { width: 100%; border-collapse: collapse; margin: 8px 0; }
+  table.info th {
+    background: var(--primary-pale); color: var(--text);
+    text-align: left; padding: 10px 14px; font-size: 0.85rem;
+    width: 170px; border: 1px solid var(--primary-mid); vertical-align: top;
+  }
+  table.info td { padding: 10px 14px; font-size: 0.88rem; border: 1px solid var(--primary-mid); }
+  .fill-line { color: var(--muted); }
+
+  .agree-box {
+    background: var(--primary-pale); border: 1px solid var(--primary-mid);
+    border-radius: var(--radius); padding: 20px 24px; margin: 8px 0 4px;
+  }
+  .agree-box ul { padding-left: 22px; }
+  .agree-box li { font-size: 0.88rem; margin-bottom: 8px; }
+
+  .important {
+    background: #ffe9d6; border: 1px solid #f0c9a0; border-radius: var(--radius);
+    padding: 16px 20px; font-size: 0.88rem; color: #7c3d0a; margin: 8px 0;
+  }
+
+  .choice-block {
+    border: 1.5px solid var(--border); border-radius: var(--radius);
+    padding: 18px 22px; margin-bottom: 14px;
+  }
+  .choice-block h3 { font-size: 0.92rem; font-weight: 800; color: var(--primary); margin-bottom: 6px; }
+  .choice-block p.note { font-size: 0.8rem; color: var(--muted); margin-bottom: 10px; }
+
+  .sign-area { margin-top: 40px; border-top: 2px solid var(--primary-mid); padding-top: 28px; }
+  .sign-intro { font-size: 0.9rem; margin-bottom: 24px; }
+  .sign-block { margin-bottom: 28px; }
+  .sign-label { font-size: 0.82rem; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+  .sign-note { font-size: 0.78rem; color: var(--muted); margin-bottom: 12px; }
+  .sign-row { display: flex; gap: 24px; flex-wrap: wrap; }
+  .sign-field { flex: 1; min-width: 200px; }
+  .sign-field-label { font-size: 0.78rem; color: var(--muted); margin-bottom: 24px; }
+  .sign-underline { border-bottom: 1px solid #9ca3af; height: 1px; }
+  .sign-date { display: flex; gap: 6px; align-items: flex-end; font-size: 0.85rem; color: var(--muted); }
+  .sign-date .u { display: inline-block; border-bottom: 1px solid #9ca3af; min-width: 48px; text-align: center; }
+
+  .footer-note { margin-top: 36px; font-size: 0.75rem; color: var(--muted); text-align: center; }
+
+  .toolbar { max-width: 800px; margin: 0 auto 16px; text-align: right; }
+  .print-btn {
+    background: var(--primary); color: #fff; border: none; cursor: pointer;
+    font-family: inherit; font-size: 0.85rem; font-weight: 700;
+    padding: 10px 22px; border-radius: 40px;
+  }
+
+  @media print {
+    @page { size: A4; margin: 12mm 14mm; }
+
+    body { background: #fff; padding: 0; line-height: 1.5; font-size: 10.5px; }
+    .sheet { box-shadow: none; border-radius: 0; padding: 0; max-width: 100%; }
+    .toolbar { display: none; }
+
+    .doc-head { margin-bottom: 16px; }
+    .doc-brand { font-size: 0.78rem; margin-bottom: 4px; }
+    .doc-title { font-size: 1.25rem; }
+    .doc-sub { font-size: 0.72rem; margin-top: 4px; }
+
+    .lead { font-size: 0.8rem; margin-bottom: 14px; }
+
+    .section { margin-bottom: 12px; }
+    .section h2 { font-size: 0.88rem; padding-bottom: 3px; margin-bottom: 6px; }
+    .section p { font-size: 0.78rem; margin-bottom: 5px; }
+    .section ul { padding-left: 18px; margin: 5px 0; }
+    .section li { font-size: 0.78rem; margin-bottom: 3px; }
+
+    table.info th, table.info td { padding: 5px 10px; font-size: 0.75rem; }
+    table.info th { width: 150px; }
+
+    .agree-box { padding: 10px 16px; margin: 5px 0 3px; }
+    .agree-box li { font-size: 0.76rem; margin-bottom: 4px; }
+
+    .important { padding: 8px 14px; font-size: 0.76rem; margin: 5px 0; }
+
+    .choice-block { padding: 8px 14px; margin-bottom: 6px; }
+    .choice-block h3 { font-size: 0.8rem; margin-bottom: 3px; }
+    .choice-block p.note { font-size: 0.68rem; margin-bottom: 5px; }
+
+    .sign-area { margin-top: 16px; padding-top: 12px; page-break-inside: avoid; }
+    .sign-intro { font-size: 0.78rem; margin-bottom: 12px; }
+    .sign-block { margin-bottom: 14px; }
+    .sign-label { font-size: 0.76rem; margin-bottom: 2px; }
+    .sign-note { font-size: 0.68rem; margin-bottom: 6px; }
+    .sign-row { gap: 20px; }
+    .sign-field-label { font-size: 0.7rem; margin-bottom: 16px; }
+    .sign-date { font-size: 0.76rem; }
+
+    .footer-note { margin-top: 14px; font-size: 0.65rem; }
+
+    .section, .agree-box, .important, .choice-block, table.info, .doc-head { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button class="print-btn" onclick="window.print()">🖨 印刷 / PDF保存</button>
+</div>
+
+<div class="sheet">
+
+  <div class="doc-head">
+    <img class="doc-logo" src="assets/sotto-logo.png" alt="そっと">
+    <div class="doc-brand">一人暮らし見守りサービス そっと（SOTTO）</div>
+    <div class="doc-title">見守り対象者ご本人の同意書</div>
+    <div class="doc-sub">センサー設置・データ取得について、見守り対象者ご本人の同意を確認する書類です</div>
+  </div>
+
+  <p class="lead">
+    このたびは、一人暮らし見守りサービス「そっと」（以下「本サービス」）にお申し込みいただき、ありがとうございます。本サービスは、ご自宅にセンサーを設置し、離れて暮らすご家族が見守りできるようにする仕組みです。設置にあたり、見守り対象者ご本人の同意が必要となりますので、以下の内容をご確認のうえ、末尾にご署名ください。
+  </p>
+
+  <div class="section">
+    <h2>1. サービスの概要</h2>
+    <table class="info">
+      <tr><th>サービス名</th><td>一人暮らし見守りサービス そっと（SOTTO）</td></tr>
+      <tr><th>使用機器</th><td>SwitchBot製センサー（Hub Mini・人感センサー×2・ドア開閉センサー・温湿度計）</td></tr>
+      <tr><th>設置場所（ご住所）</th><td class="fill-line">〒　　　－　　　　　　　　　　　　　　　　　　　</td></tr>
+      <tr><th>契約者（ご家族）</th><td class="fill-line">お名前：　　　　　　　　　　　　（続柄：　　　　　　）</td></tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>2. 設置するセンサーと取得する情報</h2>
+    <p>ご自宅に設置するセンサーは以下のとおりです。<strong>カメラ・マイクは一切使用せず、映像・音声は取得しません。</strong></p>
+    <ul>
+      <li>人感センサーによる、動きの検知・非検知の履歴</li>
+      <li>ドアの開閉履歴</li>
+      <li>室内の温度・湿度</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>3. データの使われ方</h2>
+    <ul>
+      <li>ご家族への在宅／外出の通知、異常時（長時間動きがない等）のLINEアラート送信</li>
+      <li>ご家族向けWebでの直近90日分のデータ確認</li>
+      <li>ご契約者であるご家族以外の第三者への提供は行いません</li>
+      <li>解約後90日を経過した時点で、保有するすべてのデータを自動的に削除します</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>4. ご本人にご同意いただきたい事項</h2>
+    <div class="agree-box">
+      <ul>
+        <li>ご自宅に上記センサーを設置すること</li>
+        <li>上記の目的でデータが取得・利用されること</li>
+        <li>いつでも同意を撤回でき、撤回時は機器の取り外し・データ削除を依頼できること</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>5. 免責事項（重要）</h2>
+    <div class="important">
+      本サービスは「異常の可能性をお知らせする補助的な見守りツール」であり、緊急時の駆けつけ・救助・医療対応を行うものではありません。停電・電池切れ・通信障害・センサーの検知漏れ等により、通知が届かない場合があります。従来の連絡手段（電話・訪問等）に代わるものではありません。
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>6. その他</h2>
+    <ul>
+      <li>本同意書は、お申し込み時点のサービス内容に基づくものです。内容に重要な変更がある場合は、改めて説明・同意取得を行います。</li>
+    </ul>
+  </div>
+
+  <div class="sign-area">
+    <p class="sign-intro">上記の内容を確認し、センサー設置とデータ取得に同意します。</p>
+
+    <div class="choice-block">
+      <h3>A. ご本人が直接署名する場合</h3>
+      <div class="sign-row">
+        <div class="sign-field">
+          <div class="sign-field-label">お名前（署名）</div>
+          <div class="sign-underline"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="choice-block">
+      <h3>B. ご本人の直接署名が難しく、ご家族が代筆する場合</h3>
+      <p class="note">ご本人へ説明した状況（説明日時・説明した内容・ご本人の様子や反応）を余白にご記入ください。</p>
+      <div class="sign-row">
+        <div class="sign-field">
+          <div class="sign-field-label">代筆者（ご家族）のお名前（署名）・続柄</div>
+          <div class="sign-underline"></div>
+        </div>
+      </div>
+      <div class="sign-block" style="margin-top:16px;">
+        <div class="sign-label">説明記録</div>
+        <div class="sign-row">
+          <div class="sign-field">
+            <div class="sign-field-label">説明日時</div>
+            <div class="sign-underline"></div>
+          </div>
+          <div class="sign-field">
+            <div class="sign-field-label">説明した内容（設置場所・取得データ・目的）</div>
+            <div class="sign-underline"></div>
+          </div>
+        </div>
+        <div class="sign-row" style="margin-top:24px;">
+          <div class="sign-field">
+            <div class="sign-field-label">ご本人の様子・反応</div>
+            <div class="sign-underline"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sign-date">
+      同意日：<span class="u">　　　</span> 年 <span class="u">　　</span> 月 <span class="u">　　</span> 日
+    </div>
+  </div>
+
+  <p class="footer-note">一人暮らし見守りサービス そっと（SOTTO）｜見守り対象者ご本人の同意書</p>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,6 @@
+# 古いドラフト（他のページからリンクされていない、料金改定前の古いサンプル）
+/apply-confirmation-receipt-draft.html
+/receipt-draft.pdf
+
+# assets/内の同名ファイルと重複するルート直下の不要ファイル
+/sotto-logo.png

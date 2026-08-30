@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>お問い合わせ｜そっと</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --purple: #ff751f;
+      --purple-light: #ff8c42;
+      --purple-pale: #ffe9d6;
+      --green: #556b2f;
+      --green-pale: #e3e9d3;
+      --navy: #211e1a;
+      --gray: #6b6357;
+      --gray-light: #f8f4eb;
+      --border: #d9e2c8;
+      --bg: #fdfbf6;
+      --white: #ffffff;
+      --radius: 20px;
+      --shadow: 0 4px 24px rgba(51,47,41,0.08);
+      --error: #dc2626;
+      --font-display: 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+    }
+
+    body {
+      font-family: 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', sans-serif;
+      background: var(--bg);
+      color: var(--navy);
+      line-height: 1.7;
+    }
+    h1, h2, h3 { font-family: var(--font-display); }
+
+    /* ── NAV ── */
+    nav {
+      background: rgba(250,250,248,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 40px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo { text-decoration: none; display: flex; align-items: center; }
+    .nav-logo img { height: 28px; display: block; }
+    .nav-logo-text { font-size: 1.3rem; font-weight: 800; color: var(--purple); }
+    .nav-tagline { font-size: 0.75rem; color: var(--gray); }
+    .nav-back {
+      color: var(--purple); text-decoration: none;
+      font-size: 0.9rem; font-weight: 600;
+    }
+    .nav-back:hover { text-decoration: underline; }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(145deg, #faf5ff 0%, #f0fdf4 100%);
+      padding: 60px 40px 50px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-badge {
+      display: inline-block;
+      background: var(--purple-pale); color: var(--purple);
+      font-size: 0.8rem; font-weight: 700;
+      padding: 6px 16px; border-radius: 40px; margin-bottom: 16px;
+    }
+    .hero h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 900; margin-bottom: 12px; }
+    .hero p { color: var(--gray); font-size: 0.95rem; }
+
+    /* ── MAIN ── */
+    main { max-width: 720px; margin: 0 auto; padding: 60px 20px 80px; }
+
+    /* ── TYPE SELECT ── */
+    .type-select { margin-bottom: 40px; }
+    .type-select-label {
+      font-size: 0.85rem; font-weight: 700; color: var(--gray);
+      margin-bottom: 12px; display: block;
+    }
+    .type-options {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+    .type-option { display: none; }
+    .type-option + label {
+      display: flex; flex-direction: column; align-items: center;
+      padding: 20px 16px; border-radius: var(--radius);
+      border: 2px solid var(--border); cursor: pointer;
+      text-align: center; transition: all 0.2s;
+      background: var(--white);
+    }
+    .type-option + label:hover { border-color: var(--purple-light); }
+    .type-option:checked + label {
+      border-color: var(--purple); background: var(--purple-pale);
+    }
+    .type-icon { font-size: 1.8rem; margin-bottom: 8px; }
+    .type-name { font-weight: 700; font-size: 0.9rem; }
+    .type-desc { font-size: 0.75rem; color: var(--gray); margin-top: 4px; }
+
+    /* ── FORM ── */
+    form { display: flex; flex-direction: column; gap: 24px; }
+
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    label {
+      font-size: 0.85rem; font-weight: 700; color: var(--navy);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .required {
+      background: var(--purple); color: #fff;
+      font-size: 0.65rem; font-weight: 700;
+      padding: 2px 7px; border-radius: 4px;
+    }
+    .optional {
+      background: var(--gray-light); color: var(--gray);
+      font-size: 0.65rem; font-weight: 600;
+      padding: 2px 7px; border-radius: 4px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: var(--navy);
+      background: var(--white);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+      -webkit-appearance: none;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--purple);
+      box-shadow: 0 0 0 3px rgba(51,47,41,0.12);
+    }
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23ff751f' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 36px;
+      cursor: pointer;
+    }
+    textarea { min-height: 140px; resize: vertical; line-height: 1.7; }
+    ::placeholder { color: #9ca3af; }
+
+    .form-hint { font-size: 0.78rem; color: var(--gray); }
+
+    /* ── CHECKBOX ── */
+    .privacy-check {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 20px; border-radius: var(--radius);
+      background: var(--purple-pale); border: 1px solid var(--border);
+    }
+    .privacy-check input[type="checkbox"] {
+      width: 20px; height: 20px; flex-shrink: 0;
+      accent-color: var(--purple); cursor: pointer; margin-top: 2px;
+    }
+    .privacy-check-text {
+      font-size: 0.85rem; color: var(--navy); line-height: 1.6;
+    }
+    .privacy-check-text a { color: var(--purple); text-decoration: underline; }
+
+    /* ── SUBMIT ── */
+    .submit-area { text-align: center; }
+    .submit-btn {
+      background: var(--purple); color: #fff;
+      border: none; cursor: pointer;
+      font-family: inherit; font-size: 1.05rem; font-weight: 800;
+      padding: 18px 60px; border-radius: 50px;
+      box-shadow: 0 8px 28px rgba(51,47,41,0.35);
+      transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+    }
+    .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(51,47,41,0.45); }
+    .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .submit-note { margin-top: 12px; font-size: 0.78rem; color: var(--gray); }
+
+    /* ── DIVIDER ── */
+    .divider {
+      border: none; border-top: 1px solid var(--border); margin: 8px 0;
+    }
+
+    /* ── SUCCESS ── */
+    .success-screen {
+      display: none; text-align: center; padding: 60px 20px;
+    }
+    .success-icon { font-size: 4rem; margin-bottom: 20px; }
+    .success-screen h2 { font-size: 1.6rem; margin-bottom: 12px; color: var(--purple); }
+    .success-screen p { color: var(--gray); margin-bottom: 32px; }
+    .success-btn {
+      display: inline-block; background: var(--purple); color: #fff;
+      padding: 14px 36px; border-radius: 40px;
+      text-decoration: none; font-weight: 700;
+    }
+
+    /* ── SIDEBAR INFO ── */
+    .info-cards {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px; margin-bottom: 40px;
+    }
+    .info-card {
+      background: var(--white); border-radius: var(--radius);
+      padding: 20px; border: 1px solid var(--border);
+      display: flex; gap: 14px; align-items: flex-start;
+    }
+    .info-card-icon { font-size: 1.5rem; flex-shrink: 0; }
+    .info-card h4 { font-size: 0.85rem; font-weight: 700; margin-bottom: 4px; }
+    .info-card p { font-size: 0.78rem; color: var(--gray); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      nav { padding: 12px 20px; }
+      .nav-back { display: none; }
+      .hero { padding: 40px 20px; }
+      main { padding: 40px 16px 60px; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    /* ── FOOTER ── */
+    footer { background: #211e1a; color: #cdd6bd; padding: 36px 0; font-size: 13px; }
+    footer .wrap { max-width: 820px; margin: 0 auto; padding: 0 24px; }
+    .foot-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 24px; }
+    .foot-brand p { margin-top: 10px; font-size: 12.5px; color: #a39c8c; max-width: 280px; }
+    .foot-cols { display: flex; gap: 56px; flex-wrap: wrap; }
+    .foot-col h4 { font-size: 12px; font-weight: 700; color: #fff; margin-bottom: 12px; letter-spacing: 0.04em; }
+    .foot-col a { display: block; font-size: 12.5px; color: #cdd6bd; padding: 4px 0; text-decoration: none; }
+    .foot-col a:hover { color: #fff; }
+    .foot-bottom { margin-top: 28px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.12); font-size: 11.5px; color: #a39c8c; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="lp.html" class="nav-logo">
+    <img src="assets/sotto-logo.png" alt="そっと ひとり暮らし見守りサービス">
+  </a>
+  <a href="lp.html" class="nav-back">← サービス紹介に戻る</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-badge">無料・2分で完了</div>
+  <h1>お問い合わせ</h1>
+  <p>担当者より通常2営業日以内にご連絡いたします。<br>まずはお気軽にどうぞ。</p>
+</div>
+
+<main>
+  <!-- INFO CARDS -->
+  <div class="info-cards">
+    <div class="info-card">
+      <div class="info-card-icon">📞</div>
+      <div>
+        <h4>しつこい営業なし</h4>
+        <p>ご要望に沿ってご案内するだけです。</p>
+      </div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">💬</div>
+      <div>
+        <h4>オンライン面談・お電話でご相談</h4>
+        <p>ご自宅の間取りに合わせて必要な台数をご案内します。</p>
+      </div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">⏱️</div>
+      <div>
+        <h4>2営業日以内に返信</h4>
+        <p>迅速に担当者よりご連絡します。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORM -->
+  <div id="form-area">
+    <!-- お問い合わせ種別 -->
+    <div class="type-select">
+      <span class="type-select-label">お問い合わせの種別を選んでください</span>
+      <div class="type-options">
+        <input type="radio" name="inquiry_type" id="type-consult" value="導入相談" class="type-option" checked>
+        <label for="type-consult">
+          <div class="type-icon">💬</div>
+          <div class="type-name">導入相談</div>
+          <div class="type-desc">具体的に話を聞きたい</div>
+        </label>
+
+        <input type="radio" name="inquiry_type" id="type-other" value="その他" class="type-option">
+        <label for="type-other">
+          <div class="type-icon">✉️</div>
+          <div class="type-name">その他</div>
+          <div class="type-desc">質問・その他のご連絡</div>
+        </label>
+      </div>
+    </div>
+
+    <form id="contact-form" onsubmit="handleSubmit(event)" novalidate>
+
+      <!-- 名前 -->
+      <div class="form-row">
+        <div class="form-group">
+          <label for="last-name">お名前（姓）<span class="required">必須</span></label>
+          <input type="text" id="last-name" name="last_name" placeholder="山田" required>
+        </div>
+        <div class="form-group">
+          <label for="first-name">お名前（名）<span class="required">必須</span></label>
+          <input type="text" id="first-name" name="first_name" placeholder="太郎" required>
+        </div>
+      </div>
+
+      <!-- ふりがな -->
+      <div class="form-row">
+        <div class="form-group">
+          <label for="last-kana">ふりがな（せい）<span class="optional">任意</span></label>
+          <input type="text" id="last-kana" name="last_kana" placeholder="やまだ">
+        </div>
+        <div class="form-group">
+          <label for="first-kana">ふりがな（めい）<span class="optional">任意</span></label>
+          <input type="text" id="first-kana" name="first_kana" placeholder="たろう">
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <!-- 連絡先 -->
+      <div class="form-group">
+        <label for="email">メールアドレス<span class="required">必須</span></label>
+        <input type="email" id="email" name="email" placeholder="taro@example.com" required>
+        <span class="form-hint">返信はこちらのアドレスに送られます</span>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">電話番号<span class="optional">任意</span></label>
+        <input type="tel" id="phone" name="phone" placeholder="090-0000-0000">
+      </div>
+
+      <hr class="divider">
+
+      <!-- メッセージ -->
+      <div class="form-group">
+        <label for="message">ご質問・ご要望<span class="optional">任意</span></label>
+        <textarea id="message" name="message" placeholder="気になること、知りたいこと、現在の状況などをご自由にお書きください。（例：親が一人暮らしで、遠方に住んでいます。料金や設置について詳しく聞きたいです）"></textarea>
+      </div>
+
+      <!-- プライバシー -->
+      <div class="privacy-check">
+        <input type="checkbox" id="privacy" name="privacy" required>
+        <div class="privacy-check-text">
+          <a href="#" onclick="return false;">プライバシーポリシー</a>に同意の上、送信します。
+          お預かりした個人情報はお問い合わせへの対応にのみ使用し、第三者への提供はいたしません。
+        </div>
+      </div>
+
+      <!-- SUBMIT -->
+      <div class="submit-area">
+        <div id="submit-error" style="display:none; margin-bottom:16px; padding:14px 18px; border-radius:20px; background:#fee2e2; border:1px solid #fca5a5; color:#991b1b; font-size:0.85rem; text-align:left;"></div>
+        <button type="submit" class="submit-btn" id="submit-btn">送信する</button>
+        <p class="submit-note">送信後、ご入力のメールアドレスに受付確認メールをお送りします</p>
+      </div>
+
+    </form>
+  </div>
+
+  <!-- SUCCESS -->
+  <div class="success-screen" id="success-screen">
+    <div class="success-icon">✅</div>
+    <h2>送信が完了しました</h2>
+    <p>お問い合わせありがとうございます（ご相談番号：<span id="consult-ref"></span>）。<br>通常2営業日以内に担当者よりご連絡いたします。<br>しばらくお待ちください。</p>
+    <a href="lp.html" class="success-btn">サービス紹介ページに戻る</a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div class="foot-brand">
+      <img src="assets/lagunova-logo.png" alt="LAGUNOVA" style="height:20px;">
+      <p>ひとり暮らし見守りサービス「そっと」を運営しています。</p>
+    </div>
+    <div class="foot-cols">
+      <div class="foot-col">
+        <h4>サービス</h4>
+        <a href="lp.html#why">そっとについて</a>
+        <a href="lp.html#pricing">料金プラン</a>
+      </div>
+      <div class="foot-col">
+        <h4>規約・表記</h4>
+        <a href="terms.html">利用規約</a>
+        <a href="privacy.html">プライバシーポリシー</a>
+        <a href="tokusho.html">特定商取引法に基づく表記</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">© 2026 LAGUNOVA</div>
+</footer>
+
+<script>
+  const CONTACT_API_URL = 'https://sotto-apply-backend-production.up.railway.app/api/contact';
+
+  function showSubmitError(message) {
+    const box = document.getElementById('submit-error');
+    box.textContent = message;
+    box.style.display = 'block';
+  }
+
+  function hideSubmitError() {
+    document.getElementById('submit-error').style.display = 'none';
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    const form = e.target;
+    hideSubmitError();
+
+    // 必須チェック
+    const required = form.querySelectorAll('[required]');
+    let valid = true;
+    required.forEach(el => {
+      if (el.type === 'checkbox' && !el.checked) valid = false;
+      if (el.type !== 'checkbox' && !el.value.trim()) valid = false;
+    });
+
+    if (!valid) {
+      alert('必須項目をすべて入力・選択してください。');
+      return;
+    }
+
+    const payload = {
+      last_name: document.getElementById('last-name').value.trim(),
+      first_name: document.getElementById('first-name').value.trim(),
+      last_kana: document.getElementById('last-kana').value.trim(),
+      first_kana: document.getElementById('first-kana').value.trim(),
+      email: document.getElementById('email').value.trim(),
+      phone: document.getElementById('phone').value.trim(),
+      inquiry_type: (form.querySelector('input[name="inquiry_type"]:checked') || {}).value || '',
+      message: document.getElementById('message').value.trim(),
+      privacy: document.getElementById('privacy').checked,
+    };
+
+    const btn = document.getElementById('submit-btn');
+    btn.disabled = true;
+    btn.textContent = '送信中...';
+
+    fetch(CONTACT_API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    })
+      .then((res) => res.json().then((data) => ({ status: res.status, data })))
+      .then(({ status, data }) => {
+        if (status !== 200 || !data.ok) {
+          const message = (data.errors && data.errors.join('\n')) || '送信に失敗しました。しばらくしてから再度お試しください。';
+          showSubmitError(message);
+          btn.disabled = false;
+          btn.textContent = '送信する';
+          return;
+        }
+        document.getElementById('consult-ref').textContent = data.consultRef || '';
+        document.getElementById('form-area').style.display = 'none';
+        document.getElementById('success-screen').style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      })
+      .catch(() => {
+        showSubmitError('通信エラーが発生しました。しばらくしてから再度お試しください。');
+        btn.disabled = false;
+        btn.textContent = '送信する';
+      });
+  }
+</script>
+
+</body>
+</html>

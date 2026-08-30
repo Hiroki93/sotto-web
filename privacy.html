@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>プライバシーポリシー｜そっと</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --purple: #ff751f;
+    --purple-light: #ff8c42;
+    --purple-pale: #ffe9d6;
+    --green: #556b2f;
+    --green-pale: #e3e9d3;
+    --navy: #211e1a;
+    --gray: #6b6357;
+    --gray-light: #f8f4eb;
+    --border: #d9e2c8;
+    --bg: #fdfbf6;
+    --white: #ffffff;
+    --radius: 20px;
+    --shadow: 0 4px 24px rgba(51,47,41,0.08);
+    --amber: #b8500f;
+    --amber-bg: #ffe9d6;
+    --amber-border: #f0c9a0;
+    --font-display: 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+  }
+
+  body {
+    font-family: 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', sans-serif;
+    background: var(--bg); color: var(--navy); line-height: 1.8;
+  }
+  h1, h2, h3 { font-family: var(--font-display); }
+
+  nav {
+    background: rgba(250,250,248,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top: 0; z-index: 100;
+  }
+  .nav-logo { text-decoration: none; display: flex; align-items: center; }
+  .nav-logo img { height: 28px; display: block; }
+  .nav-logo-text { font-size: 1.3rem; font-weight: 800; color: var(--purple); }
+  .nav-tagline { font-size: 0.75rem; color: var(--gray); }
+  .nav-back { color: var(--purple); text-decoration: none; font-size: 0.9rem; font-weight: 600; }
+  .nav-back:hover { text-decoration: underline; }
+
+  .hero {
+    background: linear-gradient(145deg, #faf5ff 0%, #f0fdf4 100%);
+    padding: 56px 40px 44px; text-align: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-badge {
+    display: inline-block; background: var(--purple-pale); color: var(--purple);
+    font-size: 0.8rem; font-weight: 700; padding: 6px 16px; border-radius: 40px; margin-bottom: 16px;
+  }
+  .hero h1 { font-size: clamp(1.5rem, 4vw, 2.2rem); font-weight: 900; margin-bottom: 10px; }
+  .hero p { color: var(--gray); font-size: 0.9rem; }
+
+  main { max-width: 820px; margin: 0 auto; padding: 56px 20px 90px; }
+
+  .toc {
+    background: var(--purple-pale); border-radius: var(--radius);
+    padding: 24px 28px; margin-bottom: 48px;
+  }
+  .toc h2 { font-size: 0.95rem; font-weight: 800; color: var(--purple); margin-bottom: 12px; }
+  .toc ol { padding-left: 20px; columns: 2; }
+  .toc li { font-size: 0.85rem; margin-bottom: 6px; break-inside: avoid; }
+  .toc a { color: var(--purple); text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+
+  .intro { font-size: 0.92rem; color: var(--navy); margin-bottom: 44px; }
+
+  section.block { margin-bottom: 44px; }
+  section.block h2 {
+    font-size: 1.1rem; font-weight: 800; color: var(--purple);
+    padding-bottom: 10px; border-bottom: 2px solid var(--border); margin-bottom: 18px;
+  }
+  section.block h3 { font-size: 0.95rem; font-weight: 700; margin: 18px 0 8px; }
+  section.block p { font-size: 0.9rem; margin-bottom: 12px; }
+  section.block ul, section.block ol { padding-left: 20px; margin-bottom: 12px; }
+  section.block li { font-size: 0.9rem; margin-bottom: 6px; }
+
+  table { width: 100%; border-collapse: collapse; margin-bottom: 12px; }
+  th { background: var(--purple); color: #fff; padding: 10px 16px; text-align: left; font-size: 0.85rem; }
+  td { padding: 12px 16px; border-bottom: 1px solid var(--border); font-size: 0.88rem; }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: var(--purple-pale); }
+
+  .fill { background: var(--gray-light); border: 1px dashed #d1d5db; border-radius: 6px; padding: 2px 10px; font-size: 0.85rem; color: var(--gray); display: inline-block; }
+
+  .pending { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); border-radius: 6px; padding: 2px 10px; font-size: 0.78rem; font-weight: 700; display: inline-block; }
+  .pending-box {
+    background: var(--amber-bg); border: 1px solid var(--amber-border);
+    border-radius: var(--radius); padding: 16px 20px; margin-top: 10px;
+    font-size: 0.85rem; color: #7c3d0a; display: flex; gap: 10px; align-items: flex-start;
+  }
+  .pending-box .icon { flex-shrink: 0; }
+
+  .contact-box {
+    background: var(--white); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 24px 28px; box-shadow: var(--shadow);
+  }
+  .contact-box p { margin-bottom: 6px; font-size: 0.9rem; }
+
+  footer { background: #211e1a; color: #cdd6bd; padding: 36px 0; font-size: 13px; }
+  footer .wrap { max-width: 820px; margin: 0 auto; padding: 0 24px; }
+  .foot-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 24px; }
+  .foot-brand p { margin-top: 10px; font-size: 12.5px; color: #a39c8c; max-width: 280px; }
+  .foot-cols { display: flex; gap: 56px; flex-wrap: wrap; }
+  .foot-col h4 { font-size: 12px; font-weight: 700; color: #fff; margin-bottom: 12px; letter-spacing: 0.04em; }
+  .foot-col a { display: block; font-size: 12.5px; color: #cdd6bd; padding: 4px 0; text-decoration: none; }
+  .foot-col a:hover { color: #fff; }
+  .foot-bottom { margin-top: 28px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.12); font-size: 11.5px; color: #a39c8c; }
+
+  @media (max-width: 600px) {
+    nav { padding: 12px 20px; }
+    .nav-back { display: none; }
+    .hero { padding: 40px 20px; }
+    main { padding: 40px 16px 60px; }
+    .toc ol { columns: 1; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="lp.html" class="nav-logo">
+    <img src="assets/sotto-logo.png" alt="そっと ひとり暮らし見守りサービス">
+  </a>
+  <a href="lp.html" class="nav-back">← サービス紹介に戻る</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-badge">プライバシーポリシー</div>
+  <h1>個人情報の取り扱いについて</h1>
+  <p>制定日：<span class="fill">確定次第記載</span>　最終更新：<span class="fill">確定次第記載</span></p>
+</div>
+
+<main>
+
+  <div class="toc">
+    <h2>目次</h2>
+    <ol>
+      <li><a href="#s1">事業者情報</a></li>
+      <li><a href="#s2">取得する個人情報</a></li>
+      <li><a href="#s3">利用目的</a></li>
+      <li><a href="#s4">第三者提供</a></li>
+      <li><a href="#s5">業務委託</a></li>
+      <li><a href="#s6">センサーデータの取り扱い</a></li>
+      <li><a href="#s7">決済情報の取り扱い</a></li>
+      <li><a href="#s8">Cookie・アクセスログ</a></li>
+      <li><a href="#s9">安全管理措置</a></li>
+      <li><a href="#s10">開示・訂正・削除</a></li>
+      <li><a href="#s11">改定について</a></li>
+      <li><a href="#s12">お問い合わせ</a></li>
+    </ol>
+  </div>
+
+  <p class="intro">
+    LAGUNOVA（以下「当事業者」）は、一人暮らし見守りサービス「そっと」（英語表記：SOTTO、以下「本サービス」）の提供にあたり、お客様の個人情報を適切に取り扱うため、以下のとおりプライバシーポリシーを定めます。
+  </p>
+
+  <section class="block" id="s1">
+    <h2>1. 事業者情報</h2>
+    <table>
+      <tr><th>屋号</th><td>LAGUNOVA</td></tr>
+      <tr><th>事業者氏名</th><td>森野弘樹</td></tr>
+      <tr><th>所在地</th><td>〒760-0054　香川県高松市常磐町1-6-2 2F</td></tr>
+      <tr><th>メールアドレス</th><td>hiroki.morino@lagunova.net</td></tr>
+    </table>
+  </section>
+
+  <section class="block" id="s2">
+    <h2>2. 取得する個人情報</h2>
+    <p>本サービスの提供にあたり、以下の情報を取得します。</p>
+    <table>
+      <tr><th>情報の種類</th><th>取得のタイミング</th></tr>
+      <tr><td>氏名（契約者・見守られる方）</td><td>お申し込み時</td></tr>
+      <tr><td>住所</td><td>お申し込み・機器発送時</td></tr>
+      <tr><td>メールアドレス・電話番号</td><td>お申し込み時</td></tr>
+      <tr><td>LINEアカウント情報（通知先）</td><td>サービス設定時</td></tr>
+      <tr><td>センサー検知データ（動き・開閉・温湿度）</td><td>サービス利用中（継続的）</td></tr>
+      <tr><td>クレジットカード情報</td><td>決済時（Stripeが処理・当事業者は保持しません）</td></tr>
+      <tr><td>IPアドレス・アクセスログ</td><td>Webサイト閲覧時</td></tr>
+    </table>
+  </section>
+
+  <section class="block" id="s3">
+    <h2>3. 利用目的</h2>
+    <ul>
+      <li>本サービスの提供・運営（見守り機能・LINEアラート通知の実施）</li>
+      <li>機器の発送・初期設定・設置サポート</li>
+      <li>月額料金の請求・決済処理</li>
+      <li>お問い合わせへの対応</li>
+      <li>障害・メンテナンス等の重要なお知らせの配信</li>
+      <li>サービス品質向上のための統計的な分析（個人を特定しない形で実施）</li>
+    </ul>
+    <p>上記以外の目的で利用する場合は、事前にお客様の同意を取得します。</p>
+  </section>
+
+  <section class="block" id="s4">
+    <h2>4. 第三者提供</h2>
+    <p>当事業者は、以下の場合を除き、お客様の個人情報を第三者に提供しません。</p>
+    <ul>
+      <li>お客様本人の同意がある場合</li>
+      <li>法令に基づき開示が求められる場合</li>
+      <li>人の生命・身体または財産の保護のために必要であり、お客様の同意を得ることが困難な場合</li>
+    </ul>
+    <p>現時点において、マーケティング目的での第三者提供および個人情報の販売は一切行いません。将来的に提携等で第三者提供が生じる場合は、提供先・目的・項目を明示のうえ本ポリシーを改定します。</p>
+  </section>
+
+  <section class="block" id="s5">
+    <h2>5. 業務委託</h2>
+    <p>利用目的の達成に必要な範囲で、以下の委託先に業務を委託しています。委託先には個人情報の適切な取り扱いを契約により義務付け、監督を行います。</p>
+    <table>
+      <tr><th>委託先</th><th>委託内容</th></tr>
+      <tr><td>Stripe, Inc.</td><td>クレジットカード決済処理</td></tr>
+      <tr><td>LINE株式会社</td><td>アラート・通知メッセージの配信</td></tr>
+      <tr><td>Railway（インフラ事業者）</td><td>サーバー・データベースの運用</td></tr>
+    </table>
+  </section>
+
+  <section class="block" id="s6">
+    <h2>6. センサーデータの取り扱い</h2>
+    <h3>取得するデータ</h3>
+    <p>SwitchBot社製センサー（人感センサー・ドア開閉センサー・温湿度計・Hub Mini）を通じて、以下のデータを取得します。カメラ・マイクは一切使用しません。</p>
+    <ul>
+      <li>人感センサーの検知・非検知の履歴</li>
+      <li>ドアの開閉履歴</li>
+      <li>室内の温度・湿度</li>
+    </ul>
+    <h3>データの利用方法</h3>
+    <ul>
+      <li>在宅・外出の自動判定</li>
+      <li>異常（長時間無反応・高温等）の検知とLINEアラート送信</li>
+      <li>家族向けダッシュボードへのリアルタイム表示</li>
+    </ul>
+    <h3>データの保管期間</h3>
+    <p>本サービスは、直近<strong>90日分</strong>のセンサーデータのみを家族向けダッシュボードに表示する仕様とし、それ以前のデータは自動的に削除されます。また、解約後は<strong>90日</strong>を経過した時点で、保有するすべてのセンサーデータを削除します。</p>
+    <h3>プライバシーへの配慮</h3>
+    <p>取得するのは「動きの有無」「ドアの開閉」「温湿度」のみであり、映像・音声による監視は一切行いません。</p>
+  </section>
+
+  <section class="block" id="s7">
+    <h2>7. 決済情報の取り扱い</h2>
+    <p>クレジットカード情報は決済代行サービス「Stripe」を通じて処理されます。当事業者のサーバーにはカード番号・セキュリティコード等の情報は一切保存されません。</p>
+  </section>
+
+  <section class="block" id="s8">
+    <h2>8. Cookie・アクセスログ</h2>
+    <ul>
+      <li>取得する情報：IPアドレス、ブラウザの種類、閲覧ページ、閲覧日時など</li>
+      <li>利用目的：サービス改善・不正アクセス検知</li>
+      <li>ブラウザの設定からCookieを無効にすることができますが、一部機能が利用できなくなる場合があります</li>
+    </ul>
+  </section>
+
+  <section class="block" id="s9">
+    <h2>9. 安全管理措置</h2>
+    <ul>
+      <li>通信の暗号化（SSL/TLS）</li>
+      <li>データベースへのアクセス制限</li>
+      <li>不要になった個人情報・センサーデータの速やかな削除</li>
+    </ul>
+  </section>
+
+  <section class="block" id="s10">
+    <h2>10. 開示・訂正・削除</h2>
+    <p>お客様は、当事業者が保有する自己の個人情報について、開示・訂正・削除・利用停止を請求することができます。下記お問い合わせ先までご連絡ください。本人確認のうえ、合理的な期間内に対応します。</p>
+  </section>
+
+  <section class="block" id="s11">
+    <h2>11. 改定について</h2>
+    <p>法令の改正やサービス内容の変更に応じて、本ポリシーを改定することがあります。重要な変更がある場合はWebサイト上でお知らせします。</p>
+    <div class="pending-box">
+      <span class="icon">🕒</span>
+      <div><span class="pending">確認中</span> 免責範囲・保証条件等は、今後のモニターテストの実施状況に応じて追加・見直しを行う可能性があります。変更時は本ページで随時更新します。</div>
+    </div>
+  </section>
+
+  <section class="block" id="s12">
+    <h2>12. お問い合わせ</h2>
+    <div class="contact-box">
+      <p><strong>個人情報の取り扱いに関するお問い合わせ先</strong></p>
+      <p>屋号：LAGUNOVA</p>
+      <p>メールアドレス：hiroki.morino@lagunova.net</p>
+      <p>電話番号：お客様からご請求があった場合に遅滞なく開示いたします。</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div class="foot-brand">
+      <img src="assets/lagunova-logo.png" alt="LAGUNOVA" style="height:20px;">
+      <p>ひとり暮らし見守りサービス「そっと」を運営しています。</p>
+    </div>
+    <div class="foot-cols">
+      <div class="foot-col">
+        <h4>サービス</h4>
+        <a href="lp.html#why">そっとについて</a>
+        <a href="lp.html#pricing">料金プラン</a>
+      </div>
+      <div class="foot-col">
+        <h4>規約・表記</h4>
+        <a href="terms.html">利用規約</a>
+        <a href="privacy.html">プライバシーポリシー</a>
+        <a href="tokusho.html">特定商取引法に基づく表記</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">© 2026 LAGUNOVA</div>
+</footer>
+
+</body>
+</html>
