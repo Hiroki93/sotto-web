@@ -452,16 +452,6 @@
         </div>
         <div id="extra-motion-locations"></div>
 
-        <div class="form-group">
-          <label for="extra-door-count">ドア開閉センサーを追加する<span class="optional">任意</span></label>
-          <select id="extra-door-count" onchange="updateSummary()">
-            <option value="0">追加しない</option>
-            <option value="1">1個追加</option>
-            <option value="2">2個追加</option>
-          </select>
-          <span class="form-hint">1個につき本体代3,480円（税込）＋月額+300円（税込）。設置場所はいずれも玄関を想定しています。</span>
-        </div>
-
         <div class="same-address-check">
           <input type="checkbox" id="extra-humidity" onchange="updateSummary()">
           <label for="extra-humidity" style="font-weight:500;">温湿度計を追加する</label>
@@ -486,7 +476,7 @@
           <span class="value">16,420円（税込）</span>
         </div>
         <div class="summary-row">
-          <span class="label">追加センサー本体代（人感・開閉 3,480円×個数、買い取り）</span>
+          <span class="label">追加センサー本体代（人感センサー 3,480円×個数、買い取り）</span>
           <span class="value" id="sum-extra-hw">0円（税込）</span>
         </div>
         <div class="summary-row">
@@ -709,13 +699,12 @@
 
   function updateSummary() {
     const extraMotion = parseInt(document.getElementById('extra-motion-count').value, 10) || 0;
-    const extraDoor = parseInt(document.getElementById('extra-door-count').value, 10) || 0;
     const hasHumidity = document.getElementById('extra-humidity').checked;
     const hasExtraHub = document.getElementById('extra-hub').checked;
 
     const baseInitial = 16420; // 基本セット機器代12,440（Hub5,480+人感3,480+開閉3,480）+登録手数料2,980+送料1,000
-    const extraSensorCount = extraMotion + extraDoor;
-    const extraHardware = extraSensorCount * 3480; // 追加の人感・開閉センサー本体代（買い取り）。今回のお申し込み分には追加登録料はかからない
+    const extraSensorCount = extraMotion;
+    const extraHardware = extraSensorCount * 3480; // 追加の人感センサー本体代（買い取り）。今回のお申し込み分には追加登録料はかからない
     const extraHumidityCost = hasHumidity ? 1980 : 0; // 温湿度計本体代（買い取り）
     const extraHub = hasExtraHub ? 5480 : 0; // Hub Mini 2台目（定価そのまま初期費用に加算、月額への影響なし）
     const monthly = 1480 + (extraSensorCount + (hasHumidity ? 1 : 0)) * 300;
@@ -736,11 +725,6 @@
     if (!isNaN(sensors) && sensors >= 0 && sensors <= 3) {
       document.getElementById('extra-motion-count').value = String(sensors);
       renderExtraMotionLocations();
-    }
-
-    const door = parseInt(params.get('door'), 10);
-    if (!isNaN(door) && door >= 0 && door <= 2) {
-      document.getElementById('extra-door-count').value = String(door);
     }
 
     const humidity = params.get('humidity');
@@ -835,7 +819,6 @@
         { length: parseInt(document.getElementById('extra-motion-count').value, 10) || 0 },
         (_, i) => getLocationValue(document.getElementById(`extra-motion-location-${i}`))
       ),
-      extra_door_count: document.getElementById('extra-door-count').value,
       extra_humidity: document.getElementById('extra-humidity').checked,
       extra_hub: document.getElementById('extra-hub').checked,
       important: document.getElementById('important').checked,
