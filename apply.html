@@ -420,9 +420,23 @@
           <div class="form-hint">Hub Mini × 1、人感センサー × 1、ドア開閉センサー × 1（玄関に設置・全プラン共通・変更不可）</div>
         </div>
 
+        <hr class="divider" style="border:none; border-top:1px solid var(--border); margin:22px 0;">
+        <div class="form-hint" style="margin-bottom:10px; font-weight:700; color:var(--text);">オプション（任意）</div>
+
         <div class="form-group">
-          <label for="base-motion-location">人感センサーの設置場所<span class="required">必須</span></label>
-          <select id="base-motion-location" required onchange="toggleOtherLocation(this)">
+          <label for="extra-motion-count">人感センサーを追加する<span class="optional">任意</span></label>
+          <select id="extra-motion-count" onchange="renderExtraMotionLocations(); updateSummary();">
+            <option value="0">追加しない</option>
+            <option value="1">1個追加</option>
+            <option value="2">2個追加</option>
+            <option value="3">3個追加</option>
+          </select>
+          <span class="form-hint">1個につき本体代3,480円（税込）＋月額+300円（税込）。今回のお申し込みに含める分は追加登録料はかかりません。追加する場合のみ、基本セット分も含めて設置場所をお伺いします。</span>
+        </div>
+
+        <div class="form-group" id="base-motion-location-wrap" style="display:none;">
+          <label for="base-motion-location">人感センサー（基本セット分）の設置場所<span class="required">必須</span></label>
+          <select id="base-motion-location" onchange="toggleOtherLocation(this)">
             <option value="" disabled selected>選択してください</option>
             <option value="リビング">リビング</option>
             <option value="寝室">寝室</option>
@@ -435,20 +449,6 @@
           </select>
           <input type="text" id="base-motion-location-other" class="location-other-input" placeholder="設置場所を入力してください" style="display:none;">
           <span class="form-hint">見守り対象者の在宅・外出や体調変化を検知しやすい場所（リビング・寝室など）がおすすめです。</span>
-        </div>
-
-        <hr class="divider" style="border:none; border-top:1px solid var(--border); margin:22px 0;">
-        <div class="form-hint" style="margin-bottom:10px; font-weight:700; color:var(--text);">オプション（任意）</div>
-
-        <div class="form-group">
-          <label for="extra-motion-count">人感センサーを追加する<span class="optional">任意</span></label>
-          <select id="extra-motion-count" onchange="renderExtraMotionLocations(); updateSummary();">
-            <option value="0">追加しない</option>
-            <option value="1">1個追加</option>
-            <option value="2">2個追加</option>
-            <option value="3">3個追加</option>
-          </select>
-          <span class="form-hint">1個につき本体代3,480円（税込）＋月額+300円（税込）。今回のお申し込みに含める分は追加登録料はかかりません。</span>
         </div>
         <div id="extra-motion-locations"></div>
 
@@ -661,6 +661,19 @@
   function renderExtraMotionLocations() {
     const n = parseInt(document.getElementById('extra-motion-count').value, 10) || 0;
     const container = document.getElementById('extra-motion-locations');
+
+    // 追加センサーが1個もない場合、設置場所の選択自体が不要（基本セット分も含めて非表示・未必須にする）
+    const baseWrap = document.getElementById('base-motion-location-wrap');
+    const baseSelect = document.getElementById('base-motion-location');
+    if (n > 0) {
+      baseWrap.style.display = '';
+      baseSelect.required = true;
+    } else {
+      baseWrap.style.display = 'none';
+      baseSelect.required = false;
+      baseSelect.value = '';
+      toggleOtherLocation(baseSelect);
+    }
 
     // 個数変更時、既存の選択値はできる範囲で保持する
     const prevSelects = Array.from(container.querySelectorAll('select'));
