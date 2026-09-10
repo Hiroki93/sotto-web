@@ -359,54 +359,15 @@
         </div>
       </div>
 
-      <!-- STEP 3: 見守り対象者ご本人の同意記録 -->
-      <div class="step-label"><div class="step-num">3</div><h2>見守り対象者ご本人の同意記録</h2></div>
+      <!-- STEP 3: 見守り対象者ご本人の同意 -->
+      <div class="step-label"><div class="step-num">3</div><h2>見守り対象者ご本人の同意</h2></div>
       <div class="form-card">
-        <div class="form-hint" style="margin-bottom:14px;">センサー設置・データ取得について、見守り対象者ご本人へ説明し同意を得た内容をご記入ください。ご本人へ説明を行ったうえで、契約者様よりご申告いただく形式です。</div>
-
-        <div class="form-group">
-          <label for="consent-date">ご本人が同意された日<span class="required">必須</span></label>
-          <input type="date" id="consent-date" name="consent_date" required>
-        </div>
-
-        <div class="form-group">
-          <label>同意を取得した方法<span class="required">必須</span></label>
-          <div class="method-grid">
-            <div class="method-item">
-              <input type="radio" name="consent_method" id="method-visit" value="訪問して口頭で説明" required>
-              <label for="method-visit">🏠 訪問して口頭で説明</label>
-            </div>
-            <div class="method-item">
-              <input type="radio" name="consent_method" id="method-phone" value="電話で説明">
-              <label for="method-phone">📞 電話で説明</label>
-            </div>
-            <div class="method-item">
-              <input type="radio" name="consent_method" id="method-video" value="ビデオ通話で説明">
-              <label for="method-video">💻 ビデオ通話で説明</label>
-            </div>
-            <div class="method-item">
-              <input type="radio" name="consent_method" id="method-other" value="その他">
-              <label for="method-other">✉️ その他</label>
-            </div>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label for="consent-explanation">説明した内容<span class="required">必須</span></label>
-          <textarea id="consent-explanation" name="consent_explanation" placeholder="例：センサーを玄関とリビングに設置すること、動き・ドアの開閉・室温のみを取得しカメラやマイクは使わないこと、家族が見守り目的で確認することを説明した。" required></textarea>
-          <span class="form-hint">設置場所・取得するデータの種類・利用目的について、実際に説明した内容を具体的にご記入ください。</span>
-        </div>
-
-        <div class="form-group">
-          <label for="consent-reaction">ご本人の様子・反応<span class="required">必須</span></label>
-          <textarea id="consent-reaction" name="consent_reaction" placeholder="例：説明にうなずき、「見てもらえるなら安心」と話していた。特に拒否や不安な様子はなかった。" required></textarea>
-          <span class="form-hint">同意・拒否の別だけでなく、実際の様子を事実ベースでご記入ください。</span>
-        </div>
+        <div class="form-hint" style="margin-bottom:14px;">センサー設置・データ取得について、見守り対象者ご本人へ説明し同意を得たうえでお申し込みください。ご本人が署名した同意書は、機器に同梱してお送りしますので、設置後に家族向けWeb（利用画面）からご提出いただきます。ご本人の同意書のご提出が確認できるまで、見守り機能は開始されません。</div>
 
         <div class="terms-check" style="margin-top:0;">
           <input type="checkbox" id="consent-declare" name="consent_declare" required>
           <div class="terms-check-text">
-            上記の説明を見守り対象者ご本人に行い、ご本人からセンサー設置・データ取得についての同意を得たことを申告します。内容に虚偽がないことを確認しました。
+            私（契約者）は、見守り対象者ご本人に対し、本サービスのためのセンサー設置およびセンサーデータ（動き・ドアの開閉・室温のみ。カメラ・マイクは使用しません）の取得・家族への共有について説明し、ご本人の同意を得ていること、および、見守りの開始までにご本人が署名した同意書を提出することを表明し、保証します。この表明・保証の内容に虚偽があった場合、それにより当事業者に生じた損害について、私が責任を負うものとします。
           </div>
         </div>
       </div>
@@ -808,10 +769,6 @@
       subject_relation: document.getElementById('subject-relation').value.trim(),
       install_postal_code: document.getElementById('install-postal-code').value.trim(),
       install_address: document.getElementById('install-address').value.trim(),
-      consent_date: document.getElementById('consent-date').value,
-      consent_method: (form.querySelector('input[name="consent_method"]:checked') || {}).value || '',
-      consent_explanation: document.getElementById('consent-explanation').value.trim(),
-      consent_reaction: document.getElementById('consent-reaction').value.trim(),
       consent_declare: document.getElementById('consent-declare').checked,
       base_motion_location: getLocationValue(document.getElementById('base-motion-location')),
       extra_motion_count: document.getElementById('extra-motion-count').value,
