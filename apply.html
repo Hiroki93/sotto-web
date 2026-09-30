@@ -720,46 +720,57 @@
     document.getElementById('sum-today').textContent = today.toLocaleString() + '円';
   }
 
-  function applyPrefillFromURL() {
-    const params = new URLSearchParams(window.location.search);
+  const CONSULTATION_API_URL = 'https://sotto-apply-backend-production.up.railway.app/api/consultation-plan';
 
-    const sensors = parseInt(params.get('sensors'), 10);
-    if (!isNaN(sensors) && sensors >= 0 && sensors <= 3) {
-      document.getElementById('extra-motion-count').value = String(sensors);
+  function applyOptionFlags(opts) {
+    if (opts.sensors !== undefined && opts.sensors >= 0 && opts.sensors <= 3) {
+      document.getElementById('extra-motion-count').value = String(opts.sensors);
       renderExtraMotionLocations();
     }
+    if (opts.humidity) document.getElementById('extra-humidity').checked = true;
+    if (opts.hub2) document.getElementById('extra-hub').checked = true;
+    if (opts.door) document.getElementById('extra-door').checked = true;
+    if (opts.emergency) document.getElementById('extra-emergency-button').checked = true;
+    if (opts.wifi) document.getElementById('extra-wifi').checked = true;
+    updateSummary();
+  }
 
-    const humidity = params.get('humidity');
-    if (humidity === '1' || humidity === 'yes' || humidity === 'true') {
-      document.getElementById('extra-humidity').checked = true;
-    }
-
-    const hub2 = params.get('hub2');
-    if (hub2 === '1' || hub2 === 'yes' || hub2 === 'true') {
-      document.getElementById('extra-hub').checked = true;
-    }
-
-    const door = params.get('door');
-    if (door === '1' || door === 'yes' || door === 'true') {
-      document.getElementById('extra-door').checked = true;
-    }
-
-    const emergency = params.get('emergency');
-    if (emergency === '1' || emergency === 'yes' || emergency === 'true') {
-      document.getElementById('extra-emergency-button').checked = true;
-    }
-
-    const wifi = params.get('wifi');
-    if (wifi === '1' || wifi === 'yes' || wifi === 'true') {
-      document.getElementById('extra-wifi').checked = true;
-    }
-
+  // "?ref=S-0007" だけを受け取り、中身（センサー構成等）はバックエンド（相談管理シート）から取得する。
+  // 2026-09-30〜：以前はURLに?sensors=&hub2=...と全項目を書き出す方式だったが、オプションが増える
+  // たびにこことURL生成側の両方を直す必要があり煩雑だったため、refだけ渡す方式に一本化した。
+  // 万一APIが失敗した場合に備え、URLに直接パラメータが付いていればそちらもフォールバックとして使う
+  async function applyPrefillFromURL() {
+    const params = new URLSearchParams(window.location.search);
     const ref = params.get('ref');
+
     if (ref) {
       document.getElementById('consultation-ref').value = ref;
       document.getElementById('consult-ref-value').textContent = ref;
       document.getElementById('consult-ref-banner').style.display = 'block';
+
+      try {
+        const res = await fetch(`${CONSULTATION_API_URL}?ref=${encodeURIComponent(ref)}`);
+        const data = await res.json();
+        if (res.ok && data.ok) {
+          applyOptionFlags(data);
+          return;
+        }
+      } catch (err) {
+        // 通信エラー等の場合は、以下のURL直接パラメータへのフォールバックに進む
+      }
     }
+
+    // フォールバック（refが無い、またはAPI取得に失敗した場合）：URLの直接パラメータを読む
+    const sensors = parseInt(params.get('sensors'), 10);
+    const truthy = (v) => v === '1' || v === 'yes' || v === 'true';
+    applyOptionFlags({
+      sensors: !isNaN(sensors) ? sensors : undefined,
+      humidity: truthy(params.get('humidity')),
+      hub2: truthy(params.get('hub2')),
+      door: truthy(params.get('door')),
+      emergency: truthy(params.get('emergency')),
+      wifi: truthy(params.get('wifi')),
+    });
   }
 
   function handlePaymentReturn() {
@@ -876,7 +887,6 @@
   }
 
   applyPrefillFromURL();
-  updateSummary();
   handlePaymentReturn();
 </script>
 
