@@ -739,6 +739,21 @@
       document.getElementById('extra-hub').checked = true;
     }
 
+    const door = params.get('door');
+    if (door === '1' || door === 'yes' || door === 'true') {
+      document.getElementById('extra-door').checked = true;
+    }
+
+    const emergency = params.get('emergency');
+    if (emergency === '1' || emergency === 'yes' || emergency === 'true') {
+      document.getElementById('extra-emergency-button').checked = true;
+    }
+
+    const wifi = params.get('wifi');
+    if (wifi === '1' || wifi === 'yes' || wifi === 'true') {
+      document.getElementById('extra-wifi').checked = true;
+    }
+
     const ref = params.get('ref');
     if (ref) {
       document.getElementById('consultation-ref').value = ref;
