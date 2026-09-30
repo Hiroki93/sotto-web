@@ -424,6 +424,24 @@
           <label for="extra-hub" style="font-weight:500;">Hub Miniをもう1台追加する</label>
         </div>
         <span class="form-hint">2階建てで寝室が2階にある場合など、設置環境によりHub Miniが2台必要と判断された場合に選択します。Hub Mini本体代5,480円（税込）を初期費用に加算します（月額費用への影響はありません）。</span>
+
+        <div class="same-address-check" style="margin-top:14px;">
+          <input type="checkbox" id="extra-door" name="extra_door" onchange="updateSummary()">
+          <label for="extra-door" style="font-weight:500;">開閉センサーをもう1台追加する</label>
+        </div>
+        <span class="form-hint">玄関以外に勝手口など、もう一箇所の出入り口も見守りたい場合に選択します。本体代3,480円（税込）＋月額+300円（税込）。</span>
+
+        <div class="same-address-check" style="margin-top:14px;">
+          <input type="checkbox" id="extra-emergency-button" name="extra_emergency_button" onchange="updateSummary()">
+          <label for="extra-emergency-button" style="font-weight:500;">緊急通知ボタンを追加する</label>
+        </div>
+        <span class="form-hint">押すとご家族に緊急の通知が届くボタンです。初期費用2,000円（税込）＋月額+1,000円（税込）。</span>
+
+        <div class="same-address-check" style="margin-top:14px;">
+          <input type="checkbox" id="extra-wifi" name="extra_wifi" onchange="updateSummary()">
+          <label for="extra-wifi" style="font-weight:500;">Wi-Fiプランを追加する</label>
+        </div>
+        <span class="form-hint">ご自宅にWi-Fi環境がない場合など、Wi-Fiルーターをお貸しするプランです。初期費用2,000円（税込）＋月額+1,000円（税込）。</span>
       </div>
 
       <!-- STEP 5: 最終確認 -->
@@ -449,7 +467,19 @@
           <span class="value" id="sum-extra-hub">0円（税込）</span>
         </div>
         <div class="summary-row">
-          <span class="label">月額費用（基本1,480円＋追加センサー300円×個数）</span>
+          <span class="label">開閉センサー追加（3,480円、買い取り）</span>
+          <span class="value" id="sum-extra-door">0円（税込）</span>
+        </div>
+        <div class="summary-row">
+          <span class="label">緊急通知ボタン（初期費用2,000円）</span>
+          <span class="value" id="sum-extra-emergency">0円（税込）</span>
+        </div>
+        <div class="summary-row">
+          <span class="label">Wi-Fiプラン（初期費用2,000円）</span>
+          <span class="value" id="sum-extra-wifi">0円（税込）</span>
+        </div>
+        <div class="summary-row">
+          <span class="label">月額費用（基本1,480円＋追加センサー300円×個数＋各種オプション）</span>
           <span class="value" id="sum-monthly">1,480円（税込）/ 月</span>
         </div>
         <div class="summary-row">
@@ -662,19 +692,30 @@
     const extraMotion = parseInt(document.getElementById('extra-motion-count').value, 10) || 0;
     const hasHumidity = document.getElementById('extra-humidity').checked;
     const hasExtraHub = document.getElementById('extra-hub').checked;
+    const hasExtraDoor = document.getElementById('extra-door').checked;
+    const hasEmergencyButton = document.getElementById('extra-emergency-button').checked;
+    const hasWifi = document.getElementById('extra-wifi').checked;
 
     const baseInitial = 16420; // 基本セット機器代12,440（Hub5,480+人感3,480+開閉3,480）+登録手数料2,980+送料1,000
-    const extraSensorCount = extraMotion;
-    const extraHardware = extraSensorCount * 3480; // 追加の人感センサー本体代（買い取り）。今回のお申し込み分には追加登録料はかからない
+    const extraSensorCount = extraMotion + (hasExtraDoor ? 1 : 0);
+    const extraHardware = extraSensorCount * 3480; // 追加の人感・開閉センサー本体代（買い取り）。今回のお申し込み分には追加登録料はかからない
     const extraHumidityCost = hasHumidity ? 1980 : 0; // 温湿度計本体代（買い取り）
     const extraHub = hasExtraHub ? 5480 : 0; // Hub Mini 2台目（定価そのまま初期費用に加算、月額への影響なし）
-    const monthly = 1480 + (extraSensorCount + (hasHumidity ? 1 : 0)) * 300;
+    const extraEmergencyInitial = hasEmergencyButton ? 2000 : 0;
+    const extraWifiInitial = hasWifi ? 2000 : 0;
+    const monthly = 1480
+      + (extraSensorCount + (hasHumidity ? 1 : 0)) * 300
+      + (hasEmergencyButton ? 1000 : 0)
+      + (hasWifi ? 1000 : 0);
     // 月額費用は利用開始日（お申し込み日）起算・初月無料のため、本日の支払いには含めない
-    const today = baseInitial + extraHardware + extraHumidityCost + extraHub;
+    const today = baseInitial + extraHardware + extraHumidityCost + extraHub + extraEmergencyInitial + extraWifiInitial;
 
-    document.getElementById('sum-extra-hw').textContent = extraHardware.toLocaleString() + '円（税込）';
+    document.getElementById('sum-extra-hw').textContent = (extraMotion * 3480).toLocaleString() + '円（税込）';
     document.getElementById('sum-extra-humidity').textContent = extraHumidityCost.toLocaleString() + '円（税込）';
     document.getElementById('sum-extra-hub').textContent = extraHub.toLocaleString() + '円（税込）';
+    document.getElementById('sum-extra-door').textContent = (hasExtraDoor ? 3480 : 0).toLocaleString() + '円（税込）';
+    document.getElementById('sum-extra-emergency').textContent = extraEmergencyInitial.toLocaleString() + '円（税込）';
+    document.getElementById('sum-extra-wifi').textContent = extraWifiInitial.toLocaleString() + '円（税込）';
     document.getElementById('sum-monthly').textContent = monthly.toLocaleString() + '円（税込）/ 月';
     document.getElementById('sum-today').textContent = today.toLocaleString() + '円';
   }
@@ -778,6 +819,9 @@
       ),
       extra_humidity: document.getElementById('extra-humidity').checked,
       extra_hub: document.getElementById('extra-hub').checked,
+      extra_door: document.getElementById('extra-door').checked,
+      extra_emergency_button: document.getElementById('extra-emergency-button').checked,
+      extra_wifi: document.getElementById('extra-wifi').checked,
       important: document.getElementById('important').checked,
       terms: document.getElementById('terms').checked,
       consultation_ref: document.getElementById('consultation-ref').value,
