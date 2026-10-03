@@ -491,7 +491,7 @@
           <span class="label">本日のお支払い（初期費用）</span>
           <span class="value" id="sum-today">16,420円</span>
         </div>
-        <div class="form-hint" style="margin-top:6px;">月額費用は、お申し込み日を「利用開始日」として、<strong>最初の1か月分は無料</strong>、2か月目以降に発生します（発送・設置に要する期間を考慮した措置です）。</div>
+        <div class="form-hint" style="margin-top:6px;">初回の月額費用は、お申し込み日（利用開始日）の<strong>30日後</strong>に請求されます。本日のお支払いは初期費用のみです。</div>
 
         <div class="disclosure-block">
           <div class="disclosure-item">
@@ -500,7 +500,7 @@
           </div>
           <div class="disclosure-item">
             <h4>② 支払時期・支払方法</h4>
-            <p>クレジットカードのみ（Stripe経由）。初期費用はお申し込み時に即時決済します。月額費用は、お申し込み日を「利用開始日」として、最初の30日間は無料、30日経過後に初回請求が発生します。2回目以降は、その初回請求日を基準に毎月自動で請求されます。</p>
+            <p>クレジットカードのみ（Stripe経由）。初期費用はお申し込み時に即時決済します。初回の月額費用は、お申し込み日（利用開始日）の30日後に請求されます。2回目以降は、その初回請求日を基準に毎月自動で請求されます。</p>
           </div>
           <div class="disclosure-item">
             <h4>③ 引渡・提供時期</h4>
@@ -707,7 +707,7 @@
       + (extraSensorCount + (hasHumidity ? 1 : 0)) * 300
       + (hasEmergencyButton ? 1000 : 0)
       + (hasWifi ? 1000 : 0);
-    // 月額費用は利用開始日（お申し込み日）起算・初月無料のため、本日の支払いには含めない
+    // 初回の月額費用は申込日の30日後に請求されるため、本日の支払いには含めない
     const today = baseInitial + extraHardware + extraHumidityCost + extraHub + extraEmergencyInitial + extraWifiInitial;
 
     document.getElementById('sum-extra-hw').textContent = (extraMotion * 3480).toLocaleString() + '円（税込）';
