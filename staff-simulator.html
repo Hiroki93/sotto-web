@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>料金シミュレーター（スタッフ用）｜そっと</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --primary:      #ff751f;
+    --primary-pale: #ffe9d6;
+    --primary-mid:  #d9e2c8;
+    --text:         #211e1a;
+    --muted:        #6b6357;
+    --bg:           #fdfbf6;
+    --white:        #ffffff;
+    --border:       #eae4d6;
+    --radius:       20px;
+    --radius-lg:    32px;
+    --shadow:       0 4px 24px rgba(51,47,41,0.08);
+    --font-display: 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+  }
+
+  body {
+    font-family: 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.7;
+  }
+  h1, h2, h3 { font-family: var(--font-display); }
+
+  nav {
+    background: rgba(250,250,248,0.95);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 40px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo img { height: 28px; display: block; }
+  .staff-badge {
+    background: var(--text); color: #fff; font-size: 0.75rem; font-weight: 700;
+    padding: 4px 12px; border-radius: 40px;
+  }
+
+  .hero {
+    background: linear-gradient(145deg, var(--primary-pale) 0%, #f0f9f4 100%);
+    padding: 40px 24px 32px; text-align: center; border-bottom: 1px solid var(--border);
+  }
+  .hero h1 { font-size: clamp(1.4rem, 4vw, 1.9rem); font-weight: 900; margin-bottom: 8px; }
+  .hero p { color: var(--muted); font-size: 0.88rem; max-width: 560px; margin: 0 auto; }
+
+  main { max-width: 640px; margin: 0 auto; padding: 40px 20px 80px; }
+
+  .card {
+    background: var(--white); border-radius: var(--radius-lg); padding: 28px 28px;
+    box-shadow: var(--shadow); margin-bottom: 28px;
+  }
+  .card h2 { font-size: 1.05rem; font-weight: 800; margin-bottom: 18px; }
+
+  .group { margin-bottom: 20px; }
+  .group:last-child { margin-bottom: 0; }
+  .group > label { display: block; font-size: 0.88rem; font-weight: 700; margin-bottom: 6px; }
+  select {
+    width: 100%; padding: 12px 14px; border: 1.5px solid var(--border);
+    border-radius: 8px; font-size: 0.95rem; font-family: inherit;
+    color: var(--text); background: var(--bg);
+  }
+  .check { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; font-weight: 500; }
+  .check input { width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer; }
+  .hint { font-size: 0.78rem; color: var(--muted); margin: 4px 0 0 28px; }
+  .group > .hint { margin-left: 0; }
+
+  .summary-card {
+    background: var(--white); border-radius: var(--radius-lg); padding: 28px;
+    box-shadow: var(--shadow); border: 2px solid var(--primary); margin-bottom: 28px;
+  }
+  .summary-title { font-size: 1.05rem; font-weight: 800; color: var(--primary); margin-bottom: 14px; }
+  .row {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 9px 0; border-bottom: 1px dashed var(--border); font-size: 0.9rem; gap: 12px;
+  }
+  .row .label { color: var(--muted); }
+  .row .value { font-weight: 700; text-align: right; white-space: nowrap; }
+  .row.zero .label, .row.zero .value { opacity: 0.4; font-weight: 500; }
+
+  .total {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-top: 12px; padding-top: 12px; border-top: 2px solid var(--primary-mid);
+  }
+  .total .label { font-size: 0.95rem; font-weight: 800; }
+  .total .value { font-size: 1.5rem; font-weight: 900; color: var(--primary); }
+  .total + .total { margin-top: 6px; padding-top: 6px; border-top: none; }
+
+  .note { font-size: 0.8rem; color: var(--muted); margin-top: 14px; }
+
+  .sheet-box {
+    background: var(--primary-pale); border: 1px solid var(--primary-mid);
+    border-radius: var(--radius); padding: 18px 20px; font-size: 0.85rem;
+  }
+  .sheet-box h3 { font-size: 0.9rem; font-weight: 800; margin-bottom: 8px; }
+  .sheet-box table { width: 100%; border-collapse: collapse; }
+  .sheet-box th, .sheet-box td { padding: 4px 6px; text-align: center; font-size: 0.8rem; }
+  .sheet-box th { font-weight: 700; color: var(--muted); }
+  .sheet-box td { font-weight: 800; font-size: 1rem; }
+  .sheet-box p { margin-top: 8px; color: var(--muted); font-size: 0.78rem; }
+
+  @media (max-width: 600px) {
+    nav { padding: 12px 20px; }
+    main { padding: 28px 16px 60px; }
+    .card, .summary-card { padding: 22px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo"><img src="assets/sotto-logo.png" alt="そっと ひとり暮らし見守りサービス"></span>
+  <span class="staff-badge">スタッフ用</span>
+</nav>
+
+<div class="hero">
+  <h1>料金シミュレーター</h1>
+  <p>構成を選ぶと、初期費用と月額の合計が出ます。面談・お電話での見積もりにお使いください。</p>
+</div>
+
+<main>
+
+  <div class="card">
+    <h2>基本セット（全プラン共通）</h2>
+    <p style="font-size:0.88rem; color:var(--muted);">Hub Mini × 1、人感センサー × 1、ドア開閉センサー × 1（玄関に設置）</p>
+  </div>
+
+  <div class="card">
+    <h2>オプション</h2>
+
+    <div class="group">
+      <label for="motion">人感センサーを追加</label>
+      <select id="motion">
+        <option value="0">追加しない</option>
+        <option value="1">1個追加</option>
+        <option value="2">2個追加</option>
+        <option value="3">3個追加</option>
+      </select>
+    </div>
+
+    <div class="group">
+      <label class="check"><input type="checkbox" id="door"> 開閉センサーをもう1台追加</label>
+      <div class="hint">玄関以外の出入り口（勝手口など）を見守る場合</div>
+    </div>
+
+    <div class="group">
+      <label class="check"><input type="checkbox" id="humidity"> 温湿度計を追加</label>
+    </div>
+
+    <div class="group">
+      <label class="check"><input type="checkbox" id="hub"> Hub Miniをもう1台追加</label>
+      <div class="hint">2階建てで寝室が2階にある場合など</div>
+    </div>
+
+    <div class="group">
+      <label class="check"><input type="checkbox" id="emergency"> 緊急通知ボタンを追加</label>
+    </div>
+
+    <div class="group">
+      <label class="check"><input type="checkbox" id="wifi"> Wi-Fiプランを追加</label>
+      <div class="hint">本サービス専用ルーター（一般のインターネット利用不可）</div>
+    </div>
+  </div>
+
+  <div class="summary-card">
+    <div class="summary-title">お見積もり</div>
+
+    <div class="row"><span class="label">基本セット（機器代・初回登録手数料・送料）</span><span class="value" id="r-base"></span></div>
+    <div class="row" id="row-motion"><span class="label">人感センサー追加</span><span class="value" id="r-motion"></span></div>
+    <div class="row" id="row-door"><span class="label">開閉センサー追加</span><span class="value" id="r-door"></span></div>
+    <div class="row" id="row-humidity"><span class="label">温湿度計追加</span><span class="value" id="r-humidity"></span></div>
+    <div class="row" id="row-hub"><span class="label">Hub Mini追加（2台目）</span><span class="value" id="r-hub"></span></div>
+    <div class="row" id="row-emergency"><span class="label">緊急通知ボタン</span><span class="value" id="r-emergency"></span></div>
+    <div class="row" id="row-wifi"><span class="label">Wi-Fiプラン</span><span class="value" id="r-wifi"></span></div>
+
+    <div class="total"><span class="label">初期費用（お申し込み時）</span><span class="value" id="t-initial"></span></div>
+    <div class="total"><span class="label">月額費用</span><span class="value" id="t-monthly"></span></div>
+
+    <div class="note">金額はすべて税込です。初回の月額費用は、お申し込み日（利用開始日）の30日後に請求されます。ご契約後にセンサーを追加する場合は、別途、追加登録料2,980円（1回一律）がかかります。</div>
+  </div>
+
+  <div class="sheet-box">
+    <h3>相談管理シートに入力する値（J〜O列）</h3>
+    <table>
+      <tr><th>J<br>人感追加</th><th>K<br>Hub Mini</th><th>L<br>温湿度計</th><th>M<br>開閉</th><th>N<br>緊急ボタン</th><th>O<br>Wi-Fi</th></tr>
+      <tr><td id="s-j"></td><td id="s-k"></td><td id="s-l"></td><td id="s-m"></td><td id="s-n"></td><td id="s-o"></td></tr>
+    </table>
+    <p>面談で構成が決まったら、この値を相談管理シートの該当行に入力すると、お客様用の申込みリンクが自動で生成されます。</p>
+  </div>
+
+</main>
+
+<script>
+  const BASE_INITIAL = 16420;   // 基本セット機器代12,440＋初回登録手数料2,980＋送料1,000
+  const BASE_MONTHLY = 1480;
+  const SENSOR_PRICE = 3480;    // 人感・開閉センサー本体代（買い取り）
+  const HUMIDITY_PRICE = 1980;
+  const HUB_PRICE = 5480;
+  const EMERGENCY_INITIAL = 2000;
+  const WIFI_INITIAL = 2000;
+  const SENSOR_MONTHLY = 300;   // センサー・温湿度計 1個あたり
+  const EMERGENCY_MONTHLY = 1000;
+  const WIFI_MONTHLY = 1000;
+
+  const yen = (n) => n.toLocaleString() + '円';
+
+  function setRow(key, initial, monthly) {
+    const row = document.getElementById('row-' + key);
+    const parts = [];
+    if (initial > 0) parts.push('+' + yen(initial));
+    if (monthly > 0) parts.push('月額+' + yen(monthly));
+    document.getElementById('r-' + key).textContent = parts.length ? parts.join(' / ') : '—';
+    row.classList.toggle('zero', parts.length === 0);
+  }
+
+  function update() {
+    const motion = parseInt(document.getElementById('motion').value, 10) || 0;
+    const door = document.getElementById('door').checked ? 1 : 0;
+    const humidity = document.getElementById('humidity').checked ? 1 : 0;
+    const hub = document.getElementById('hub').checked ? 1 : 0;
+    const emergency = document.getElementById('emergency').checked ? 1 : 0;
+    const wifi = document.getElementById('wifi').checked ? 1 : 0;
+
+    setRow('motion', motion * SENSOR_PRICE, motion * SENSOR_MONTHLY);
+    setRow('door', door * SENSOR_PRICE, door * SENSOR_MONTHLY);
+    setRow('humidity', humidity * HUMIDITY_PRICE, humidity * SENSOR_MONTHLY);
+    setRow('hub', hub * HUB_PRICE, 0);
+    setRow('emergency', emergency * EMERGENCY_INITIAL, emergency * EMERGENCY_MONTHLY);
+    setRow('wifi', wifi * WIFI_INITIAL, wifi * WIFI_MONTHLY);
+
+    const initial = BASE_INITIAL
+      + (motion + door) * SENSOR_PRICE + humidity * HUMIDITY_PRICE + hub * HUB_PRICE
+      + emergency * EMERGENCY_INITIAL + wifi * WIFI_INITIAL;
+    const monthly = BASE_MONTHLY
+      + (motion + door + humidity) * SENSOR_MONTHLY
+      + emergency * EMERGENCY_MONTHLY + wifi * WIFI_MONTHLY;
+
+    document.getElementById('r-base').textContent = yen(BASE_INITIAL) + ' / 月額 ' + yen(BASE_MONTHLY);
+    document.getElementById('t-initial').textContent = yen(initial);
+    document.getElementById('t-monthly').textContent = yen(monthly) + ' / 月';
+
+    document.getElementById('s-j').textContent = motion;
+    document.getElementById('s-k').textContent = hub;
+    document.getElementById('s-l').textContent = humidity;
+    document.getElementById('s-m').textContent = door;
+    document.getElementById('s-n').textContent = emergency;
+    document.getElementById('s-o').textContent = wifi;
+  }
+
+  document.querySelectorAll('select, input[type="checkbox"]').forEach((el) => el.addEventListener('change', update));
+  update();
+</script>
+
+</body>
+</html>
