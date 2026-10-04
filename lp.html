@@ -123,6 +123,7 @@
   .pricing{background:var(--olive-dark);color:#fff;}
   .pricing .sec-title{color:#fff;}
   .price-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+  .options4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
   .plan{background:#fff;color:var(--ink);border-radius:var(--radius-lg);padding:26px 22px;position:relative;display:flex;flex-direction:column;}
   .plan.featured{outline:2px solid var(--orange);}
   .plan .tag{position:absolute;top:-13px;left:22px;background:var(--orange-bg);color:var(--orange-deep);font-size:11px;font-weight:800;padding:4px 14px;border-radius:var(--radius-full);}
@@ -158,14 +159,14 @@
     .hero-grid,.preview-grid,.daily-grid{grid-template-columns:1fr;}
     .cards3,.stepper{grid-template-columns:1fr;}
     .step:not(:last-child)::after{display:none;}
-    .price-cards{grid-template-columns:1fr 1fr;}
+    .price-cards,.options4{grid-template-columns:1fr 1fr;}
   }
   @media (max-width:640px){
     .nav-links{display:none;}
     .hero h1{font-size:26px;}
     .sec-title{font-size:24px;}
     section,.daily{padding:52px 0;}
-    .price-cards{grid-template-columns:1fr;}
+    .price-cards,.options4{grid-template-columns:1fr;}
     .dash-grid{grid-template-columns:1fr;}
     .final .card{padding:44px 24px;}
   }
@@ -330,7 +331,7 @@
       </ul>
       <a href="#cta" class="btn">無料で相談する</a>
     </div>
-    <div class="cards3" style="margin-top:28px;">
+    <div class="options4" style="margin-top:28px;">
       <div class="plan">
         <div class="pname" style="font-size:15px;">人感センサーの追加</div>
         <div class="price"><span class="num" style="font-size:20px;">+¥300</span><span class="unit">/ 月（税込）</span></div>
@@ -342,11 +343,6 @@
         <div class="desc" style="min-height:auto;margin-bottom:0;">初期費用 +¥1,980。室内の熱中症リスクをお知らせします。</div>
       </div>
       <div class="plan">
-        <div class="pname" style="font-size:15px;">Hub Mini 2台目</div>
-        <div class="price"><span class="num" style="font-size:20px;">追加なし</span><span class="unit">/ 月</span></div>
-        <div class="desc" style="min-height:auto;margin-bottom:0;">初期費用 +¥5,480。2階建てで寝室が2階にある場合など、設置環境に応じて追加します。</div>
-      </div>
-      <div class="plan">
         <div class="pname" style="font-size:15px;">開閉センサーの追加</div>
         <div class="price"><span class="num" style="font-size:20px;">+¥300</span><span class="unit">/ 月（税込）</span></div>
         <div class="desc" style="min-height:auto;margin-bottom:0;">初期費用 +¥3,480。玄関に加えて、勝手口など2か所目の出入り口も見守れます。</div>
@@ -355,11 +351,6 @@
         <div class="pname" style="font-size:15px;">緊急通知ボタン</div>
         <div class="price"><span class="num" style="font-size:20px;">+¥1,000</span><span class="unit">/ 月（税込）</span></div>
         <div class="desc" style="min-height:auto;margin-bottom:0;">初期費用 +¥2,000。ボタンを押すと、ご家族に緊急の通知が届きます。</div>
-      </div>
-      <div class="plan">
-        <div class="pname" style="font-size:15px;">Wi-Fiプラン</div>
-        <div class="price"><span class="num" style="font-size:20px;">+¥1,000</span><span class="unit">/ 月（税込）</span></div>
-        <div class="desc" style="min-height:auto;margin-bottom:0;">初期費用 +¥2,000。Wi-Fi環境がないご自宅向けの、本サービス専用ルーターです（一般のインターネット利用はできません）。</div>
       </div>
     </div>
     <p class="pricing-note">ご契約後にセンサーを追加する場合は、追加登録料2,980円（個数によらず1回一律）がかかります。<br>初回の月額費用は、お申し込み日（利用開始日）の30日後に請求されます。</p>
