@@ -92,17 +92,6 @@
 
   .note { font-size: 0.8rem; color: var(--muted); margin-top: 14px; }
 
-  .sheet-box {
-    background: var(--primary-pale); border: 1px solid var(--primary-mid);
-    border-radius: var(--radius); padding: 18px 20px; font-size: 0.85rem;
-  }
-  .sheet-box h3 { font-size: 0.9rem; font-weight: 800; margin-bottom: 8px; }
-  .sheet-box table { width: 100%; border-collapse: collapse; }
-  .sheet-box th, .sheet-box td { padding: 4px 6px; text-align: center; font-size: 0.8rem; }
-  .sheet-box th { font-weight: 700; color: var(--muted); }
-  .sheet-box td { font-weight: 800; font-size: 1rem; }
-  .sheet-box p { margin-top: 8px; color: var(--muted); font-size: 0.78rem; }
-
   @media (max-width: 600px) {
     nav { padding: 12px 20px; }
     main { padding: 28px 16px 60px; }
@@ -127,6 +116,14 @@
   <div class="card">
     <h2>基本セット（全プラン共通）</h2>
     <p style="font-size:0.88rem; color:var(--muted);">Hub Mini × 1、人感センサー × 1、ドア開閉センサー × 1（玄関に設置）</p>
+  </div>
+
+  <div class="card">
+    <h2>割引</h2>
+    <div class="group">
+      <label class="check"><input type="checkbox" id="waive-fee"> 初回登録手数料（2,980円）を無料にする</label>
+      <div class="hint">キャンペーン等で手数料を免除する場合</div>
+    </div>
   </div>
 
   <div class="card">
@@ -170,6 +167,7 @@
     <div class="summary-title">お見積もり</div>
 
     <div class="row"><span class="label">基本セット（機器代・初回登録手数料・送料）</span><span class="value" id="r-base"></span></div>
+    <div class="row" id="row-waive"><span class="label">初回登録手数料の免除</span><span class="value" id="r-waive"></span></div>
     <div class="row" id="row-motion"><span class="label">人感センサー追加</span><span class="value" id="r-motion"></span></div>
     <div class="row" id="row-door"><span class="label">開閉センサー追加</span><span class="value" id="r-door"></span></div>
     <div class="row" id="row-humidity"><span class="label">温湿度計追加</span><span class="value" id="r-humidity"></span></div>
@@ -183,20 +181,12 @@
     <div class="note">金額はすべて税込です。初回の月額費用は、お申し込み日（利用開始日）の30日後に請求されます。ご契約後にセンサーを追加する場合は、別途、追加登録料2,980円（1回一律）がかかります。</div>
   </div>
 
-  <div class="sheet-box">
-    <h3>相談管理シートに入力する値（J〜O列）</h3>
-    <table>
-      <tr><th>J<br>人感追加</th><th>K<br>Hub Mini</th><th>L<br>温湿度計</th><th>M<br>開閉</th><th>N<br>緊急ボタン</th><th>O<br>Wi-Fi</th></tr>
-      <tr><td id="s-j"></td><td id="s-k"></td><td id="s-l"></td><td id="s-m"></td><td id="s-n"></td><td id="s-o"></td></tr>
-    </table>
-    <p>面談で構成が決まったら、この値を相談管理シートの該当行に入力すると、お客様用の申込みリンクが自動で生成されます。</p>
-  </div>
-
 </main>
 
 <script>
   const BASE_INITIAL = 16420;   // 基本セット機器代12,440＋初回登録手数料2,980＋送料1,000
   const BASE_MONTHLY = 1480;
+  const REGISTRATION_FEE = 2980; // 初回登録手数料（免除できる）
   const SENSOR_PRICE = 3480;    // 人感・開閉センサー本体代（買い取り）
   const HUMIDITY_PRICE = 1980;
   const HUB_PRICE = 5480;
@@ -232,7 +222,11 @@
     setRow('emergency', emergency * EMERGENCY_INITIAL, emergency * EMERGENCY_MONTHLY);
     setRow('wifi', wifi * WIFI_INITIAL, wifi * WIFI_MONTHLY);
 
-    const initial = BASE_INITIAL
+    const waive = document.getElementById('waive-fee').checked ? 1 : 0;
+    document.getElementById('r-waive').textContent = waive ? '−' + yen(REGISTRATION_FEE) : '—';
+    document.getElementById('row-waive').classList.toggle('zero', !waive);
+
+    const initial = BASE_INITIAL - waive * REGISTRATION_FEE
       + (motion + door) * SENSOR_PRICE + humidity * HUMIDITY_PRICE + hub * HUB_PRICE
       + emergency * EMERGENCY_INITIAL + wifi * WIFI_INITIAL;
     const monthly = BASE_MONTHLY
@@ -243,12 +237,6 @@
     document.getElementById('t-initial').textContent = yen(initial);
     document.getElementById('t-monthly').textContent = yen(monthly) + ' / 月';
 
-    document.getElementById('s-j').textContent = motion;
-    document.getElementById('s-k').textContent = hub;
-    document.getElementById('s-l').textContent = humidity;
-    document.getElementById('s-m').textContent = door;
-    document.getElementById('s-n').textContent = emergency;
-    document.getElementById('s-o').textContent = wifi;
   }
 
   document.querySelectorAll('select, input[type="checkbox"]').forEach((el) => el.addEventListener('change', update));
