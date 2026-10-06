@@ -454,6 +454,10 @@
           <span class="label">初期費用（基本セット機器代・初回登録手数料・送料）</span>
           <span class="value">16,420円（税込）</span>
         </div>
+        <div class="summary-row" id="row-waive" style="display:none;">
+          <span class="label">初回登録手数料の免除</span>
+          <span class="value">−2,980円（税込）</span>
+        </div>
         <div class="summary-row">
           <span class="label">追加センサー本体代（人感センサー 3,480円×個数、買い取り）</span>
           <span class="value" id="sum-extra-hw">0円（税込）</span>
@@ -708,8 +712,11 @@
       + (hasEmergencyButton ? 1000 : 0)
       + (hasWifi ? 1000 : 0);
     // 初回の月額費用は申込日の30日後に請求されるため、本日の支払いには含めない
-    const today = baseInitial + extraHardware + extraHumidityCost + extraHub + extraEmergencyInitial + extraWifiInitial;
+    // 免除の有無はスタッフが相談管理シートで指定したもの。表示用で、実際の請求額はサーバー側で決まる
+    const waive = feeWaived ? 2980 : 0;
+    const today = baseInitial - waive + extraHardware + extraHumidityCost + extraHub + extraEmergencyInitial + extraWifiInitial;
 
+    document.getElementById('row-waive').style.display = feeWaived ? 'flex' : 'none';
     document.getElementById('sum-extra-hw').textContent = (extraMotion * 3480).toLocaleString() + '円（税込）';
     document.getElementById('sum-extra-humidity').textContent = extraHumidityCost.toLocaleString() + '円（税込）';
     document.getElementById('sum-extra-hub').textContent = extraHub.toLocaleString() + '円（税込）';
@@ -722,7 +729,10 @@
 
   const CONSULTATION_API_URL = 'https://sotto-apply-backend-production.up.railway.app/api/consultation-plan';
 
+  let feeWaived = false; // 初回登録手数料の免除（相談管理シートのスタッフ指定。APIから受け取る）
+
   function applyOptionFlags(opts) {
+    feeWaived = Boolean(opts.waiveFee);
     if (opts.sensors !== undefined && opts.sensors >= 0 && opts.sensors <= 3) {
       document.getElementById('extra-motion-count').value = String(opts.sensors);
       renderExtraMotionLocations();
