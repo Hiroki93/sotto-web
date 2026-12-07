@@ -1,398 +1,374 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>そっと｜ひとり暮らし見守りサービス（カメラなし・工事不要）</title>
-<meta name="description" content="カメラを使わない見守りサービス「そっと」。センサーが暮らしをそっと見守り、気になる変化があったときだけご家族にお知らせします。工事不要・届いたその日から開始。">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>みま活｜離れて暮らす親の見守り（カメラなし・置くだけ）</title>
+<meta name="description" content="離れて暮らす親の「いつもどおり」をセンサーが見守り、毎朝LINEで「今日も元気」をお知らせ。カメラなし・工事不要。月1,480円から。">
+<meta property="og:title" content="みま活｜離れて暮らす親の見守り">
+<meta property="og:description" content="センサーが静かに見守り、毎朝LINEで「今日も元気」。カメラなし・工事不要。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lp.lagunova.net/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --ink:#211e1a; --muted:#6b6357; --hint:#8a8270;
-    --cream:#fdfbf6; --line:#eae4d6; --line-warm:#f0e9da;
-    --orange:#ff751f; --orange-deep:#b8500f; --orange-bg:#ffe9d6;
-    --olive:#556b2f; --olive-dark:#2f3d1a; --sage-icon:#e3e9d3;
-    --sec-green:#f3f6ec; --sec-cream:#f8f4eb;
-    --font-display:'Hiragino Mincho ProN','Yu Mincho',serif;
-    --font-body:'Hiragino Kaku Gothic ProN','Yu Gothic','Meiryo',sans-serif;
-    --radius-lg:22px; --radius-xl:32px; --radius-md:14px; --radius-full:999px;
-  }
-  *{margin:0;padding:0;box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    font-family:var(--font-body);
-    color:var(--ink); background:var(--cream); line-height:1.75; -webkit-font-smoothing:antialiased;
-  }
-  img{display:block;max-width:100%;}
-  a{color:inherit;text-decoration:none;}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
-  h1,h2,h3{font-family:var(--font-display);}
-
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;border-radius:var(--radius-full);padding:16px 30px;font-size:17px;transition:transform .15s,opacity .15s;cursor:pointer;white-space:nowrap;}
-  .btn:hover{transform:translateY(-1px);opacity:.92;}
-  .btn-primary{background:var(--orange);color:#fff;}
-  .btn-outline{background:transparent;color:var(--olive);border:1.5px solid var(--olive);}
-  .btn-link{background:transparent;color:var(--ink);padding:16px 8px;}
-
-  /* nav */
-  header.nav{position:sticky;top:0;z-index:50;background:rgba(253,251,246,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);}
-  .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 24px;max-width:1080px;margin:0 auto;}
-  .brand img{height:30px;}
-  .nav-links{display:flex;gap:28px;font-size:14.5px;font-weight:500;}
-  .nav-links a:hover{color:var(--orange-deep);}
-  .nav .btn{padding:10px 20px;font-size:14px;}
-
-  /* hero */
-  .hero{background:var(--sec-green);padding:52px 0 44px;}
-  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;}
-  .eyebrow{display:inline-block;background:var(--orange-bg);color:var(--orange-deep);font-weight:700;font-size:12px;letter-spacing:.02em;padding:5px 12px;border-radius:var(--radius-full);margin-bottom:18px;}
-  .hero h1{font-size:32px;font-weight:800;line-height:1.5;letter-spacing:-.01em;color:var(--ink);}
-  .hero p.lead{font-size:15px;color:var(--muted);margin-top:18px;max-width:440px;}
-  .hero .cta{display:flex;gap:14px;margin-top:28px;flex-wrap:wrap;}
-  .hero-badges{display:flex;gap:0;margin-top:36px;}
-  .hbadge{padding:0 24px;border-left:1px solid rgba(85,107,47,.18);}
-  .hbadge:first-child{padding-left:0;border-left:none;}
-  .hbadge .big{font-family:var(--font-display);font-weight:800;font-size:20px;color:var(--olive);white-space:nowrap;}
-  .hbadge .small{white-space:nowrap;}
-  .hbadge .small{font-size:11px;color:var(--hint);margin-top:3px;}
-
-  .hero-photo{position:relative;border-radius:var(--radius-xl);overflow:hidden;box-shadow:0 12px 36px rgba(51,47,41,.12),0 4px 12px rgba(51,47,41,.06);}
-  .hero-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;}
-  .status-pill{position:absolute;left:20px;bottom:20px;background:#fff;border-radius:var(--radius-lg);padding:12px 18px;box-shadow:0 4px 16px rgba(51,47,41,.09),0 2px 6px rgba(51,47,41,.06);display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--ink);}
-  .status-pill .dot{width:7px;height:7px;border-radius:50%;background:var(--olive);flex-shrink:0;}
-
-  /* daily section */
-  .daily{padding:76px 0;}
-  .daily .sec-heading{font-size:26px;font-weight:700;margin-bottom:32px;}
-  .daily-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;}
-  .daily-photo{border-radius:var(--radius-lg);overflow:hidden;}
-  .daily-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;}
-  .msg-card{background:#fff;border-radius:var(--radius-lg);box-shadow:0 12px 32px rgba(51,47,41,.08);padding:26px 26px 24px;}
-  .msg-card .date{font-size:12px;color:var(--hint);font-weight:700;margin-bottom:12px;}
-  .msg-row{display:flex;gap:12px;}
-  .msg-avatar{width:34px;height:34px;border-radius:50%;background:var(--orange-bg);color:var(--orange-deep);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0;}
-  .msg-title{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:8px;}
-  .msg-text{font-size:13px;color:var(--muted);line-height:1.8;}
-
-  /* sections */
-  section{padding:72px 0;}
-  .sec-eyebrow{text-align:center;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--orange-deep);margin-bottom:10px;}
-  .sec-title{text-align:center;font-size:30px;font-weight:700;margin-bottom:44px;}
-  .sec-title .accent{color:var(--orange);}
-
-  .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
-  .card{background:#fff;border:1px solid var(--line-warm);border-radius:var(--radius-lg);padding:32px 26px;position:relative;}
-  .card .num{position:absolute;top:26px;right:26px;font-family:var(--font-display);font-size:22px;font-weight:800;color:var(--line-warm);}
-  .icon-box{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;background:var(--sage-icon);color:var(--olive);}
-  .icon-box svg{width:24px;height:24px;}
-  .card h3{font-size:17px;font-weight:700;color:var(--ink);margin-bottom:10px;max-width:85%;}
-  .card p{font-size:13.5px;color:var(--muted);}
-
-  /* how - stepper */
-  .how{background:var(--sec-cream);}
-  .stepper{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;position:relative;}
-  .step{position:relative;}
-  .step-circle{width:52px;height:52px;border-radius:50%;background:#fff;border:1px solid var(--line-warm);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:19px;font-weight:800;color:var(--orange);margin-bottom:20px;position:relative;z-index:1;}
-  .step:not(:last-child)::after{content:'';position:absolute;top:26px;left:52px;right:-22px;height:1px;background:var(--line-warm);}
-  .step h3{font-size:16px;font-weight:700;color:var(--ink);margin-bottom:8px;}
-  .step p{font-size:13.5px;color:var(--muted);}
-
-  /* dashboard preview */
-  .preview{background:var(--sec-cream);padding-top:0;}
-  .preview-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:48px;align-items:center;}
-  .preview-copy .sec-title{text-align:left;margin-bottom:16px;}
-  .preview-copy p{font-size:15px;color:var(--muted);max-width:420px;}
-
-  .dash-card{background:#fff;border-radius:var(--radius-xl);padding:28px 28px 24px;box-shadow:0 20px 44px rgba(60,50,20,.08);}
-  .dash-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;}
-  .dash-label{font-size:12.5px;color:var(--hint);font-weight:700;}
-  .dash-pill{display:inline-flex;align-items:center;gap:6px;background:var(--sec-green);color:var(--olive);font-size:13px;font-weight:800;padding:5px 14px;border-radius:var(--radius-full);}
-  .dash-pill .dot{width:6px;height:6px;border-radius:50%;background:var(--olive);}
-  .dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;}
-  .dash-cell{background:var(--sec-cream);border-radius:var(--radius-md);padding:14px 16px;}
-  .dash-cell .k{font-size:12.5px;font-weight:700;color:var(--ink);}
-  .dash-cell .v{font-size:13px;color:var(--hint);margin-top:3px;}
-  .dash-notif{border-top:1px solid var(--line-warm);padding-top:16px;}
-  .dash-notif .h{font-size:12px;font-weight:700;color:var(--hint);margin-bottom:12px;}
-  .dash-notif-item{display:flex;gap:10px;align-items:flex-start;padding:8px 0;font-size:12.5px;}
-  .dash-notif-item .dot{width:7px;height:7px;border-radius:50%;margin-top:5px;flex-shrink:0;background:var(--olive);}
-  .dash-notif-item.alert .dot{background:var(--orange);}
-  .dash-notif-item .t{color:var(--hint);flex-shrink:0;white-space:nowrap;}
-  .dash-notif-item .d{color:var(--muted);}
-
-  /* pricing */
-  .pricing{background:var(--olive-dark);color:#fff;}
-  .pricing .sec-title{color:#fff;}
-  .price-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
-  .options4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
-  .plan{background:#fff;color:var(--ink);border-radius:var(--radius-lg);padding:26px 22px;position:relative;display:flex;flex-direction:column;}
-  .plan.featured{outline:2px solid var(--orange);}
-  .plan .tag{position:absolute;top:-13px;left:22px;background:var(--orange-bg);color:var(--orange-deep);font-size:11px;font-weight:800;padding:4px 14px;border-radius:var(--radius-full);}
-  .plan .pname{font-size:17px;font-weight:700;font-family:var(--font-display);color:var(--ink);}
-  .plan .price{display:flex;align-items:baseline;gap:4px;margin:10px 0 4px;}
-  .plan .price .num{font-size:28px;font-weight:800;color:var(--orange-deep);}
-  .plan .price .unit{font-size:11.5px;color:var(--hint);}
-  .plan .desc{font-size:12.5px;color:var(--muted);margin-bottom:16px;min-height:52px;}
-  .plan ul{list-style:none;border-top:1px solid var(--line);padding-top:14px;margin-top:auto;margin-bottom:18px;}
-  .plan li{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--muted);padding:4px 0;}
-  .plan li svg{width:14px;height:14px;color:var(--olive);flex-shrink:0;}
-  .plan .btn{width:100%;font-size:13.5px;padding:12px 16px;background:transparent;color:var(--ink);border:1px solid var(--line);}
-  .plan.featured .btn{background:var(--orange);color:#fff;border-color:var(--orange);}
-  .pricing-note{max-width:640px;margin:32px auto 0;text-align:center;font-size:13px;color:#cdd6bd;line-height:1.9;}
-
-  /* final cta */
-  .final .card{background:var(--sec-green);border:none;border-radius:var(--radius-xl);padding:64px 40px;text-align:center;}
-  .final h2{font-size:28px;font-weight:700;margin-bottom:12px;}
-  .final p.sub{font-size:14.5px;color:var(--muted);margin-bottom:28px;}
-  .final .cta-row{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;}
-  .final small{display:block;margin-top:16px;font-size:12px;color:var(--hint);}
-
-  footer{background:var(--ink);color:#cdd6bd;padding:36px 0;font-size:13px;}
-  .foot-inner{display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;}
-  .foot-brand p{margin-top:10px;font-size:12.5px;color:#a39c8c;max-width:280px;}
-  .foot-cols{display:flex;gap:56px;flex-wrap:wrap;}
-  .foot-col h4{font-size:12px;font-weight:700;color:#fff;margin-bottom:12px;letter-spacing:.04em;}
-  .foot-col a{display:block;font-size:12.5px;color:#cdd6bd;padding:4px 0;}
-  .foot-col a:hover{color:#fff;}
-  .foot-bottom{margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);font-size:11.5px;color:#a39c8c;}
-
-  @media (max-width:900px){
-    .hero-grid,.preview-grid,.daily-grid{grid-template-columns:1fr;}
-    .cards3,.stepper{grid-template-columns:1fr;}
-    .step:not(:last-child)::after{display:none;}
-    .price-cards,.options4{grid-template-columns:1fr 1fr;}
-  }
-  @media (max-width:640px){
-    .nav-links{display:none;}
-    .hero h1{font-size:26px;}
-    .sec-title{font-size:24px;}
-    section,.daily{padding:52px 0;}
-    .price-cards,.options4{grid-template-columns:1fr;}
-    .dash-grid{grid-template-columns:1fr;}
-    .final .card{padding:44px 24px;}
-  }
+/* VOICE occasion, warm and calm: a family service for elderly parents
+   IDEA the parent's home in the morning, and the "今日も元気" note arriving on the child's phone
+   PICTURE a cross-section of a small house with the sensors, linked by a signal to a phone showing the morning note
+   COLOUR warm paper #fffaf0, ink #3a3530, green #9dcd5a leads, orange #fe741c accent, amber #fd9f05 signals
+   TYPE Zen Maru Gothic 900 display + 500 text
+   LAYOUT laptop: title left, house+phone scene right; phone: title, scene, buttons */
+:root{color-scheme:light;--bg:#fffaf0;--ink:#3a3530;--sub:#6b625a;--g:#9dcd5a;--gd:#5f8f25;--gl:#eef6e2;--o:#fe741c;--a:#fd9f05;--al:#fff1d6;--line:#e9dfcd;--card:#ffffff}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:500 16px/1.75 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1120px;margin:0 auto}
+h1,h2,h3{font-weight:900;line-height:1.25;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(26px,3.6vw,38px);margin-bottom:28px}
+h3{font-size:19px;margin-bottom:6px}
+p{margin:0}
+.mock{background:var(--ink);color:#fff;font-size:13px;text-align:center;padding:6px 16px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+nav .in{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{font-weight:900;font-size:26px;letter-spacing:.02em}
+.logo .m{color:var(--g)}.logo .k{color:var(--o)}
+nav .links{display:flex;gap:18px;margin-left:auto;font-size:15px;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none;white-space:nowrap}
+.btn.line{background:var(--gd);color:#fff}
+.btn.apply{background:var(--o);color:#fff}
+.btn.ghost{border:2px solid var(--ink);color:var(--ink)}
+.hero{display:grid;gap:clamp(24px,4vw,56px);align-items:center;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.hero{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.hero h1{font-size:clamp(38px,5.6vw,64px);margin-bottom:18px}
+.hero h1 .m{color:var(--g)}.hero h1 .k{color:var(--o)}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--sub);margin-bottom:26px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.chip{background:var(--gl);color:#3f6417;border-radius:999px;padding:4px 14px;font-size:14px;font-weight:700}
+.scene{background:var(--card);border-radius:28px;border:1px solid var(--line);overflow:hidden}
+.scene svg{display:block;width:100%;height:auto}
+.worries{background:var(--al)}
+.grid3{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.worry{background:var(--card);border-radius:20px;padding:22px 24px;font-size:17px;font-weight:700;position:relative}
+.worry::before{content:"";position:absolute;left:28px;bottom:-12px;border:12px solid transparent;border-top-color:var(--card);border-bottom:0}
+.answer{margin-top:34px;font-size:clamp(20px,2.4vw,26px);font-weight:900}
+.answer b{color:var(--o)}
+.how{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));counter-reset:s}
+.how div{border-top:6px solid var(--g);padding-top:16px}
+.how div:nth-child(2){border-color:var(--a)}
+.how div:nth-child(3){border-color:var(--o)}
+.how svg{width:72px;height:72px;margin-bottom:8px}
+.feat{background:var(--gl)}
+.fcard{background:var(--card);border-radius:20px;padding:24px}
+.fcard .n{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--g);color:#fff;font-weight:900;margin-bottom:10px}
+.talk{display:grid;gap:28px;align-items:center;grid-template-columns:minmax(0,1fr)}
+@media(min-width:820px){.talk{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.bub{display:flex;flex-direction:column;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px}
+.b{max-width:85%;padding:10px 16px;border-radius:18px;font-size:15px}
+.b.l{background:var(--gl);align-self:flex-start;border-bottom-left-radius:4px}
+.b.r{background:var(--al);align-self:flex-end;border-bottom-right-radius:4px}
+.b small{display:block;color:var(--sub);font-size:13px}
+.price{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.price{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.base{background:var(--ink);color:#fff;border-radius:24px;padding:28px}
+.base .row{display:flex;gap:24px;flex-wrap:wrap;margin:14px 0 18px}
+.base .v{font-size:clamp(38px,5vw,52px);font-weight:900;line-height:1;white-space:nowrap}
+.base .v span{font-size:18px;margin-left:4px}
+.base .lab{font-size:14px;opacity:.8}
+.base ul{margin:0;padding-left:1.2em;font-size:14px;opacity:.9}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:20px;overflow:hidden;font-size:15px}
+th,td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--gl);font-size:14px}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:var(--sub);margin-top:12px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.steps .k{font-size:28px;font-weight:900;color:var(--g);line-height:1}
+.steps li:last-child{background:var(--g);color:#fff;border-color:var(--g)}
+.steps li:last-child .k{color:#fff}
+.steps p{font-size:14px;color:var(--sub)}
+.steps li:last-child p{color:#fff}
+.faq{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.faq div{background:var(--card);border-radius:18px;padding:20px 22px;border:1px solid var(--line)}
+.faq h3{font-size:17px}
+.faq h3::before{content:"Q. ";color:var(--o)}
+.faq p{font-size:15px;color:var(--sub)}
+.close{background:var(--g);color:#fff;text-align:center}
+.close h2{margin-bottom:12px}
+.close p{margin-bottom:26px;font-size:17px}
+.close .ctas{justify-content:center}
+.close .btn.line{background:#fff;color:var(--gd)}
+footer{font-size:14px;color:var(--sub);padding-block:28px}
+footer .in{display:flex;gap:16px 32px;flex-wrap:wrap;justify-content:space-between}
+.chk{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.chk{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:start}}
+.qs{display:grid;gap:14px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;margin:0}
+.q legend{font-weight:900;font-size:17px;padding:0;margin-bottom:10px;float:left;width:100%}
+.q .opts{display:flex;flex-wrap:wrap;gap:8px;clear:both}
+.q label{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--line);border-radius:999px;cursor:pointer;font-size:15px;background:var(--bg)}
+.q input{position:absolute;opacity:0;pointer-events:none}
+.q input:checked+span{font-weight:900}
+.q label:has(input:checked){border-color:var(--gd);background:var(--gl);color:#3f6417}
+.q label:has(input:focus-visible){outline:3px solid var(--a);outline-offset:2px}
+.q .hint{font-size:13px;color:var(--sub);margin-top:8px}
+.res{background:var(--ink);color:#fff;border-radius:24px;padding:26px;position:sticky;top:84px}
+.res h3{font-size:18px;margin-bottom:12px}
+.res ul{list-style:none;margin:0 0 16px;padding:0;font-size:15px}
+.res li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #ffffff26}
+.res li{flex-wrap:wrap}
+.res li span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums;margin-left:auto}
+@media(max-width:899px){.res{position:static}}
+@media(max-width:600px){.res .ctas{flex-direction:column}.res{padding:22px 18px}}
+.res .tot{display:flex;gap:24px;flex-wrap:wrap;margin-bottom:12px}
+.res .v{font-size:clamp(30px,4vw,40px);font-weight:900;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.res .v span{font-size:16px;margin-left:3px}
+.res .lab{font-size:13px;opacity:.8}
+.res .memo{font-size:13px;opacity:.85;margin-bottom:16px}
+.res .ctas .btn{flex:1}
+.res .btn.line{background:#fff;color:var(--gd)}
+@media(max-width:600px){nav .links{display:none}.btn{width:100%}table{font-size:13px}th,td{padding:8px 8px}}
+footer .legal{display:flex;gap:8px 20px;flex-wrap:wrap;width:100%}footer .legal a{color:var(--sub)}
 </style>
+
+
 </head>
 <body>
+<nav><div class="in">
+  <div class="logo"><span class="m">みま</span><span class="k">活</span></div>
+  <div class="links"><a href="#how">しくみ</a><a href="#check">構成チェック</a><a href="#price">料金</a><a href="#flow">始め方</a><a href="#faq">よくある質問</a></div>
+  <a class="btn line" href="https://lin.ee/SkOM3Tc" target="_blank" rel="noopener" style="min-height:42px;padding:0 18px;font-size:15px">LINEで相談</a>
+</div></nav>
 
-<!-- NAV -->
-<header class="nav">
-  <div class="nav-inner">
-    <div class="brand"><img src="assets/sotto-logo.png" alt="そっと ひとり暮らし見守りサービス"></div>
-    <nav class="nav-links">
-      <a href="#why">サービス</a>
-      <a href="#how">使い方</a>
-      <a href="#pricing">料金</a>
-      <a href="#about">会社概要</a>
-    </nav>
-    <a href="#cta" class="btn btn-primary">お問い合わせ</a>
+<section class="band"><div class="in hero">
+  <div>
+    <h1><span class="m">みま</span><span class="k">活</span>、<br>始めませんか？</h1>
+    <p class="lead">離れて暮らす親の「いつもどおり」を、センサーが静かに見守り、毎朝LINEで「今日も元気」をお知らせします。カメラはつけません。工事もいりません。</p>
+    <div class="ctas"><a class="btn line" href="https://lin.ee/SkOM3Tc" target="_blank" rel="noopener">LINEで相談する</a><a class="btn apply" href="apply.html">申し込む</a></div>
+    <div class="chips"><span class="chip">カメラなし</span><span class="chip">置くだけ</span><span class="chip">月1,480円から</span></div>
   </div>
-</header>
-
-<!-- HERO -->
-<div class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <div class="eyebrow">ひとり暮らし見守りサービス</div>
-      <h1>離れていても、<br>そばにいる安心を。</h1>
-      <p class="lead">センサーが暮らしをそっと見守り、気になる変化があったときだけ、ご家族にお知らせします。カメラも会話の録音も行いません。</p>
-      <div class="cta">
-        <a href="#cta" class="btn btn-primary">無料で相談する</a>
-        <a href="#how" class="btn btn-outline">サービスの流れを見る</a>
-      </div>
-      <div class="hero-badges">
-        <div class="hbadge"><div class="big">24時間</div><div class="small">365日の見守り体制</div></div>
-        <div class="hbadge"><div class="big">工事不要</div><div class="small">届いたその日から開始</div></div>
-        <div class="hbadge"><div class="big">カメラ不使用</div><div class="small">プライバシーに配慮</div></div>
-      </div>
-    </div>
-    <div class="hero-photo">
-      <img src="assets/photo-family-phone.jpg" alt="スマホで様子を確認するご家族">
-      <div class="status-pill"><span class="dot"></span>今日もいつも通りです</div>
-    </div>
+  <div class="scene">
+    <svg viewBox="0 0 600 440" role="img" aria-label="実家のセンサーから家族のスマホに今日も元気のお知らせが届くイメージ">
+      <rect width="600" height="440" fill="#fffaf0"/>
+      <circle cx="90" cy="80" r="34" fill="#fd9f05" opacity=".9"/>
+      <rect y="360" width="600" height="80" fill="#eef6e2"/>
+      <path d="M40 200 L190 92 L340 200 Z" fill="#fe741c"/>
+      <rect x="62" y="196" width="256" height="170" fill="#fff" stroke="#3a3530" stroke-width="4"/>
+      <rect x="62" y="196" width="256" height="18" fill="#f3ead9"/>
+      <rect x="92" y="250" width="56" height="116" fill="#f3ead9" stroke="#3a3530" stroke-width="3"/>
+      <circle cx="139" cy="310" r="4" fill="#3a3530"/>
+      <rect x="150" y="268" width="22" height="30" rx="5" fill="#9dcd5a" stroke="#3a3530" stroke-width="2"/>
+      <rect x="236" y="236" width="40" height="34" rx="10" fill="#fff" stroke="#3a3530" stroke-width="3"/>
+      <circle cx="256" cy="253" r="7" fill="#9dcd5a"/>
+      <rect x="196" y="330" width="46" height="30" rx="8" fill="#fff" stroke="#3a3530" stroke-width="3"/>
+      <circle cx="219" cy="345" r="4" fill="#fd9f05"/>
+      <g fill="none" stroke="#fd9f05" stroke-width="4" stroke-linecap="round">
+        <path d="M250 222 q12 -14 24 0"/><path d="M242 210 q20 -24 40 0"/>
+      </g>
+      <path d="M290 200 C 340 150, 380 150, 400 170" fill="none" stroke="#fd9f05" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round"/>
+      <rect x="392" y="100" width="168" height="300" rx="26" fill="#3a3530"/>
+      <rect x="402" y="118" width="148" height="264" rx="16" fill="#fff"/>
+      <text x="476" y="146" text-anchor="middle" font-size="13" fill="#6b625a" font-family="Zen Maru Gothic,sans-serif">7:32</text>
+      <rect x="414" y="164" width="124" height="74" rx="14" fill="#eef6e2"/>
+      <text x="426" y="190" font-size="14" font-weight="900" fill="#3a3530" font-family="Zen Maru Gothic,sans-serif">みま活</text>
+      <text x="426" y="214" font-size="15" font-weight="700" fill="#5f8f25" font-family="Zen Maru Gothic,sans-serif">今日も元気です</text>
+      <text x="426" y="230" font-size="11" fill="#6b625a" font-family="Zen Maru Gothic,sans-serif">お母さん 6:48 起床</text>
+      <text x="476" y="262" text-anchor="middle" font-size="11" fill="#6b625a" font-family="Zen Maru Gothic,sans-serif">みま活の公式LINEから</text>
+      <text x="476" y="278" text-anchor="middle" font-size="11" fill="#6b625a" font-family="Zen Maru Gothic,sans-serif">届くお知らせです</text>
+      <text x="190" y="398" text-anchor="middle" font-size="16" font-weight="700" fill="#3a3530" font-family="Zen Maru Gothic,sans-serif">親の家</text>
+      <text x="476" y="424" text-anchor="middle" font-size="16" font-weight="700" fill="#3a3530" font-family="Zen Maru Gothic,sans-serif">家族のスマホ</text>
+    </svg>
   </div>
-</div>
+</div></section>
 
-<!-- DAILY -->
-<section class="daily">
-  <div class="wrap">
-    <div class="sec-heading">いつもどおりの毎日を、大切な人と。</div>
-    <div class="daily-grid">
-      <div class="daily-photo"><img src="assets/photo-daily-life.jpg" alt="ひとり暮らしの穏やかな日常"></div>
-      <div class="msg-card">
-        <div class="date">7.3（金）</div>
-        <div class="msg-row">
-          <div class="msg-avatar">そっと</div>
-          <div>
-            <div class="msg-title">おはようございます</div>
-            <div class="msg-text">6:34頃、そっとさんの今朝はじめての活動を確認しました。今日もいつもどおり一日を始められたようです。気になる様子があれば、これまでどおりすぐにお知らせします。</div>
-          </div>
+<section class="band worries"><div class="in">
+  <h2>こんなこと、ありませんか？</h2>
+  <div class="grid3">
+    <div class="worry">電話に出ないと、何かあったのかと不安になる</div>
+    <div class="worry">見守りカメラは、親がいやがりそう</div>
+    <div class="worry">毎日電話するのは、お互いに少し負担</div>
+  </div>
+  <p class="answer">そんなときは、<b>みま活</b>。親はいつもどおり暮らすだけです。</p>
+</div></section>
+
+<section class="band" id="how"><div class="in">
+  <h2>しくみはかんたん</h2>
+  <div class="how">
+    <div><svg viewBox="0 0 72 72"><rect x="18" y="10" width="36" height="52" rx="10" fill="#9dcd5a"/><circle cx="36" cy="30" r="8" fill="#fff"/></svg><h3>① センサーを置く</h3><p>人感センサーと開閉センサーを、廊下やドアに置くだけ。工事はいりません。</p></div>
+    <div><svg viewBox="0 0 72 72"><rect x="14" y="26" width="44" height="30" rx="10" fill="#fd9f05"/><path d="M26 18q10-10 20 0M20 12q16-16 32 0" fill="none" stroke="#fd9f05" stroke-width="4" stroke-linecap="round"/></svg><h3>② 動きを記録</h3><p>人の動き、ドアの開け閉め、部屋の温度と湿度だけを記録します。映像や音声は取りません。</p></div>
+    <div><svg viewBox="0 0 72 72"><rect x="20" y="6" width="32" height="60" rx="8" fill="#fe741c"/><rect x="25" y="16" width="22" height="34" rx="4" fill="#fff"/></svg><h3>③ LINEに届く</h3><p>毎朝「今日も元気」をお知らせ。いつもと違うときだけ、家族のLINEに通知します。</p></div>
+  </div>
+</div></section>
+
+<section class="band feat" id="why"><div class="in">
+  <h2>みま活が選ばれる3つの理由</h2>
+  <div class="grid3">
+    <div class="fcard"><span class="n">1</span><h3>カメラをつけない</h3><p>見られている感じがないので、親も受け入れやすい見守りです。</p></div>
+    <div class="fcard"><span class="n">2</span><h3>親は何もしなくていい</h3><p>ボタン操作やスマホ、充電の手間はありません。いつもどおり暮らすだけ。</p></div>
+    <div class="fcard"><span class="n">3</span><h3>家族はLINEで見るだけ</h3><p>新しいアプリは不要。いつも使っているLINEにお知らせが届きます。</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="in talk">
+  <div>
+    <h2>みま活が、会話のきっかけに</h2>
+    <p class="lead" style="margin:0">「今日は起きるのが遅かったね」「昨日は寒かったでしょう」。公式LINEのお知らせを見てから、親御さんへの電話やLINEの話題が自然に生まれます。見張るためではなく、話しかけるための見守りです。</p>
+  </div>
+  <div class="bub">
+    <small style="color:var(--sub)">① みま活の公式LINEから届く</small>
+    <div class="b l"><small>みま活 7:32</small>今日も元気です（6:48 起床）</div>
+    <small style="color:var(--sub);border-top:1px dashed var(--line);padding-top:12px">② それを見て、親御さんとのLINEで</small>
+    <div class="b r">今朝はゆっくりだったね。昨日は遅くまでテレビ？</div>
+    <div class="b l"><small>お母さん</small>そうそう、ドラマの最終回でね…</div>
+  </div>
+</div></section>
+
+<section class="band" id="check"><div class="in">
+  <h2>かんたん構成チェック</h2>
+  <p class="lead" style="margin-top:-14px">親御さんのお住まいについて答えると、おすすめの構成と料金の目安がわかります。</p>
+  <div class="chk">
+    <form class="qs" id="chkform">
+      <fieldset class="q"><legend>① お住まいの広さは？</legend>
+        <div class="opts">
+          <label><input type="radio" name="size" value="0" checked><span>ワンルーム〜1LDK</span></label>
+          <label><input type="radio" name="size" value="1"><span>2DK〜3LDK</span></label>
+          <label><input type="radio" name="size" value="2"><span>4LDK以上</span></label>
         </div>
+        <p class="hint">人感センサーは玄関から必ず通る場所と、ふだん過ごす部屋に置きます。広いほど台数を増やします。</p>
+      </fieldset>
+      <fieldset class="q"><legend>② 2階建てですか？</legend>
+        <div class="opts">
+          <label><input type="radio" name="floor" value="0" checked><span>平屋・マンション</span></label>
+          <label><input type="radio" name="floor" value="1"><span>2階建て（2階も使う）</span></label>
+        </div>
+        <p class="hint">2階も使う場合は人感センサーを1台追加します。電波が届きにくいときはハブミニ2台目が必要になることがあります。</p>
+      </fieldset>
+      <fieldset class="q"><legend>③ 玄関のほかに、よく使う出入口はありますか？</legend>
+        <div class="opts">
+          <label><input type="radio" name="door" value="0" checked><span>玄関だけ</span></label>
+          <label><input type="radio" name="door" value="1"><span>勝手口などもある</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="q"><legend>④ 親御さんの家にWi-Fiはありますか？</legend>
+        <div class="opts">
+          <label><input type="radio" name="wifi" value="0" checked><span>ある</span></label>
+          <label><input type="radio" name="wifi" value="1"><span>ない・わからない</span></label>
+        </div>
+        <p class="hint">2.4GHzのWi-Fiが必要です。ない場合は専用ルーターのWi-Fiプランで使えます。</p>
+      </fieldset>
+      <fieldset class="q"><legend>⑤ あると安心なもの（いくつでも）</legend>
+        <div class="opts">
+          <label><input type="checkbox" name="temp" value="1"><span>熱中症の見守り（温湿度計）</span></label>
+          <label><input type="checkbox" name="sos" value="1"><span>持ち歩ける緊急通知ボタン</span></label>
+        </div>
+      </fieldset>
+    </form>
+    <aside class="res" aria-live="polite">
+      <h3>おすすめの構成</h3>
+      <ul id="reslist"></ul>
+      <div class="tot">
+        <div><div class="lab">初期費用</div><div class="v" id="resinit"></div></div>
+        <div><div class="lab">月額</div><div class="v" id="resmon"></div></div>
       </div>
-    </div>
+      <p class="memo" id="resmemo">目安です（税込）。迷ったら、この結果のままLINEでご相談ください。</p>
+      <div class="ctas"><a class="btn apply" href="apply.html">この構成で申し込む</a><a class="btn line" href="https://lin.ee/SkOM3Tc" target="_blank" rel="noopener">LINEで相談</a></div>
+    </aside>
   </div>
-</section>
+</div></section>
 
-<!-- WHY -->
-<section id="why">
-  <div class="wrap">
-    <div class="sec-eyebrow">WHY SOTTO</div>
-    <div class="sec-title"><span class="accent">そっと</span>が選ばれる理由</div>
-    <div class="cards3">
-      <div class="card">
-        <div class="num">01</div>
-        <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"></path><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"></path><circle cx="12" cy="12" r="2"></circle><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"></path><path d="M19.1 4.9c3.9 3.9 3.9 10.2 0 14.1"></path></svg></div>
-        <h3>センサーでそっと見守り</h3>
-        <p>カメラもマイクも使いません。生活のリズムだけを感じ取る、小さなセンサーで完結します。</p>
-      </div>
-      <div class="card">
-        <div class="num">02</div>
-        <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg></div>
-        <h3>決めた条件の時だけ通知</h3>
-        <p>長時間動きがない、室温が高いなど、あらかじめ決めた条件になった時だけ、ご家族のスマートフォンにそっとお知らせします。</p>
-      </div>
-      <div class="card">
-        <div class="num">03</div>
-        <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg></div>
-        <h3>プライバシーを大切に</h3>
-        <p>取得するのは行動の気配のみ。会話や映像を記録することはありません。</p>
-      </div>
-    </div>
-  </div>
-</section>
+<script>
+(function(){
+  var f=document.getElementById('chkform');
+  function yen(n){return n.toLocaleString('ja-JP')+'<span>円</span>';}
+  function calc(){
+    var size=+f.size.value, floor=+f.floor.value, door=+f.door.value, wifi=+f.wifi.value;
+    var items=[['基本セット（ハブ・人感・開閉 各1台）',16420,1480]];
+    var pir=Math.min(3,size+floor);
+    if(pir>0)items.push(['人感センサー 追加 ×'+pir,3480*pir,300*pir]);
+    if(door)items.push(['開閉センサー 追加（勝手口など）',3480,300]);
+    if(f.temp.checked)items.push(['温湿度計',1980,300]);
+    if(f.sos.checked)items.push(['緊急通知ボタン',2000,1000]);
+    if(wifi)items.push(['Wi-Fiプラン（専用ルーター）',2000,1000]);
+    var a=0,m=0,h='';
+    items.forEach(function(it){a+=it[1];m+=it[2];h+='<li><span>'+it[0]+'</span><span>'+it[1].toLocaleString('ja-JP')+'円 / 月'+it[2].toLocaleString('ja-JP')+'円</span></li>';});
+    document.getElementById('reslist').innerHTML=h;
+    document.getElementById('resinit').innerHTML=yen(a);
+    document.getElementById('resmon').innerHTML=yen(m);
+    document.getElementById('resmemo').textContent=(floor?'2階で電波が届きにくい場合は、ハブミニ2台目（+5,480円・月額0円）が必要になることがあります。':'')+'目安です（税込）。迷ったら、この結果のままLINEでご相談ください。';
+  }
+  f.addEventListener('change',calc);calc();
+})();
+</script>
 
-<!-- HOW -->
-<section class="how" id="how">
-  <div class="wrap">
-    <div class="sec-eyebrow">HOW IT WORKS</div>
-    <div class="sec-title">使い方はかんたん3ステップ</div>
-    <div class="stepper">
-      <div class="step">
-        <div class="step-circle">01</div>
-        <h3>センサーを箱から出して置くだけ</h3>
-        <p>工事や配線は不要です。説明書に従って設定をして、Wi-Fiに接続するだけ。その日から見守りが始まります。</p>
+<span id="pricing"></span>
+<section class="band" id="price" style="background:var(--gl)"><div class="in">
+  <h2>料金（税込）</h2>
+  <div class="price">
+    <div class="base">
+      <h3>基本セット</h3>
+      <div class="row">
+        <div><div class="lab">初期費用</div><div class="v">16,420<span>円</span></div></div>
+        <div><div class="lab">月額</div><div class="v">1,480<span>円</span></div></div>
       </div>
-      <div class="step">
-        <div class="step-circle">02</div>
-        <h3>センサーがそっと見守ります</h3>
-        <p>人感センサーが部屋の動きを、開閉センサーが玄関の開け閉めを検知します。難しい設定は必要ありません。</p>
-      </div>
-      <div class="step">
-        <div class="step-circle">03</div>
-        <h3>設定の条件でLINEに通知</h3>
-        <p>長時間動きがない、室温が高いなど、あらかじめ決めた条件になったときだけ、ご家族のLINEにそっと通知が届きます。</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- DASHBOARD PREVIEW -->
-<section class="preview">
-  <div class="wrap preview-grid">
-    <div class="preview-copy">
-      <div class="sec-title">専用画面で、<br>いつでも様子を確認</div>
-      <p>ご家族はブラウザから開くだけで、今日の見守り状況をひと目で確認できます。通知だけでなく、いつでも自分から様子を見に行けます。</p>
-    </div>
-    <div class="dash-card">
-      <div class="dash-row">
-        <span class="dash-label">現在の状態</span>
-        <span class="dash-pill"><span class="dot"></span>在宅</span>
-      </div>
-      <div class="dash-grid">
-        <div class="dash-cell"><div class="k">リビング</div><div class="v">07/13 19:48</div></div>
-        <div class="dash-cell"><div class="k">玄関</div><div class="v">07/13 08:15</div></div>
-        <div class="dash-cell"><div class="k">現在の室温</div><div class="v">27 ℃</div></div>
-        <div class="dash-cell"><div class="k">現在の湿度</div><div class="v">58 %</div></div>
-      </div>
-      <div class="dash-notif">
-        <div class="h">最近の通知</div>
-        <div class="dash-notif-item"><span class="dot"></span><span class="t">2026/07/13 06:34</span><span class="d">活動開始のお知らせ（今朝はじめての活動を検知）</span></div>
-        <div class="dash-notif-item alert"><span class="dot"></span><span class="t">2026/07/10 15:12</span><span class="d">熱中症注意（室温28℃・湿度62%）</span></div>
-        <div class="dash-notif-item"><span class="dot"></span><span class="t">2026/07/09 18:20</span><span class="d">人感を検知（在宅に更新）</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PRICING -->
-<section class="pricing" id="pricing">
-  <div class="wrap">
-    <div class="sec-eyebrow" style="color:#d7c9a3;">PRICING</div>
-    <div class="sec-title">料金プラン</div>
-    <p style="max-width:560px;margin:0 auto 40px;text-align:center;font-size:14px;color:#cdd6bd;line-height:1.9;">基本セットに、ご自宅の間取りや心配ごとに合わせてセンサーを追加できます。必要な構成は、オンライン面談・お電話でのご相談時に一緒に決めていきます。</p>
-    <div class="plan featured" style="max-width:400px;margin:0 auto;">
-      <div class="tag">基本セット</div>
-      <div class="pname">ひとり暮らし見守りセット</div>
-      <div class="price"><span class="num">¥1,480</span><span class="unit">/ 月（税込）</span></div>
-      <div class="desc">初期費用 16,420円（税込・機器代／初回登録手数料／送料込み）</div>
       <ul>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>Hub Mini・人感センサー・ドア開閉センサー 各1台</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>ご家族専用画面 人数無制限</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>異常時の通知 24時間対応</li>
+        <li>ハブミニ・人感センサー・開閉センサー 各1台</li>
+        <li>内訳：機器代12,440円＋初回登録手数料2,980円＋送料1,000円</li>
+        <li>機器はお客様のもの（返却不要）。設置費はかかりません</li>
+        <li>月額はお申し込みの30日後から</li>
       </ul>
-      <a href="#cta" class="btn">無料で相談する</a>
     </div>
-    <div class="options4" style="margin-top:28px;">
-      <div class="plan">
-        <div class="pname" style="font-size:15px;">人感センサーの追加</div>
-        <div class="price"><span class="num" style="font-size:20px;">+¥300</span><span class="unit">/ 月（税込）</span></div>
-        <div class="desc" style="min-height:auto;margin-bottom:0;">初期費用 +¥3,480。リビング・寝室など、見守りたい部屋を増やせます（最大3個まで）。</div>
-      </div>
-      <div class="plan">
-        <div class="pname" style="font-size:15px;">温湿度計の追加</div>
-        <div class="price"><span class="num" style="font-size:20px;">+¥300</span><span class="unit">/ 月（税込）</span></div>
-        <div class="desc" style="min-height:auto;margin-bottom:0;">初期費用 +¥1,980。室内の熱中症リスクをお知らせします。</div>
-      </div>
-      <div class="plan">
-        <div class="pname" style="font-size:15px;">開閉センサーの追加</div>
-        <div class="price"><span class="num" style="font-size:20px;">+¥300</span><span class="unit">/ 月（税込）</span></div>
-        <div class="desc" style="min-height:auto;margin-bottom:0;">初期費用 +¥3,480。玄関に加えて、勝手口など2か所目の出入り口も見守れます。</div>
-      </div>
-      <div class="plan">
-        <div class="pname" style="font-size:15px;">緊急通知ボタン</div>
-        <div class="price"><span class="num" style="font-size:20px;">+¥1,000</span><span class="unit">/ 月（税込）</span></div>
-        <div class="desc" style="min-height:auto;margin-bottom:0;">初期費用 +¥2,000。ボタンを押すと、ご家族に緊急の通知が届きます。</div>
-      </div>
-    </div>
-    <p class="pricing-note">ご契約後にセンサーを追加する場合は、追加登録料2,980円（個数によらず1回一律）がかかります。<br>初回の月額費用は、お申し込み日（利用開始日）の30日後に請求されます。</p>
-  </div>
-</section>
-
-<!-- FINAL CTA -->
-<section class="final" id="cta">
-  <div class="wrap">
-    <div class="card">
-      <h2>まずはお問い合わせから</h2>
-      <p class="sub">ご不明な点はお気軽にお問い合わせください。</p>
-      <div class="cta-row">
-        <a href="contact.html" class="btn btn-primary">無料で相談する</a>
-      </div>
+    <div>
+      <div class="scroll"><table>
+        <thead><tr><th>必要なものだけ追加</th><th style="text-align:right">初期</th><th style="text-align:right">月額</th></tr></thead>
+        <tbody>
+          <tr><td>人感センサー（最大3台）</td><td class="n">+3,480円</td><td class="n">+300円</td></tr>
+          <tr><td>開閉センサー</td><td class="n">+3,480円</td><td class="n">+300円</td></tr>
+          <tr><td>温湿度計</td><td class="n">+1,980円</td><td class="n">+300円</td></tr>
+          <tr><td>ハブミニ2台目</td><td class="n">+5,480円</td><td class="n">0円</td></tr>
+          <tr><td>緊急通知ボタン</td><td class="n">+2,000円</td><td class="n">+1,000円</td></tr>
+          <tr><td>Wi-Fiプラン（専用ルーター）</td><td class="n">+2,000円</td><td class="n">+1,000円</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">ご契約後に機器を追加する場合は、別途登録手数料2,980円がかかります。</p>
     </div>
   </div>
-</section>
+</div></section>
 
-<footer id="about">
-  <div class="wrap foot-inner">
-    <div class="foot-brand">
-      <img src="assets/lagunova-logo.png" alt="LAGUNOVA" style="height:20px;">
-      <p>ひとり暮らし見守りサービス「そっと」を運営しています。</p>
-    </div>
-    <div class="foot-cols">
-      <div class="foot-col">
-        <h4>サービス</h4>
-        <a href="#why">そっとについて</a>
-        <a href="#pricing">料金プラン</a>
-      </div>
-      <div class="foot-col">
-        <h4>規約・表記</h4>
-        <a href="terms.html">利用規約</a>
-        <a href="privacy.html">プライバシーポリシー</a>
-        <a href="tokusho.html">特定商取引法に基づく表記</a>
-      </div>
-    </div>
+<section class="band" id="flow"><div class="in">
+  <h2>お申し込みから見守り開始まで</h2>
+  <ol class="steps">
+    <li><div class="k">1</div><h3>お申し込み</h3><p>Webからそのまま、または迷ったらLINEで相談</p></li>
+    <li><div class="k">2</div><h3>機器のお届け</h3><p>約2週間</p></li>
+    <li><div class="k">3</div><h3>設置・LINE登録</h3><p>30〜60分。2.4GHzのWi-Fiが必要です</p></li>
+    <li><div class="k">4</div><h3>ご本人の同意書</h3><p>見守られる方の了解をいただきます</p></li>
+    <li><div class="k">5</div><h3>見守り開始</h3><p>翌朝から「今日も元気」が届きます</p></li>
+  </ol>
+</div></section>
+
+<section class="band" id="faq" style="background:var(--al)"><div class="in">
+  <h2>よくある質問</h2>
+  <div class="faq">
+    <div><h3>カメラはついていますか？</h3><p>ついていません。わかるのは人の動き、ドアの開け閉め、温度と湿度だけです。</p></div>
+    <div><h3>実家にWi-Fiがありません</h3><p>専用ルーターのWi-Fiプラン（初期+2,000円・月+1,000円）をご用意しています。</p></div>
+    <div><h3>設置は自分でできますか？</h3><p>置いて登録するだけで、30〜60分ほどです。工事はいりません。</p></div>
+    <div><h3>親以外も見守れますか？</h3><p>はい。祖父母やご親戚、お一人で暮らすご本人からのお申し込みもできます。</p></div>
+    <div><h3>異常があったら駆けつけてくれますか？</h3><p>駆けつけや自動の緊急通報はありません。ご家族のLINEにお知らせし、ご家族が連絡を取る仕組みです。</p></div>
   </div>
-  <div class="wrap foot-bottom">© 2026 LAGUNOVA</div>
-</footer>
+</div></section>
 
+<span id="cta"></span>
+<section class="band close" id="contact"><div class="in">
+  <h2>まずはLINEで、気軽にご相談ください</h2>
+  <p>「うちの親でも使える？」そんな質問からで大丈夫です。</p>
+  <div class="ctas"><a class="btn line" href="https://lin.ee/SkOM3Tc" target="_blank" rel="noopener">LINEで相談する</a><a class="btn ghost" href="apply.html" style="border-color:#fff;color:#fff">申し込む</a></div>
+</div></section>
 
-
-</body></html>
+<footer class="band" id="about"><div class="in">
+  <div><span class="logo" style="font-size:20px"><span class="m">みま</span><span class="k">活</span></span>｜ 運営：<a href="https://lagunova.net" style="color:inherit">LAGUNOVA</a></div>
+  <div>お問い合わせ：<a href="https://lin.ee/SkOM3Tc" target="_blank" rel="noopener" style="color:inherit">LINE公式アカウント</a>／<a href="contact.html" style="color:inherit">お問い合わせフォーム</a>／info@lagunova.net</div>
+  <div class="legal"><a href="terms.html">利用規約</a><a href="privacy.html">プライバシーポリシー</a><a href="tokusho.html">特定商取引法に基づく表記</a></div>
+</div></footer>
+</body>
+</html>
