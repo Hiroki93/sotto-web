@@ -1,0 +1,10 @@
+# Netlify用のセキュリティ設定（全ページ共通）
+# - 他サイトへの埋め込み禁止（なりすましページ・クリックジャッキング対策）
+# - ファイル種別の誤認防止、リンク元情報の最小化、カメラ等の機能を使わない宣言
+# 読み込み元（スクリプト・画像・フォント等）の制限はまだかけていない。デザイン刷新後に追加する予定
+/*
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'; base-uri 'self'; object-src 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()

@@ -568,6 +568,11 @@
         </div>
       </div>
 
+      <!-- スパム対策（ハニーポット）：人には見えない欄。ロボットだけが入力する。消さないこと -->
+      <div aria-hidden="true" style="position:absolute; left:-10000px; width:1px; height:1px; overflow:hidden;">
+        <label for="website">ウェブサイト（入力しないでください）</label>
+        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+      </div>
       <div class="submit-area">
         <div id="submit-error" style="display:none; margin-bottom:16px; padding:14px 18px; border-radius:var(--radius); background:#fee2e2; border:1px solid #fca5a5; color:#991b1b; font-size:0.85rem; text-align:left;"></div>
         <button type="submit" class="submit-btn" id="submit-btn">同意して申し込む →</button>
@@ -861,6 +866,7 @@
       important: document.getElementById('important').checked,
       terms: document.getElementById('terms').checked,
       consultation_ref: document.getElementById('consultation-ref').value,
+      website: document.getElementById('website').value, // ハニーポット
     };
 
     const btn = document.getElementById('submit-btn');
