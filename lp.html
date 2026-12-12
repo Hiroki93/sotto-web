@@ -131,6 +131,7 @@ footer .in{display:flex;gap:16px 32px;flex-wrap:wrap;justify-content:space-betwe
 .res .btn.line{background:#fff;color:var(--gd)}
 @media(max-width:600px){nav .links{display:none}.btn{width:100%}table{font-size:13px}th,td{padding:8px 8px}}
 footer .legal{display:flex;gap:8px 20px;flex-wrap:wrap;width:100%}footer .legal a{color:var(--sub)}
+.hint a,.price .note a{color:var(--gd);font-weight:700}.res .memo a{color:#fff;font-weight:700}
 </style>
 
 
@@ -232,18 +233,18 @@ footer .legal{display:flex;gap:8px 20px;flex-wrap:wrap;width:100%}footer .legal 
     <form class="qs" id="chkform">
       <fieldset class="q"><legend>① お住まいの広さは？</legend>
         <div class="opts">
-          <label><input type="radio" name="size" value="0" checked><span>ワンルーム〜1LDK</span></label>
-          <label><input type="radio" name="size" value="1"><span>2DK〜3LDK</span></label>
-          <label><input type="radio" name="size" value="2"><span>4LDK以上</span></label>
+          <label><input type="radio" name="size" value="0" checked><span>ワンルーム・1K・1DK</span></label>
+          <label><input type="radio" name="size" value="1"><span>1LDK〜2LDK</span></label>
+          <label><input type="radio" name="size" value="2"><span>3LDK以上・戸建て</span></label>
         </div>
-        <p class="hint">人感センサーは玄関から必ず通る場所と、ふだん過ごす部屋に置きます。広いほど台数を増やします。</p>
+        <p class="hint">人感センサーは玄関から必ず通る場所と、ふだん過ごす部屋に置きます。広いほど台数を増やします。<a href="/madori/">間取り別の置き場所を見る</a></p>
       </fieldset>
       <fieldset class="q"><legend>② 2階建てですか？</legend>
         <div class="opts">
           <label><input type="radio" name="floor" value="0" checked><span>平屋・マンション</span></label>
           <label><input type="radio" name="floor" value="1"><span>2階建て（2階も使う）</span></label>
         </div>
-        <p class="hint">2階も使う場合は人感センサーを1台追加します。電波が届きにくいときはハブミニ2台目が必要になることがあります。</p>
+        <p class="hint">2階も使う場合は人感センサーを1台追加します。電波が届きにくいときはハブ（中継器）の2台目が必要になることがあります。</p>
       </fieldset>
       <fieldset class="q"><legend>③ 玄関のほかに、よく使う出入口はありますか？</legend>
         <div class="opts">
@@ -273,6 +274,7 @@ footer .legal{display:flex;gap:8px 20px;flex-wrap:wrap;width:100%}footer .legal 
         <div><div class="lab">月額</div><div class="v" id="resmon"></div></div>
       </div>
       <p class="memo" id="resmemo">目安です（税込）。迷ったら、この結果のままLINEでご相談ください。</p>
+      <p class="memo"><a id="resmadori" href="/madori/">近い間取りの置き場所を見る</a></p>
       <div class="ctas"><a class="btn apply" href="apply.html">この構成で申し込む</a><a class="btn line" href="https://lin.ee/SkOM3Tc" target="_blank" rel="noopener">LINEで相談</a></div>
     </aside>
   </div>
@@ -284,9 +286,9 @@ footer .legal{display:flex;gap:8px 20px;flex-wrap:wrap;width:100%}footer .legal 
   function yen(n){return n.toLocaleString('ja-JP')+'<span>円</span>';}
   function calc(){
     var size=+f.size.value, floor=+f.floor.value, door=+f.door.value, wifi=+f.wifi.value;
-    var items=[['基本セット（ハブ・人感・開閉 各1台）',16420,1480]];
+    var items=[['ハブ（中継器）・開閉センサー・人感センサー 各1台',16420,1480]];
     var pir=Math.min(3,size+floor);
-    if(pir>0)items.push(['人感センサー 追加 ×'+pir,3480*pir,300*pir]);
+    if(pir>0)items.push(['人感センサー もう'+pir+'台',3480*pir,300*pir]);
     if(door)items.push(['開閉センサー 追加（勝手口など）',3480,300]);
     if(f.temp.checked)items.push(['温湿度計',1980,300]);
     if(f.sos.checked)items.push(['緊急通知ボタン',2000,1000]);
@@ -296,7 +298,8 @@ footer .legal{display:flex;gap:8px 20px;flex-wrap:wrap;width:100%}footer .legal 
     document.getElementById('reslist').innerHTML=h;
     document.getElementById('resinit').innerHTML=yen(a);
     document.getElementById('resmon').innerHTML=yen(m);
-    document.getElementById('resmemo').textContent=(floor?'2階で電波が届きにくい場合は、ハブミニ2台目（+5,480円・月額0円）が必要になることがあります。':'')+'目安です（税込）。迷ったら、この結果のままLINEでご相談ください。';
+    document.getElementById('resmemo').textContent=(pir===0?'人感センサー1台でも見守れます。もう1台足して水まわりの前にも置くと、より安心です（+3,480円・月+300円）。':'')+(floor?'2階で電波が届きにくい場合は、ハブ（中継器）の2台目（+5,480円・月額0円）が必要になることがあります。':'')+'目安です（税込）。迷ったら、この結果のままLINEでご相談ください。';
+    document.getElementById('resmadori').href='/madori/'+['#'+encodeURIComponent('ワンルーム'),'#'+encodeURIComponent('1LDK'),'#'+encodeURIComponent(floor?'戸建て':'3LDK')][size];
   }
   f.addEventListener('change',calc);calc();
 })();
@@ -307,26 +310,35 @@ footer .legal{display:flex;gap:8px 20px;flex-wrap:wrap;width:100%}footer .legal 
   <h2>料金（税込）</h2>
   <div class="price">
     <div class="base">
-      <h3>基本セット</h3>
+      <h3>月額1,480円から</h3>
       <div class="row">
-        <div><div class="lab">初期費用</div><div class="v">16,420<span>円</span></div></div>
-        <div><div class="lab">月額</div><div class="v">1,480<span>円</span></div></div>
+        <div><div class="lab">初期費用</div><div class="v">16,420<span>円〜</span></div></div>
+        <div><div class="lab">月額</div><div class="v">1,480<span>円〜</span></div></div>
       </div>
       <ul>
-        <li>ハブミニ・人感センサー・開閉センサー 各1台</li>
-        <li>内訳：機器代12,440円＋初回登録手数料2,980円＋送料1,000円</li>
+        <li>人感センサー1台の場合（ハブ（中継器）・開閉センサー・人感センサー 各1台）。内訳：機器代12,440円＋初回登録手数料2,980円＋送料1,000円</li>
+        <li>お住まいの広さに合わせて人感センサーを足すと、1台ごとに初期費用+3,480円・月額+300円です</li>
         <li>機器はお客様のもの（返却不要）。設置費はかかりません</li>
         <li>月額はお申し込みの30日後から</li>
       </ul>
     </div>
     <div>
       <div class="scroll"><table>
+        <thead><tr><th>間取りごとのおすすめ</th><th style="text-align:right">初期</th><th style="text-align:right">月額</th></tr></thead>
+        <tbody>
+          <tr><td>ワンルーム・1K・1DK<br><small>人感1台から（2台でより安心）</small></td><td class="n">16,420円〜</td><td class="n">1,480円〜</td></tr>
+          <tr><td>1LDK〜2LDK<br><small>人感2台</small></td><td class="n">19,900円〜</td><td class="n">1,780円〜</td></tr>
+          <tr><td>3LDK以上・戸建て<br><small>人感2〜3台</small></td><td class="n">19,900円〜</td><td class="n">1,780円〜</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note"><a href="/madori/">間取り別の置き場所を見る</a>（図で、どこに何台置くかを紹介しています）</p>
+      <div class="scroll"><table>
         <thead><tr><th>必要なものだけ追加</th><th style="text-align:right">初期</th><th style="text-align:right">月額</th></tr></thead>
         <tbody>
           <tr><td>人感センサー（最大3台）</td><td class="n">+3,480円</td><td class="n">+300円</td></tr>
           <tr><td>開閉センサー</td><td class="n">+3,480円</td><td class="n">+300円</td></tr>
           <tr><td>温湿度計</td><td class="n">+1,980円</td><td class="n">+300円</td></tr>
-          <tr><td>ハブミニ2台目</td><td class="n">+5,480円</td><td class="n">0円</td></tr>
+          <tr><td>ハブ（中継器）2台目</td><td class="n">+5,480円</td><td class="n">0円</td></tr>
           <tr><td>緊急通知ボタン</td><td class="n">+2,000円</td><td class="n">+1,000円</td></tr>
           <tr><td>Wi-Fiプラン（専用ルーター）</td><td class="n">+2,000円</td><td class="n">+1,000円</td></tr>
         </tbody>
