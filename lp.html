@@ -77,6 +77,7 @@ nav a{color:var(--ink);text-decoration:none}
 .b.l{background:var(--gl);align-self:flex-start;border-bottom-left-radius:4px}
 .b.r{background:var(--al);align-self:flex-end;border-bottom-right-radius:4px}
 .b small{display:block;color:var(--sub);font-size:13px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.btns span{background:#fff;border:1px solid var(--gd);color:var(--gd);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:700}
 .price{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:860px){.price{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
 .base{background:var(--ink);color:#fff;border-radius:24px;padding:28px}
@@ -367,6 +368,21 @@ footer .legal{display:flex;gap:8px 20px;flex-wrap:wrap;width:100%}footer .legal 
   </ol>
 </div></section>
 
+<section class="band" id="selfcheck"><div class="in talk">
+  <div>
+    <h2>動きが止まったら、まずご本人にLINEで</h2>
+    <p class="lead" style="margin:0">ご本人のLINEを登録していただくことで、みま活は、動きが止まったら、まずご本人のLINEに「お変わりありませんか？」とお送りします。ボタンひとつで「家にいます」「外出しています」と返せます。お返事がなければ、動きが止まってから指定の時間が経過したところで、ご家族にお知らせをお送りします。</p>
+    <p class="note">ご本人がご自身のスマートフォンでLINEを使っていることが条件です。指定の時間ははじめ2時間で、ご家庭ごとに変えられます。</p>
+  </div>
+  <div class="bub">
+    <small style="color:var(--sub)">① ご本人のLINEに届く</small>
+    <div class="b l"><small>みま活 10:30</small>〇〇さん、みま活です。<br>お変わりありませんか？<br>下のボタンを押してお知らせください。<div class="btns"><span>家にいます（元気です）</span><span>外出しています</span></div></div>
+    <small style="color:var(--sub);border-top:1px dashed var(--line);padding-top:12px">② ボタンひとつでお返事</small>
+    <div class="b r">家にいます（元気です）</div>
+    <div class="b l"><small>みま活</small>お知らせありがとうございます。どうぞゆっくりお過ごしください。</div>
+  </div>
+</div></section>
+
 <section class="band" id="faq" style="background:var(--al)"><div class="in">
   <h2>よくある質問</h2>
   <div class="faq">
@@ -374,6 +390,7 @@ footer .legal{display:flex;gap:8px 20px;flex-wrap:wrap;width:100%}footer .legal 
     <div><h3>実家にWi-Fiがありません</h3><p>専用ルーターのWi-Fiプラン（初期+2,000円・月+1,000円）をご用意しています。</p></div>
     <div><h3>設置は自分でできますか？</h3><p>置いて登録するだけで、30〜60分ほどです。工事はいりません。</p></div>
     <div><h3>親以外も見守れますか？</h3><p>はい。祖父母やご親戚、お一人で暮らすご本人からのお申し込みもできます。</p></div>
+    <div><h3>本人にも連絡がいきますか？</h3><p>ご本人のLINEを登録していただくと、動きが止まったときに、まずご本人のLINEに「お変わりありませんか？」とお送りします。ご本人がLINEを使っていることが条件です。登録しなくても見守りはご利用いただけます。</p></div>
     <div><h3>異常があったら駆けつけてくれますか？</h3><p>駆けつけや自動の緊急通報はありません。ご家族のLINEにお知らせし、ご家族が連絡を取る仕組みです。</p></div>
   </div>
 </div></section>
