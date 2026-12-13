@@ -1,0 +1,9 @@
+User-agent: *
+Disallow: /staff-simulator
+Disallow: /monitor-consent
+Disallow: /monitor-payment
+Disallow: /subject-consent
+Disallow: /subject-consent-web
+Disallow: /device-pledge
+
+Sitemap: https://lp.lagunova.net/sitemap.xml
