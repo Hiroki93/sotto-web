@@ -4,3 +4,7 @@
 
 # assets/内の同名ファイルと重複するルート直下の不要ファイル
 /sotto-logo.png
+
+# 検討中のドラフト（本番に出さない）
+/consent-redesign-draft.html
+/subject-consent-simple-draft.html

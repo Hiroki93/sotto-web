@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>モニターご利用のお客様 お支払い手続き｜そっと</title>
+<title>モニターご利用のお客様 お支払い手続き｜みま活</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -175,12 +177,36 @@
     .summary-row .value { text-align: left; }
   }
 </style>
+<style id="mimakatsu-theme">
+/* みま活：lp.html と同じ色・書体に合わせる上書き（2026-12） */
+:root{
+  --mk-ink:#3a3530;--mk-sub:#6b625a;--mk-g:#9dcd5a;--mk-gd:#5f8f25;--mk-gl:#eef6e2;--mk-o:#fe741c;--mk-a:#fd9f05;--mk-al:#fff1d6;--mk-bg:#fffaf0;--mk-line:#e9dfcd;
+  --primary:#fe741c;--primary-light:#fd9f05;--primary-pale:#fff1d6;--primary-mid:#e9dfcd;--accent:#5f8f25;
+  --purple:#fe741c;--purple-light:#fd9f05;--purple-pale:#fff1d6;--green:#5f8f25;--green-pale:#eef6e2;
+  --text:#3a3530;--navy:#3a3530;--muted:#6b625a;--gray:#6b625a;--gray-light:#fffaf0;
+  --bg:#fffaf0;--border:#e9dfcd;
+  --amber:#8a4b00;--amber-bg:#fff1d6;--amber-border:#fd9f05;
+  --font-display:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;
+}
+body{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;font-weight:500;color:var(--mk-ink)}
+h1,h2,h3,h4{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;font-weight:900}
+input,select,textarea,button{font-family:inherit}
+nav{background:color-mix(in srgb,var(--mk-bg) 92%,transparent);border-bottom:1px solid var(--mk-line)}
+.hero{background:var(--mk-gl)}
+.mk-logo{font-weight:900;font-size:26px;letter-spacing:.02em;line-height:1.2;text-decoration:none;white-space:nowrap}
+.mk-logo .m{color:var(--mk-g)}.mk-logo .k{color:var(--mk-o)}
+footer.mk-foot{background:transparent;color:var(--mk-sub);font-size:14px;padding:28px max(5vw,16px);border-top:1px solid var(--mk-line);margin-top:0}
+footer.mk-foot .in{max-width:1120px;margin:0 auto;display:flex;gap:16px 32px;flex-wrap:wrap;justify-content:space-between}
+footer.mk-foot a{color:inherit}
+footer.mk-foot .legal{display:flex;gap:8px 20px;flex-wrap:wrap;width:100%}
+footer.mk-foot .legal a{color:var(--mk-sub)}
+</style>
 </head>
 <body>
 
 <nav>
   <span class="nav-logo">
-    <img src="assets/sotto-logo.png" alt="そっと ひとり暮らし見守りサービス">
+    <span class="mk-logo"><span class="m">みま</span><span class="k">活</span></span>
   </span>
 </nav>
 
@@ -206,7 +232,7 @@
 
       <div class="step-label"><div class="step-num">1</div><h2>お申し込み内容のご確認</h2></div>
       <div class="summary-card">
-        <div class="summary-title"><span id="customer-name"></span> 様</div>
+        <div class="summary-title">顧客番号 <span id="customer-number-label"></span> のご契約内容</div>
         <div class="summary-note">現在ご利用中の構成をもとに、月額プランの内容をご確認ください。特定商取引法に基づき、お支払い前に必ずご確認いただく事項です。</div>
 
         <div class="summary-row">
@@ -232,7 +258,7 @@
         <div class="important-note">利用規約第9条（免責事項）から、特にご理解いただきたい内容を抜粋しています。</div>
 
         <div class="important-callout">
-          「そっと」は異常の"可能性"をお知らせする補助的な見守りツールです。24時間365日の完全な監視や、緊急時の駆けつけ・救助・医療対応を保証するものではありません。
+          「みま活」は異常の"可能性"をお知らせする補助的な見守りツールです。24時間365日の完全な監視や、緊急時の駆けつけ・救助・医療対応を保証するものではありません。
         </div>
 
         <div class="important-block">
@@ -289,28 +315,11 @@
 
 </main>
 
-<footer>
-  <div class="wrap foot-inner">
-    <div class="foot-brand">
-      <img src="assets/lagunova-logo.png" alt="LAGUNOVA" style="height:20px;">
-      <p>ひとり暮らし見守りサービス「そっと」を運営しています。</p>
-    </div>
-    <div class="foot-cols">
-      <div class="foot-col">
-        <h4>サービス</h4>
-        <a href="lp.html#why" target="_blank">そっとについて</a>
-        <a href="lp.html#pricing" target="_blank">料金プラン</a>
-      </div>
-      <div class="foot-col">
-        <h4>規約・表記</h4>
-        <a href="terms.html" target="_blank">利用規約</a>
-        <a href="privacy.html" target="_blank">プライバシーポリシー</a>
-        <a href="tokusho.html" target="_blank">特定商取引法に基づく表記</a>
-      </div>
-    </div>
-  </div>
-  <div class="wrap foot-bottom">© 2026 LAGUNOVA</div>
-</footer>
+<footer class="mk-foot"><div class="in">
+  <div><span class="mk-logo" style="font-size:20px"><span class="m">みま</span><span class="k">活</span></span>｜ 運営：<a href="https://lagunova.net">LAGUNOVA</a></div>
+  <div>お問い合わせ：<a href="https://lin.ee/SkOM3Tc" target="_blank" rel="noopener">LINE公式アカウント</a>／<a href="contact.html">お問い合わせフォーム</a></div>
+  <div class="legal"><a href="terms.html" target="_blank">利用規約</a><a href="privacy.html" target="_blank">プライバシーポリシー</a><a href="tokusho.html" target="_blank">特定商取引法に基づく表記</a></div>
+</div></footer>
 
 <script>
   const API_BASE = 'https://sotto-apply-backend-production.up.railway.app';
@@ -358,7 +367,8 @@
       if (!res.ok || !data.ok) {
         throw new Error((data.errors && data.errors[0]) || '取得に失敗しました');
       }
-      document.getElementById('customer-name').textContent = data.name;
+      // 個人情報保護のため氏名は表示しない（サーバーも返さない）。顧客番号だけを表示する
+      document.getElementById('customer-number-label').textContent = customerNumber;
       document.getElementById('monthly-value').textContent = `${data.monthly.toLocaleString()}円（税込）/ 月`;
       renderOptionList(data.options);
       document.getElementById('loading-screen').style.display = 'none';
