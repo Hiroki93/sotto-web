@@ -6,4 +6,4 @@ Disallow: /subject-consent
 Disallow: /subject-consent-web
 Disallow: /device-pledge
 
-Sitemap: https://lp.lagunova.net/sitemap.xml
+Sitemap: https://mimakatsu.lagunova.net/sitemap.xml
