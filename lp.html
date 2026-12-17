@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>みま活｜離れて暮らす親の見守り（カメラなし・置くだけ）</title>
-<meta name="description" content="離れて暮らす親の「いつもどおり」をセンサーが見守り、毎朝LINEで「今日も元気」をお知らせ。カメラなし・工事不要。月1,480円から。">
-<meta property="og:title" content="みま活｜離れて暮らす親の見守り">
+<title>みま活｜一人暮らしの親の見守り（カメラなし・置くだけ）</title>
+<meta name="description" content="離れて暮らす一人暮らしの親を、センサーが見守り、毎朝LINEで「今日も元気」をお知らせ。動きが止まったら、ご本人のLINEに安否確認も。カメラなし・工事不要。月1,480円から。">
+<meta property="og:title" content="みま活｜一人暮らしの親の見守り">
 <meta property="og:description" content="センサーが静かに見守り、毎朝LINEで「今日も元気」。カメラなし・工事不要。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mimakatsu.lagunova.net/">
@@ -58,6 +58,7 @@ nav a{color:var(--ink);text-decoration:none}
 .scene svg{display:block;width:100%;height:auto}
 .worries{background:var(--al)}
 .grid3{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+@media(min-width:700px){.worries{grid-template-columns:1fr 1fr}}
 .worry{background:var(--card);border-radius:20px;padding:22px 24px;font-size:17px;font-weight:700;position:relative}
 .worry::before{content:"";position:absolute;left:28px;bottom:-12px;border:12px solid transparent;border-top-color:var(--card);border-bottom:0}
 .answer{margin-top:34px;font-size:clamp(20px,2.4vw,26px);font-weight:900}
@@ -195,7 +196,8 @@ footer .legal{display:flex;gap:8px 20px;flex-wrap:wrap;width:100%}footer .legal 
 
 <section class="band worries"><div class="in">
   <h2>こんなこと、ありませんか？</h2>
-  <div class="grid3">
+  <div class="grid3 worries">
+    <div class="worry">一人暮らしの親が、家で倒れていないか心配</div>
     <div class="worry">電話に出ないと、何かあったのかと不安になる</div>
     <div class="worry">見守りカメラは、親がいやがりそう</div>
     <div class="worry">毎日電話するのは、お互いに少し負担</div>
@@ -370,7 +372,7 @@ footer .legal{display:flex;gap:8px 20px;flex-wrap:wrap;width:100%}footer .legal 
 
 <section class="band" id="selfcheck"><div class="in talk">
   <div>
-    <h2>動きが止まったら、まずご本人にLINEで</h2>
+    <h2>動きが止まったら、まずご本人にLINEで安否確認</h2>
     <p class="lead" style="margin:0">ご本人のLINEを登録していただくことで、みま活は、動きが止まったら、まずご本人のLINEに「お変わりありませんか？」とお送りします。ボタンひとつで「家にいます」「外出しています」と返せます。お返事がなければ、動きが止まってから指定の時間が経過したところで、ご家族にお知らせをお送りします。</p>
     <p class="note">ご本人がご自身のスマートフォンでLINEを使っていることが条件です。指定の時間ははじめ2時間で、ご家庭ごとに変えられます。</p>
   </div>
