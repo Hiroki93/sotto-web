@@ -1,4 +1,7 @@
 # 旧URL（lp.lagunova.net）に来た人は新URLへ恒久転送（検索の評価も引き継ぐ）
 https://lp.lagunova.net/*  https://mimakatsu.lagunova.net/:splat  301!
 http://lp.lagunova.net/*   https://mimakatsu.lagunova.net/:splat  301!
+# トップと同じ中身の /lp.html・/lp は / にまとめる（同じページが2つあると検索の評価が分かれるため）
+/lp.html  /  301!
+/lp       /  301!
 /  /lp.html  200
