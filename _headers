@@ -8,3 +8,16 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+
+# 同意書・モニター用・スタッフ用のページは検索結果に出さない
+# （robots.txt の Disallow だと巡回は止まるが、URLだけ検索に出ることがあるため、こちらで指定）
+/monitor-consent*
+  X-Robots-Tag: noindex
+/monitor-payment*
+  X-Robots-Tag: noindex
+/subject-consent*
+  X-Robots-Tag: noindex
+/device-pledge*
+  X-Robots-Tag: noindex
+/staff-simulator*
+  X-Robots-Tag: noindex
