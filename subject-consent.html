@@ -177,6 +177,7 @@ footer.mk-foot .legal a{color:var(--mk-sub)}
 <style id="page2-print">
 /* 2枚目（AIの利用・署名）だけを写真で提出してもらうため、印刷では5.から2枚目にする（2026-12） */
 .page2-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-weight: 700; font-size: 0.85rem; border-bottom: 2px solid var(--primary); padding-bottom: 4px; margin: 28px 0 6px; }
+.small-note { font-size: 0.74rem; color: var(--muted); }
 .page2-note { font-size: 0.78rem; color: var(--muted); margin-bottom: 14px; }
 @media print {
   .page2-head { break-before: page; page-break-before: always; margin-top: 0; font-size: 0.82rem; }
@@ -252,12 +253,12 @@ footer.mk-foot .legal a{color:var(--mk-sub)}
   <p class="page2-note">※ 2枚目（このページ）を写真に撮り、専用ページから提出してください。1枚目はお手元で保管してください。</p>
 
   <div class="section">
-    <h2>5. 毎朝のお知らせへのAIの利用（任意）</h2>
-    <p>毎朝のお知らせに添える短い文章の作成に、AI（米国 Anthropic 社のサービス）を利用しています。ふだんはお住まいの都道府県の天気・日付だけを渡して作ります。</p>
-    <p>下の □ に印を付けていただいた場合に限り、前日の家の中の動きの大まかな傾向（お出かけの有無を含む）も渡し、話題に添えます。お名前・ご住所・連絡先・センサーの記録そのものは渡しません。</p>
+    <h2>5. 毎朝のお知らせの「ひとこと」（ご希望の方のみ）</h2>
+    <p>毎朝のお知らせには、天気や季節の話題をそえた短い「ひとこと」が付きます。ご希望の場合は、前日の様子（よく動いていた・お出かけがあった など）にもふれた、より身近なひとことにできます。</p>
+    <p class="small-note">※ ひとことの文章づくりには AI サービス（提供元：米国 Anthropic 社）を使います。渡すのは天気・日付と、ご希望の場合の前日の大まかな様子だけで、お名前・ご住所・連絡先・センサーの記録そのものは渡しません。</p>
     <div class="agree-box">
       <ul style="list-style:none;padding-left:0;">
-        <li>□ 前日の動きの大まかな傾向をAIに渡すことに同意します（印がなければ渡しません）</li>
+        <li>□ 前日の様子にもふれた「ひとこと」を希望する（印がなければ、天気・季節の話題だけになります）</li>
       </ul>
     </div>
   </div>
