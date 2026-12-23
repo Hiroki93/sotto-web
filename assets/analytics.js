@@ -1,8 +1,8 @@
 // Googleアナリティクス（GA4）の計測。lp / apply / contact / madori の4ページで読み込む。
 // 同意書・モニター用・スタッフ用ページには入れない。
 (function () {
-  // GA4の測定ID（G-で始まる）。空のあいだは何も計測しない
-  var ID = '';
+  // GA4の測定ID（プロパティ「みま活」のウェブストリーム）。空にすると計測が止まる
+  var ID = 'G-SED4MM8VEC';
 
   window.mmTrack = function () {};
   // 確認用プレビューや手元の表示は数えない
