@@ -148,7 +148,7 @@ footer.mk-foot .legal a{color:var(--mk-sub)}
     <h2>割引</h2>
     <div class="group">
       <label class="check"><input type="checkbox" id="waive-fee"> 初回登録手数料（2,980円）を無料にする</label>
-      <div class="hint">見積もり用の表示です。実際の申込みに反映するには、相談管理シートのP列（初回登録手数料の免除）に「1」を入力してください。</div>
+      <div class="hint" id="waive-hint">見積もり用の表示です。実際の申込みに反映するには、相談管理シートのP列（初回登録手数料の免除）に「1」を入力してください。</div>
     </div>
   </div>
 
@@ -213,6 +213,7 @@ footer.mk-foot .legal a{color:var(--mk-sub)}
   const BASE_INITIAL = 16420;   // 基本セット機器代12,440＋初回登録手数料2,980＋送料1,000
   const BASE_MONTHLY = 1480;
   const REGISTRATION_FEE = 2980; // 初回登録手数料（免除できる）
+  const REGISTRATION_FEE_CAMPAIGN = true; // 無料キャンペーン。backend/index.js の同名の設定とそろえる
   const SENSOR_PRICE = 3480;    // 人感・開閉センサー本体代（買い取り）
   const HUMIDITY_PRICE = 1980;
   const HUB_PRICE = 5480;
@@ -263,6 +264,13 @@ footer.mk-foot .legal a{color:var(--mk-sub)}
     document.getElementById('t-initial').textContent = yen(initial);
     document.getElementById('t-monthly').textContent = yen(monthly) + ' / 月';
 
+  }
+
+  if (REGISTRATION_FEE_CAMPAIGN) {
+    const waiveBox = document.getElementById('waive-fee');
+    waiveBox.checked = true;
+    waiveBox.disabled = true;
+    document.getElementById('waive-hint').textContent = 'キャンペーン中のため、すべてのお申し込みで無料です。相談管理シートのP列への入力はいりません。';
   }
 
   document.querySelectorAll('select, input[type="checkbox"]').forEach((el) => el.addEventListener('change', update));

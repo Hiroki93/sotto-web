@@ -479,12 +479,12 @@ footer.mk-foot .legal a{color:var(--mk-sub)}
         <div class="summary-note">特定商取引法に基づき、契約前に必ずご確認いただく事項です。</div>
 
         <div class="summary-row">
-          <span class="label">初期費用（基本セット機器代・初回登録手数料・送料）</span>
-          <span class="value">16,420円（税込）</span>
+          <span class="label">初期費用（基本セット機器代・送料）</span>
+          <span class="value">13,440円（税込）</span>
         </div>
-        <div class="summary-row" id="row-waive" style="display:none;">
-          <span class="label">初回登録手数料の免除</span>
-          <span class="value">−2,980円（税込）</span>
+        <div class="summary-row">
+          <span class="label">初回登録手数料</span>
+          <span class="value" id="sum-fee">0円（キャンペーン中）</span>
         </div>
         <div class="summary-row">
           <span class="label">追加センサー本体代（人感センサー 3,480円×個数、買い取り）</span>
@@ -521,7 +521,7 @@ footer.mk-foot .legal a{color:var(--mk-sub)}
 
         <div class="summary-total">
           <span class="label">本日のお支払い（初期費用）</span>
-          <span class="value" id="sum-today">16,420円</span>
+          <span class="value" id="sum-today">13,440円</span>
         </div>
         <div class="form-hint" style="margin-top:6px;">初回の月額費用は、お申し込み日（利用開始日）の<strong>30日後</strong>に請求されます。本日のお支払いは初期費用のみです。</div>
 
@@ -716,7 +716,7 @@ footer.mk-foot .legal a{color:var(--mk-sub)}
     const hasEmergencyButton = document.getElementById('extra-emergency-button').checked;
     const hasWifi = document.getElementById('extra-wifi').checked;
 
-    const baseInitial = 16420; // 基本セット機器代12,440（Hub5,480+人感3,480+開閉3,480）+登録手数料2,980+送料1,000
+    const baseInitial = 13440; // 基本セット機器代12,440（Hub5,480+人感3,480+開閉3,480）+送料1,000
     const extraSensorCount = extraMotion + (hasExtraDoor ? 1 : 0);
     const extraHardware = extraSensorCount * 3480; // 追加の人感・開閉センサー本体代（買い取り）。今回のお申し込み分には追加登録料はかからない
     const extraHumidityCost = hasHumidity ? 1980 : 0; // 温湿度計本体代（買い取り）
@@ -728,11 +728,12 @@ footer.mk-foot .legal a{color:var(--mk-sub)}
       + (hasEmergencyButton ? 1000 : 0)
       + (hasWifi ? 1000 : 0);
     // 初回の月額費用は申込日の30日後に請求されるため、本日の支払いには含めない
-    // 免除の有無はスタッフが相談管理シートで指定したもの。表示用で、実際の請求額はサーバー側で決まる
-    const waive = feeWaived ? 2980 : 0;
-    const today = baseInitial - waive + extraHardware + extraHumidityCost + extraHub + extraEmergencyInitial + extraWifiInitial;
+    // 手数料の有無は表示用で、実際の請求額はサーバー側で決まる（feeWaivedはスタッフが相談管理シートで指定したもの）
+    const registrationFee = (REGISTRATION_FEE_CAMPAIGN || feeWaived) ? 0 : 2980;
+    const today = baseInitial + registrationFee + extraHardware + extraHumidityCost + extraHub + extraEmergencyInitial + extraWifiInitial;
 
-    document.getElementById('row-waive').style.display = feeWaived ? 'flex' : 'none';
+    document.getElementById('sum-fee').textContent = REGISTRATION_FEE_CAMPAIGN ? '0円（キャンペーン中）'
+      : feeWaived ? '0円（免除）' : '2,980円（税込）';
     document.getElementById('sum-extra-hw').textContent = (extraMotion * 3480).toLocaleString() + '円（税込）';
     document.getElementById('sum-extra-humidity').textContent = extraHumidityCost.toLocaleString() + '円（税込）';
     document.getElementById('sum-extra-hub').textContent = extraHub.toLocaleString() + '円（税込）';
@@ -745,6 +746,7 @@ footer.mk-foot .legal a{color:var(--mk-sub)}
 
   const CONSULTATION_API_URL = 'https://sotto-apply-backend-production.up.railway.app/api/consultation-plan';
 
+  const REGISTRATION_FEE_CAMPAIGN = true; // 初回登録手数料の無料キャンペーン。backend/index.js の同名の設定とそろえる
   let feeWaived = false; // 初回登録手数料の免除（相談管理シートのスタッフ指定。APIから受け取る）
 
   function applyOptionFlags(opts) {
