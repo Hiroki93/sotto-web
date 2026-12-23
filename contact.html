@@ -259,6 +259,7 @@ footer.mk-foot a{color:inherit}
 footer.mk-foot .legal{display:flex;gap:8px 20px;flex-wrap:wrap;width:100%}
 footer.mk-foot .legal a{color:var(--mk-sub)}
 </style>
+<script src="/assets/analytics.js"></script>
 </head>
 <body>
 
@@ -472,6 +473,7 @@ footer.mk-foot .legal a{color:var(--mk-sub)}
           btn.textContent = '送信する';
           return;
         }
+        window.mmTrack && window.mmTrack('generate_lead'); // アクセス解析（入力内容は送らない）
         document.getElementById('consult-ref').textContent = data.consultRef || '';
         document.getElementById('form-area').style.display = 'none';
         document.getElementById('success-screen').style.display = 'block';

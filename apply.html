@@ -288,6 +288,7 @@ footer.mk-foot a{color:inherit}
 footer.mk-foot .legal{display:flex;gap:8px 20px;flex-wrap:wrap;width:100%}
 footer.mk-foot .legal a{color:var(--mk-sub)}
 </style>
+<script src="/assets/analytics.js"></script>
 </head>
 <body>
 
@@ -901,6 +902,7 @@ footer.mk-foot .legal a{color:var(--mk-sub)}
           btn.textContent = '同意して申し込む →';
           return;
         }
+        window.mmTrack && window.mmTrack('apply_submit'); // アクセス解析（入力内容は送らない）
         if (data.checkoutUrl) {
           window.location.href = data.checkoutUrl;
           return;
