@@ -1,4 +1,4 @@
-// Googleアナリティクス（GA4）の計測。lp / apply / contact / madori の4ページで読み込む。
+// Googleアナリティクス（GA4）の計測。lp / apply / contact / madori / line の5ページで読み込む。
 // 同意書・モニター用・スタッフ用ページには入れない。
 (function () {
   // GA4の測定ID（プロパティ「みま活」のウェブストリーム）。空にすると計測が止まる
@@ -53,9 +53,9 @@
   // 名前・電話番号などフォームの入力内容は渡さないこと
   window.mmTrack = function (name, data) { gtag('event', name, data || {}); };
 
-  // LINE相談へのリンク
+  // LINE相談へのリンク（line.html は開いた時点で数えるので除く）
   document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href*="lin.ee/"]');
+    var a = e.target.closest && e.target.closest('a[href*="lin.ee/"]:not([data-counted])');
     if (a) window.mmTrack('line_click', { link_text: a.textContent.trim().slice(0, 60) });
   });
 

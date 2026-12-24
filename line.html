@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LINEで相談する｜みま活</title>
+<meta name="robots" content="noindex">
+<!-- インスタのプロフィールなどからLINE相談へ直接進む人を数えるための中継ページ。
+     使い方：/line?utm_source=instagram&utm_medium=social -->
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fffaf0;color:#3a3530;font:16px/1.7 system-ui,sans-serif;text-align:center}
+main{padding:24px}
+a{display:inline-block;margin-top:12px;padding:14px 28px;border-radius:999px;background:#06c755;color:#fff;font-weight:700;text-decoration:none}
+</style>
+<script src="/assets/analytics.js"></script>
+</head>
+<body>
+<main>
+  <p>みま活のLINE相談窓口を開いています。</p>
+  <p>開かないときは、下のボタンを押してください。</p>
+  <a id="go" href="https://lin.ee/SkOM3Tc" data-counted>LINEで相談する</a>
+</main>
+<script>
+(function () {
+  var url = document.getElementById('go').href, moved = false;
+  function go() { if (!moved) { moved = true; location.replace(url); } }
+  // 記録が終わったら移動する。記録できない環境でも2秒で必ず移動する
+  setTimeout(go, 2000);
+  window.mmTrack && window.mmTrack('line_click', { link_text: 'プロフィールから直接', event_callback: go });
+})();
+</script>
+</body>
+</html>
