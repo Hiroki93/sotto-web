@@ -298,13 +298,17 @@ footer.mk-foot .legal a{color:var(--mk-sub)}
   </span>
 </nav>
 
-<div class="hero">
+<div class="hero" id="hero">
   <div class="hero-badge">お申し込み</div>
   <h1>サービス利用のお申し込み</h1>
   <p>オンライン面談・お電話でのご相談内容をもとに、以下からお申し込みいただけます。ご契約者・見守り対象者の情報をご入力のうえ、お申し込み内容をご確認いただき、利用規約に同意してお申し込みください。</p>
 </div>
 
 <main>
+
+  <div id="payment-cancelled-notice" role="alert" style="display:none; max-width:760px; margin:0 auto 24px; padding:14px 20px; border-radius:var(--radius); background:#fee2e2; border:1px solid #fca5a5; color:#991b1b; font-size:0.9rem; text-align:center;">
+    お手続きがキャンセルされました。内容をご確認のうえ、再度お申し込みください。
+  </div>
 
   <div id="consult-ref-banner" style="display:none; max-width:760px; margin:0 auto 24px; background:var(--primary-pale); border:1.5px solid var(--primary-mid); border-radius:var(--radius); padding:14px 20px; font-size:0.85rem; color:var(--text); text-align:center;">
     ご相談番号：<strong id="consult-ref-value"></strong>　この番号が、面談・お電話でお伝えした番号と一致しているかご確認ください。
@@ -808,12 +812,15 @@ footer.mk-foot .legal a{color:var(--mk-sub)}
     const payment = params.get('payment');
 
     if (payment === 'success') {
+      document.getElementById('hero').style.display = 'none'; // 申込前の案内は、お支払い後の画面には出さない
       document.getElementById('form-area').style.display = 'none';
       document.getElementById('success-screen').style.display = 'block';
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else if (payment === 'cancelled') {
-      showSubmitError('お手続きがキャンセルされました。内容をご確認のうえ、再度お申し込みください。');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      // 送信ボタン横のエラー欄はページのかなり下にあるため、見出しのすぐ下に出して、そこまで移動する
+      const notice = document.getElementById('payment-cancelled-notice');
+      notice.style.display = 'block';
+      notice.scrollIntoView({ block: 'center' });
     }
   }
 
