@@ -98,7 +98,7 @@
     padding: 2px 7px; border-radius: 4px;
   }
 
-  input[type="text"], input[type="email"], input[type="tel"], select {
+  input[type="text"], input[type="email"], input[type="tel"], input[type="date"], select {
     width: 100%; padding: 12px 14px; border: 1.5px solid var(--border);
     border-radius: 8px; font-size: 0.95rem; font-family: inherit;
     color: var(--text); background: var(--bg); outline: none;
@@ -138,6 +138,16 @@
     border-color: var(--primary); background: var(--primary-pale);
     color: var(--primary); font-weight: 700;
   }
+
+  /* ── 同意の記入前の確認 ── */
+  .consent-info {
+    background: var(--primary-pale); border-radius: var(--radius);
+    padding: 16px 20px; font-size: 0.85rem;
+  }
+  .consent-info h3 { font-size: 0.9rem; font-weight: 800; color: var(--primary); margin-bottom: 6px; }
+  .consent-info ul { padding-left: 20px; }
+  .consent-info li { margin-bottom: 4px; }
+  .consent-fields { display: flex; flex-direction: column; gap: 22px; margin: 22px 0; }
 
   .same-address-check {
     display: flex; align-items: center; gap: 10px; font-size: 0.85rem; color: var(--text); font-weight: 500;
@@ -259,7 +269,7 @@
     .hero { padding: 36px 20px; }
     main { padding: 36px 16px 60px; }
     .form-card, .summary-card { padding: 24px 20px; }
-    .form-row { grid-template-columns: 1fr; }
+    .form-row, .method-grid { grid-template-columns: 1fr; }
     .summary-row { flex-direction: column; gap: 2px; }
     .summary-row .value { text-align: left; }
   }
@@ -395,12 +405,63 @@ footer.mk-foot .legal a{color:var(--mk-sub)}
       <!-- STEP 3: 見守り対象者ご本人の同意 -->
       <div class="step-label"><div class="step-num">3</div><h2>見守り対象者ご本人の同意</h2></div>
       <div class="form-card">
-        <div class="form-hint" style="margin-bottom:14px;">センサー設置・データ取得について、見守り対象者ご本人へ説明し同意を得たうえでお申し込みください。ご本人が署名した同意書は、機器に同梱してお送りしますので、設置後に家族向けWeb（利用画面）からご提出いただきます。ご本人の同意書のご提出が確認できるまで、見守り機能は開始されません。</div>
+        <div class="form-hint" style="margin-bottom:14px;">センサー設置・データ取得について、見守り対象者ご本人へ説明し、同意を得たうえで、その内容をご記入ください。設置の日に、ご本人に開始ボタンを押していただきます。</div>
+
+        <div class="consent-info">
+          <h3>記入前にご確認ください</h3>
+          <ul>
+            <li>見守り対象者ご本人に対し、センサー設置・取得するデータの種類・利用目的をご説明いただいたうえでご記入ください。</li>
+            <li>カメラ・マイクは使用せず、取得するのは「動きの有無」「ドアの開閉」「室内の温度・湿度」のみである旨も、あわせてご説明ください。</li>
+            <li>ご本人が説明を理解し、同意されたことを確認してからお申し込みください。</li>
+          </ul>
+        </div>
+
+        <!-- subject-consent-web.html と同じ項目。お名前・続柄は STEP 1・2 の入力を使うため、ここでは聞かない -->
+        <div class="consent-fields">
+          <div class="form-group">
+            <label for="consent-date">ご本人が同意された日<span class="required">必須</span></label>
+            <input type="date" id="consent-date" name="consent_date" required>
+          </div>
+
+          <div class="form-group">
+            <label>同意を取得した方法<span class="required">必須</span></label>
+            <div class="method-grid">
+              <div class="method-item">
+                <input type="radio" name="consent_method" id="method-visit" value="訪問して口頭で説明" required>
+                <label for="method-visit">🏠 訪問して口頭で説明</label>
+              </div>
+              <div class="method-item">
+                <input type="radio" name="consent_method" id="method-phone" value="電話で説明">
+                <label for="method-phone">📞 電話で説明</label>
+              </div>
+              <div class="method-item">
+                <input type="radio" name="consent_method" id="method-video" value="ビデオ通話で説明">
+                <label for="method-video">💻 ビデオ通話で説明</label>
+              </div>
+              <div class="method-item">
+                <input type="radio" name="consent_method" id="method-other" value="その他">
+                <label for="method-other">✉️ その他</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="consent-explanation">説明した内容<span class="required">必須</span></label>
+            <textarea id="consent-explanation" name="consent_explanation" maxlength="1000" placeholder="例：センサーを玄関とリビングに設置すること、動き・ドアの開閉・室温のみを取得しカメラやマイクは使わないこと、家族が見守り目的で確認することを説明した。" required></textarea>
+            <span class="form-hint">設置場所・取得するデータの種類・利用目的について、実際に説明した内容を具体的にご記入ください。</span>
+          </div>
+
+          <div class="form-group">
+            <label for="consent-reaction">ご本人の様子・反応<span class="required">必須</span></label>
+            <textarea id="consent-reaction" name="consent_reaction" maxlength="1000" placeholder="例：説明にうなずき、「見てもらえるなら安心」と話していた。特に拒否や不安な様子はなかった。" required></textarea>
+            <span class="form-hint">同意・拒否の別だけでなく、実際の様子を事実ベースでご記入ください。</span>
+          </div>
+        </div>
 
         <div class="terms-check" style="margin-top:0;">
           <input type="checkbox" id="consent-declare" name="consent_declare" required>
           <div class="terms-check-text">
-            私（契約者）は、見守り対象者ご本人に対し、本サービスのためのセンサー設置およびセンサーデータ（動き・ドアの開閉・室温のみ。カメラ・マイクは使用しません）の取得・家族への共有について説明し、ご本人の同意を得ていること、および、見守りの開始までにご本人が署名した同意書を提出することを表明し、保証します。この表明・保証の内容に虚偽があった場合、それにより当事業者に生じた損害について、私が責任を負うものとします。
+            私（契約者）は、見守り対象者ご本人に対し、本サービスのためのセンサー設置およびセンサーデータ（動き・ドアの開閉・室温のみ。カメラ・マイクは使用しません）の取得・家族への共有について説明し、ご本人の同意を得ていること、および、上記の記入内容が事実であることを表明し、保証します。この表明・保証の内容に虚偽があった場合、それにより当事業者に生じた損害について、私が責任を負うものとします。
           </div>
         </div>
       </div>
@@ -826,6 +887,11 @@ footer.mk-foot .legal a{color:var(--mk-sub)}
 
   const API_URL = 'https://sotto-apply-backend-production.up.railway.app/api/apply';
 
+  // 今日の日付（YYYY-MM-DD、日本時間）
+  function todayString() {
+    return new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  }
+
   function showSubmitError(message) {
     const box = document.getElementById('submit-error');
     box.textContent = message;
@@ -859,6 +925,11 @@ footer.mk-foot .legal a{color:var(--mk-sub)}
       return;
     }
 
+    if (document.getElementById('consent-date').value > todayString()) {
+      alert('「ご本人が同意された日」には、今日までの日付を入力してください。');
+      return;
+    }
+
     const payload = {
       last_name: document.getElementById('last-name').value.trim(),
       first_name: document.getElementById('first-name').value.trim(),
@@ -873,6 +944,10 @@ footer.mk-foot .legal a{color:var(--mk-sub)}
       subject_relation: document.getElementById('subject-relation').value.trim(),
       install_postal_code: document.getElementById('install-postal-code').value.trim(),
       install_address: document.getElementById('install-address').value.trim(),
+      consent_date: document.getElementById('consent-date').value,
+      consent_method: (form.querySelector('input[name="consent_method"]:checked') || {}).value || '',
+      consent_explanation: document.getElementById('consent-explanation').value.trim(),
+      consent_reaction: document.getElementById('consent-reaction').value.trim(),
       consent_declare: document.getElementById('consent-declare').checked,
       base_motion_location: getLocationValue(document.getElementById('base-motion-location')),
       extra_motion_count: document.getElementById('extra-motion-count').value,
@@ -925,6 +1000,7 @@ footer.mk-foot .legal a{color:var(--mk-sub)}
       });
   }
 
+  document.getElementById('consent-date').max = todayString();
   applyPrefillFromURL();
   handlePaymentReturn();
 </script>
