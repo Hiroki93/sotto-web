@@ -145,6 +145,9 @@ footer .legal{display:flex;gap:8px 20px;flex-wrap:wrap;width:100%}footer .legal 
 nav .navform{font-size:15px;padding:8px 0;white-space:nowrap}@media(max-width:600px){nav .navform{margin-left:auto;font-size:14px;text-decoration:underline}}@media(min-width:601px) and (max-width:900px){nav .in{gap:12px}nav .links{gap:10px}nav .links,nav .navform{font-size:13px}}
 .formlink{margin:14px 0 0;font-size:15px;color:var(--sub)}.formlink a{color:inherit;font-weight:700;display:inline-block}
 .res .formlink{font-size:14px;color:#fff}.close .formlink{margin:22px 0 0;font-size:17px;color:var(--ink)}
+.try{display:grid;gap:clamp(24px,4vw,56px);align-items:center;grid-template-columns:minmax(0,1fr)}@media(min-width:760px){.try{grid-template-columns:minmax(0,6fr) minmax(0,4fr)}}
+.try ul{margin:0 0 26px;padding:0;list-style:none;display:grid;gap:8px}.try li{padding-left:22px;position:relative}.try li::before{content:"";position:absolute;left:2px;top:.62em;width:10px;height:10px;border-radius:50%;background:var(--g)}
+.shot{display:block;width:min(300px,100%);margin:0 auto}.shot img{display:block;width:100%;height:auto;border-radius:26px;border:6px solid var(--ink)}
 </style>
 
 
@@ -153,7 +156,7 @@ nav .navform{font-size:15px;padding:8px 0;white-space:nowrap}@media(max-width:60
 <body>
 <nav><div class="in">
   <div class="logo"><span class="m">みま</span><span class="k">活</span></div>
-  <div class="links"><a href="#how">しくみ</a><a href="#check">構成チェック</a><a href="#price">料金</a><a href="#flow">始め方</a><a href="#faq">よくある質問</a></div>
+  <div class="links"><a href="/taiken">体験</a><a href="#how">しくみ</a><a href="#check">構成チェック</a><a href="#price">料金</a><a href="#flow">始め方</a><a href="#faq">よくある質問</a></div>
   <a class="navform" href="contact.html">お問い合わせ</a>
   <a class="btn line" href="https://lin.ee/SkOM3Tc" target="_blank" rel="noopener" style="min-height:42px;padding:0 18px;font-size:15px">LINEで相談</a>
 </div></nav>
@@ -164,6 +167,7 @@ nav .navform{font-size:15px;padding:8px 0;white-space:nowrap}@media(max-width:60
     <p class="lead">離れて暮らす親の「いつもどおり」を、センサーが静かに見守り、毎朝LINEで「今日も元気」をお知らせします。カメラはつけません。工事もいりません。</p>
     <div class="ctas"><a class="btn line" href="https://lin.ee/SkOM3Tc" target="_blank" rel="noopener">LINEで相談する</a><a class="btn apply" href="apply.html">申し込む</a></div>
     <p class="formlink">LINEをお使いでない方は、<a href="contact.html">お問い合わせフォーム</a>からどうぞ。</p>
+    <p class="formlink"><a href="/taiken">画面をさわって、みま活を体験してみる</a></p>
     <div class="chips"><span class="chip">カメラなし</span><span class="chip">置くだけ</span><span class="chip">月1,480円から</span></div>
   </div>
   <div class="scene">
@@ -209,6 +213,16 @@ nav .navform{font-size:15px;padding:8px 0;white-space:nowrap}@media(max-width:60
     <div class="worry">毎日電話するのは、お互いに少し負担</div>
   </div>
   <p class="answer">そんなときは、<b>みま活</b>。親はいつもどおり暮らすだけです。</p>
+</div></section>
+
+<section class="band" id="taiken"><div class="in try">
+  <div>
+    <h2>みま活を、体験してみよう</h2>
+    <p class="lead">お母さんの家をさわると、離れて暮らすご家族のスマホがどう変わるか。登録なしで、すぐに試せます。</p>
+    <ul><li>朝、起きると届く「おはよう」のお知らせ</li><li>お出かけ・帰宅で変わるダッシュボード</li><li>動きが止まったときの、ご本人への安否確認</li></ul>
+    <div class="ctas"><a class="btn apply" href="/taiken">体験してみる</a></div>
+  </div>
+  <a class="shot" href="/taiken" aria-label="体験ページを開く"><img src="assets/taiken.png" width="780" height="1328" loading="lazy" alt="体験ページの画面。お母さんの家と、ご家族のスマホに届いたLINEのお知らせが並んでいる"></a>
 </div></section>
 
 <section class="band" id="how"><div class="in">

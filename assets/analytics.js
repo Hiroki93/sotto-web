@@ -1,4 +1,4 @@
-// Googleアナリティクス（GA4）の計測。lp / apply / contact / madori / line の5ページで読み込む。
+// Googleアナリティクス（GA4）の計測。lp / taiken / apply / contact / madori / line の6ページで読み込む。
 // 同意書・モニター用・スタッフ用ページには入れない。
 (function () {
   // GA4の測定ID（プロパティ「みま活」のウェブストリーム）。空にすると計測が止まる
